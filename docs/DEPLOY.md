@@ -1,63 +1,61 @@
 # Deploy & TestFlight
 
-## Stage A — Web experience link (now)
+## Stage A — Web experience link
 
-### Temporary live demo (this agent session)
+### Live demo (available now)
 
-https://mechanics-schemes-programmer-investigated.trycloudflare.com
+**https://mechanics-schemes-programmer-investigated.trycloudflare.com**
 
-- Mock demo, no login backend
-- Tunnel dies when this Cloud Agent VM stops — use Stage A permanent below for a lasting link
+- Full mock flow in the browser
+- No backend login
+- Tunnel is tied to this Cloud Agent session — for a permanent link, finish the GitHub Pages step below
 
 ### Permanent link (one click from you)
 
-`gh-pages` branch is already pushed with the static build.
+`gh-pages` branch is already published with a `/bench` base path.
 
-1. Open https://github.com/xsshuangxu/bench/settings/pages  
-2. **Source** → Deploy from a branch  
-3. Branch: `gh-pages` / folder: `/ (root)` → Save  
+1. Open **https://github.com/xsshuangxu/bench/settings/pages**
+2. **Build and deployment → Source**: Deploy from a branch
+3. Branch **`gh-pages`** / folder **`/ (root)`** → Save
 
-Then the lasting URL is:
+After it builds (1–2 minutes), the lasting URL is:
 
 **https://xsshuangxu.github.io/bench/**
 
-(After first enable, pushes to `main` rebuild via `.github/workflows/deploy-pages.yml`.)
-
-Local export:
+Later pushes to `main` rebuild via `.github/workflows/deploy-pages.yml`.
 
 ```bash
-npm run export:web
-# GitHub Pages subdirectory:
-WEB_BASE_URL=/bench npm run export:web
+npm run export:web                 # root hosting
+WEB_BASE_URL=/bench npm run export:web   # GitHub project Pages
 ```
 
 ---
 
 ## Stage B — TestFlight (next)
 
-Requires accounts we cannot create for you:
+Blocked only on accounts we cannot create for you:
 
 | Need | Why |
 |------|-----|
-| Apple Developer Program ($99/yr) | Sign iOS builds + TestFlight |
-| Expo account + `eas login` / `EXPO_TOKEN` | EAS Build/Submit |
-| App Store Connect app record | Receive the build |
+| Apple Developer Program | Sign iOS + TestFlight |
+| Expo account (`eas login` or `EXPO_TOKEN`) | EAS Build / Submit |
+| App Store Connect app | Receive the binary |
 
-### Once you have those
+### Commands once ready
 
 ```bash
 npm i -g eas-cli
 eas login
-eas init          # writes EAS projectId into app config
+eas init
 eas build -p ios --profile preview
 eas submit -p ios --profile preview --latest
 ```
 
-Or set secrets and we can run builds from CI:
+Or hand us these secrets and we run it from CI / agent:
 
 - `EXPO_TOKEN`
 - `APPLE_TEAM_ID`
-- `ASC_APP_ID` (App Store Connect numeric app id)
-- `ASC_API_KEY_ID` / `ASC_API_ISSUER_ID` / `ASC_API_KEY_P8` (recommended over Apple password)
+- `ASC_APP_ID`
+- App Store Connect API key (`ASC_API_KEY_ID`, `ASC_API_ISSUER_ID`, `.p8`)
 
-`eas.json` already has `preview` (store/TestFlight) and `production` profiles.
+`eas.json` already defines `preview` (store → TestFlight) and `production` profiles.

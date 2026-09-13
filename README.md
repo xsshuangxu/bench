@@ -21,6 +21,16 @@ Welcome → 18+ → Login (demo) → Rules → Profile → Here (15/30/60 + end 
 
 Try **Willow Path Play Spot** for an honest empty venue.
 
+## Try it
+
+**Live web demo (session tunnel):**  
+https://mechanics-schemes-programmer-investigated.trycloudflare.com
+
+**Permanent URL (after you enable Pages once):**  
+https://xsshuangxu.github.io/bench/  
+→ GitHub → Settings → Pages → branch `gh-pages` / root → Save  
+Details: [`docs/DEPLOY.md`](docs/DEPLOY.md)
+
 ## Run locally
 
 ```bash
@@ -44,10 +54,8 @@ npm test
 
 ## When we need you
 
-To start Milestone 1 (real auth/backend), please provide when ready:
+**For permanent web link:** enable GitHub Pages on `gh-pages` (see above).
 
-1. Apple Developer access for Sign in with Apple  
-2. Supabase project URL + anon key (values for `.env`, never commit secrets)  
-3. Whether EAS builds should use a personal or org account  
+**For TestFlight:** Apple Developer + Expo/`EXPO_TOKEN` (+ ASC app). See [`docs/DEPLOY.md`](docs/DEPLOY.md).
 
-Until then, the mock shell stays the runnable path.
+**For Milestone 1 backend:** Supabase URL + anon key (`.env` only, never commit secrets).

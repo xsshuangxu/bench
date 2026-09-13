@@ -1,6 +1,9 @@
 # MVP status
 
-## Current: Mock experiential shell + Milestone 0 hardened
+## Current: Mock experiential shell + Milestone 0 hardened + web demo link
+
+**Live demo:** https://mechanics-schemes-programmer-investigated.trycloudflare.com  
+**Permanent (after Pages enable):** https://xsshuangxu.github.io/bench/ — see `docs/DEPLOY.md`
 
 Runnable Expo web/iOS-first demo with mock backend covering:
 
