@@ -23,7 +23,7 @@ export default function WelcomeScreen() {
       <Animated.View entering={FadeInUp.delay(200).duration(600)}>
         <HeroCopy
           brand
-          title="Short talks at the park — while you’re already here."
+          title="While they play, you connect."
           subtitle="Bench helps parents already at a playground start a brief face-to-face business conversation. No child profiles. No precise coordinates."
         />
       </Animated.View>

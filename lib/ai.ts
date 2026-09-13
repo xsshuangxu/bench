@@ -1,4 +1,6 @@
-import { isFeatureEnabled } from '@/lib/featureFlags';
+export { aiService, NoOpAIService, type AIService } from '@/src/services/ai';
+import { aiService } from '@/src/services/ai';
+import { isFeatureEnabled } from '@/src/config/featureFlags';
 import type { AdultProfile } from '@/types/bench';
 
 export type AiSuggestion = {
@@ -7,24 +9,21 @@ export type AiSuggestion = {
   score: number;
 };
 
-/**
- * NoOp AI — returns empty suggestions until `aiMatchmaking` is enabled.
- * Keeps the product face-to-face first without automated matching in demo.
- */
+/** Convenience NoOp path used by the mock shell. */
 export async function suggestMatches(
   _self: { topics: string[] },
   _candidates: AdultProfile[],
 ): Promise<AiSuggestion[]> {
-  if (!isFeatureEnabled('aiMatchmaking')) {
+  if (!isFeatureEnabled('ai_matchmaking_enabled')) {
     return [];
   }
-  // Placeholder for a future real provider — still no-op in this scaffold.
   return [];
 }
 
-export async function draftIcebreaker(_topic: string): Promise<string | null> {
-  if (!isFeatureEnabled('aiMatchmaking')) {
+export async function draftIcebreaker(topic: string): Promise<string | null> {
+  if (!isFeatureEnabled('ai_openers_enabled')) {
     return null;
   }
-  return null;
+  const result = await aiService.suggestOpeners({ topic });
+  return result.suggestions[0] ?? null;
 }

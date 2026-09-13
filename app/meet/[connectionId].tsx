@@ -43,7 +43,7 @@ export default function MeetScreen() {
   const ss = String(seconds % 60).padStart(2, '0');
 
   return (
-    <Screen contentStyle={styles.content}>
+    <Screen scroll contentStyle={styles.content}>
       <Animated.View entering={FadeIn.duration(500)}>
         <HeroCopy
           title={`Meeting ${connection.peerName}`}
@@ -56,7 +56,7 @@ export default function MeetScreen() {
         <Text style={styles.timer}>
           {mm}:{ss}
         </Text>
-        <Text style={styles.hint}>Suggested window ~15 minutes</Text>
+        <Text style={styles.hint}>Suggested window ~10 minutes</Text>
       </View>
 
       <View style={styles.tips}>
@@ -72,6 +72,7 @@ export default function MeetScreen() {
           if (sessionId) router.push(`/feedback/${sessionId}`);
           else router.replace('/(tabs)/connections');
         }}
+        style={styles.cta}
       />
     </Screen>
   );
@@ -79,17 +80,16 @@ export default function MeetScreen() {
 
 const styles = StyleSheet.create({
   content: {
-    justifyContent: 'space-between',
-    paddingBottom: spacing.xl,
+    paddingBottom: spacing.xxl,
   },
   timerCard: {
     alignItems: 'center',
     backgroundColor: palette.white,
     borderRadius: 20,
-    paddingVertical: spacing.xl,
+    paddingVertical: spacing.lg,
     borderWidth: 1,
     borderColor: palette.border,
-    marginVertical: spacing.lg,
+    marginVertical: spacing.md,
   },
   timerLabel: {
     fontFamily: fonts.bodySemi,
@@ -100,7 +100,7 @@ const styles = StyleSheet.create({
   },
   timer: {
     fontFamily: fonts.display,
-    fontSize: 56,
+    fontSize: 48,
     color: palette.leafDeep,
     marginVertical: 8,
   },
@@ -110,12 +110,15 @@ const styles = StyleSheet.create({
   },
   tips: {
     gap: 8,
-    marginBottom: spacing.xl,
+    marginBottom: spacing.lg,
   },
   tip: {
     fontFamily: fonts.body,
     fontSize: 15,
     color: palette.ink,
     lineHeight: 22,
+  },
+  cta: {
+    marginBottom: spacing.lg,
   },
 });

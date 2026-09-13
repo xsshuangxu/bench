@@ -57,7 +57,7 @@ export default function InviteScreen() {
 
       {!sentId ? (
         <Button
-          label="Send invite"
+          label="Invite for 10 minutes"
           onPress={() => {
             const result = sendInvite(peer, topic);
             if (!result.ok) {

@@ -14,8 +14,12 @@ export default function TabLayout() {
         tabBarStyle: {
           backgroundColor: palette.white,
           borderTopColor: palette.border,
-          height: Platform.OS === 'ios' ? 88 : 64,
+          height: Platform.OS === 'web' ? 64 : Platform.OS === 'ios' ? 88 : 64,
           paddingTop: 6,
+          paddingBottom: Platform.OS === 'web' ? 8 : undefined,
+        },
+        sceneStyle: {
+          backgroundColor: palette.cream,
         },
         tabBarLabelStyle: {
           fontFamily: 'NunitoSans_600SemiBold',

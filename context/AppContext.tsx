@@ -213,7 +213,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         venueName: connection.venueName,
         topic: connection.topic,
         startedAt: new Date().toISOString(),
-        durationMinutes: 15,
+        durationMinutes: 10,
       };
       setState((s) => ({
         ...s,

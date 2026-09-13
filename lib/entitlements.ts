@@ -1,15 +1,18 @@
-/**
- * Free-tier entitlements for the demo.
- * Paid / boost features stay gated behind feature flags (default off).
- */
+export {
+  entitlementService,
+  FreeEntitlementService,
+  FREE_LIMITS,
+  type AccessReason,
+  type EntitlementService,
+} from '@/src/services/entitlements';
+
+import { FREE_LIMITS } from '@/src/services/entitlements';
+
+/** Demo UI counters mapped onto free limits. */
 export const FREE_ENTITLEMENTS = {
-  /** Daily Here opens (venue presence) */
-  dailyHereOpens: 3,
-  /** Pending invites you can send per day */
-  dailyInvites: 5,
-  /** Max active meet sessions */
-  concurrentMeets: 1,
-  /** Feedback required before next invite after a meet */
+  dailyHereOpens: FREE_LIMITS.dailyPresenceStarts,
+  dailyInvites: FREE_LIMITS.dailyInvitations,
+  concurrentMeets: FREE_LIMITS.concurrentMeets,
   requireFeedbackAfterMeet: true,
 } as const;
 

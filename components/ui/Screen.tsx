@@ -46,10 +46,12 @@ export function Screen({ children, scroll, style, contentStyle }: Props) {
 const styles = StyleSheet.create({
   root: {
     flex: 1,
+    height: '100%',
     backgroundColor: palette.cream,
   },
   safe: {
     flex: 1,
+    minHeight: 0,
   },
   content: {
     flexGrow: 1,
