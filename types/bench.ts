@@ -46,6 +46,8 @@ export type UserProfile = {
   bio: string;
 };
 
+export type PresenceMinutes = 15 | 30 | 60;
+
 export type OnboardingStep =
   | 'welcome'
   | 'age'

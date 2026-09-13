@@ -8,7 +8,6 @@ export {
 
 import { FREE_LIMITS } from '@/src/services/entitlements';
 
-/** Demo UI counters mapped onto free limits. */
 export const FREE_ENTITLEMENTS = {
   dailyHereOpens: FREE_LIMITS.dailyPresenceStarts,
   dailyInvites: FREE_LIMITS.dailyInvitations,

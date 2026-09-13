@@ -1,4 +1,15 @@
-export { aiService, NoOpAIService, type AIService } from '@/src/services/ai';
+export {
+  aiService,
+  NoOpAIService,
+  type AIService,
+  type NormalizeProfileInput,
+  type NormalizeProfileResult,
+  type OpenerInput,
+  type OpenerResult,
+  type ModerationInput,
+  type ModerationResult,
+} from '@/src/services/ai';
+
 import { aiService } from '@/src/services/ai';
 import { isFeatureEnabled } from '@/src/config/featureFlags';
 import type { AdultProfile } from '@/types/bench';
@@ -9,14 +20,11 @@ export type AiSuggestion = {
   score: number;
 };
 
-/** Convenience NoOp path used by the mock shell. */
+/** Matching V1 is deterministic — never AI-backed. */
 export async function suggestMatches(
   _self: { topics: string[] },
   _candidates: AdultProfile[],
 ): Promise<AiSuggestion[]> {
-  if (!isFeatureEnabled('ai_matchmaking_enabled')) {
-    return [];
-  }
   return [];
 }
 

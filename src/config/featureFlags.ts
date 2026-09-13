@@ -1,11 +1,10 @@
 /**
- * Feature flags — all default OFF except demo helpers noted below.
- * Typed, remote-overridable later. Product must work with every AI flag off.
+ * Feature flags (Product Bible §9) — typed, default OFF.
+ * `mock_location_enabled` may be true in the demo shell only.
  */
 export const FEATURE_FLAGS = {
   ai_profile_normalization_enabled: false as boolean,
   ai_openers_enabled: false as boolean,
-  ai_matchmaking_enabled: false as boolean,
   phone_verification_enabled: false as boolean,
   payments_enabled: false as boolean,
   single_session_pass_enabled: false as boolean,
@@ -15,11 +14,6 @@ export const FEATURE_FLAGS = {
   user_created_venues_enabled: false as boolean,
   /** Demo-only: skip real GPS and use curated venue list */
   mock_location_enabled: true as boolean,
-  /** Never enable in production product sense — precise peer coords are forbidden */
-  precise_coordinates_enabled: false as boolean,
-  child_profiles_enabled: false as boolean,
-  in_app_chat_enabled: false as boolean,
-  push_notifications_enabled: false as boolean,
 };
 
 export type FeatureFlagKey = keyof typeof FEATURE_FLAGS;

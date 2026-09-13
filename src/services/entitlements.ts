@@ -1,7 +1,8 @@
 export type AccessReason = 'free' | 'denied' | 'quota_exhausted';
 
 /**
- * Commerce boundary. V0.1 ships a free adapter only — no payments.
+ * Commerce boundary (Product Bible §15).
+ * V0.1 ships a free adapter only — no payments.
  */
 export interface EntitlementService {
   canStartPresence(userId: string, venueId: string): Promise<boolean>;

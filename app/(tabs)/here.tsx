@@ -8,6 +8,9 @@ import { HeroCopy } from '@/components/ui/HeroCopy';
 import { Screen } from '@/components/ui/Screen';
 import { fonts, palette, spacing } from '@/constants/Theme';
 import { useApp } from '@/context/AppContext';
+import type { PresenceMinutes } from '@/types/bench';
+
+const PRESENCE_OPTIONS: PresenceMinutes[] = [15, 30, 60];
 
 export default function HereScreen() {
   const {
@@ -16,6 +19,8 @@ export default function HereScreen() {
     activeVenueId,
     adultsHere,
     remainingHere,
+    presenceMinutes,
+    setPresenceMinutes,
     openHere,
     closeHere,
   } = useApp();
@@ -28,7 +33,7 @@ export default function HereScreen() {
         <Animated.View entering={FadeIn.duration(400)}>
           <HeroCopy
             title={`Open at ${activeVenue.name}`}
-            subtitle={`${activeVenue.areaLabel} · until ${activeVenue.openUntil}. Showing adults who also opened Here — never precise pins.`}
+            subtitle={`${activeVenue.areaLabel} · open until ${activeVenue.openUntil}. Available for ${presenceMinutes} min. Adults only — never precise pins.`}
           />
         </Animated.View>
 
@@ -70,8 +75,27 @@ export default function HereScreen() {
     <Screen scroll>
       <HeroCopy
         title="You’re already at the park"
-        subtitle="Pick the venue you’re standing in. Bench only shows a coarse area label — not your exact spot."
+        subtitle="Confirm the venue you’re standing in, set how long you’re open, then activate. Bench never shows exact coordinates."
       />
+
+      <Text style={styles.label}>Availability</Text>
+      <View style={styles.presenceRow}>
+        {PRESENCE_OPTIONS.map((mins) => (
+          <Pressable
+            key={mins}
+            onPress={() => setPresenceMinutes(mins)}
+            style={[styles.presenceChip, presenceMinutes === mins && styles.presenceChipOn]}>
+            <Text
+              style={[
+                styles.presenceText,
+                presenceMinutes === mins && styles.presenceTextOn,
+              ]}>
+              {mins} min
+            </Text>
+          </Pressable>
+        ))}
+      </View>
+
       <Text style={styles.quota}>{remainingHere} free Here opens left today</Text>
       {error ? <Text style={styles.error}>{error}</Text> : null}
 
@@ -90,6 +114,7 @@ export default function HereScreen() {
             <Text style={styles.venueMeta}>
               Open until {venue.openUntil} · ~{venue.adultsPresent} adults present
             </Text>
+            <Text style={styles.openCta}>Open to a business conversation</Text>
           </Pressable>
         ))}
       </View>
@@ -97,13 +122,45 @@ export default function HereScreen() {
       <Button
         label="How Here works"
         variant="ghost"
-        onPress={() => setError('Open Here = you’re present now. Invites are for short face-to-face talks only.')}
+        onPress={() =>
+          setError('Open Here = you’re present now. Invites are for ~10-minute face-to-face talks only.')
+        }
       />
     </Screen>
   );
 }
 
 const styles = StyleSheet.create({
+  label: {
+    fontFamily: fonts.bodySemi,
+    fontSize: 13,
+    color: palette.inkMuted,
+    marginBottom: spacing.sm,
+  },
+  presenceRow: {
+    flexDirection: 'row',
+    gap: 8,
+    marginBottom: spacing.md,
+  },
+  presenceChip: {
+    borderRadius: 10,
+    borderWidth: 1,
+    borderColor: palette.border,
+    backgroundColor: palette.white,
+    paddingHorizontal: 14,
+    paddingVertical: 10,
+  },
+  presenceChipOn: {
+    backgroundColor: palette.leaf,
+    borderColor: palette.leaf,
+  },
+  presenceText: {
+    fontFamily: fonts.bodySemi,
+    color: palette.ink,
+  },
+  presenceTextOn: {
+    color: palette.white,
+  },
   quota: {
     fontFamily: fonts.bodySemi,
     fontSize: 14,
@@ -141,6 +198,12 @@ const styles = StyleSheet.create({
     fontSize: 13,
     color: palette.moss,
     marginTop: 6,
+  },
+  openCta: {
+    marginTop: spacing.sm,
+    fontFamily: fonts.bodyBold,
+    fontSize: 14,
+    color: palette.leaf,
   },
   metaRow: {
     flexDirection: 'row',

@@ -9,7 +9,7 @@ import { useApp } from '@/context/AppContext';
 
 const RULES = [
   'You must already be at the venue — Bench is not a meetup scheduler.',
-  'Keep talks short (about 15 minutes) and face-to-face.',
+  'Keep talks short (~10 minutes) and face-to-face.',
   'Never share children’s names, photos, or school details.',
   'Only coarse venue areas are shown — no precise GPS pins.',
   'Respect declines. No means no, immediately.',

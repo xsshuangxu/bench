@@ -43,7 +43,7 @@ export default function MeScreen() {
             {key}: {value ? 'ON' : 'off'}
           </Text>
         ))}
-        <Text style={styles.hint}>AI matchmaking uses NoOp until its flag is enabled.</Text>
+        <Text style={styles.hint}>NoOp AI is active. Core flows work with every AI flag off.</Text>
       </View>
 
       <Button

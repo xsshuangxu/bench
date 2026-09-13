@@ -5,12 +5,7 @@ export type NormalizeProfileInput = {
   topics: string[];
 };
 
-export type NormalizeProfileResult = {
-  displayName: string;
-  headline: string;
-  bio: string;
-  topics: string[];
-};
+export type NormalizeProfileResult = NormalizeProfileInput;
 
 export type OpenerInput = {
   topic: string;
@@ -31,7 +26,8 @@ export type ModerationResult = {
 };
 
 /**
- * Optional AI boundary. Core Bench flows must work when every AI flag is off.
+ * Optional AI boundary (Product Bible §7).
+ * Core Bench flows must work when every AI flag is off.
  */
 export interface AIService {
   normalizeProfile(input: NormalizeProfileInput): Promise<NormalizeProfileResult>;
@@ -39,6 +35,7 @@ export interface AIService {
   classifyModeration(input: ModerationInput): Promise<ModerationResult>;
 }
 
+/** V0.1 default — returns empty / passthrough results. */
 export class NoOpAIService implements AIService {
   async normalizeProfile(input: NormalizeProfileInput): Promise<NormalizeProfileResult> {
     return input;

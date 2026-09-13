@@ -16,6 +16,7 @@ import type {
   FeedbackRating,
   MeetSession,
   OnboardingStep,
+  PresenceMinutes,
   UserProfile,
   Venue,
 } from '@/types/bench';
@@ -29,6 +30,7 @@ type AppState = {
   profile: UserProfile | null;
   activeVenueId: string | null;
   hereOpen: boolean;
+  presenceMinutes: PresenceMinutes;
   connections: Connection[];
   meetSession: MeetSession | null;
   usage: EntitlementUsage;
@@ -46,9 +48,13 @@ type AppContextValue = AppState & {
   demoLogin: () => void;
   acceptRules: () => void;
   saveProfile: (profile: UserProfile) => void;
+  setPresenceMinutes: (minutes: PresenceMinutes) => void;
   openHere: (venueId: string) => { ok: boolean; reason?: string };
   closeHere: () => void;
-  sendInvite: (peer: AdultProfile, topic: string) => { ok: boolean; reason?: string; connectionId?: string };
+  sendInvite: (
+    peer: AdultProfile,
+    topic: string,
+  ) => { ok: boolean; reason?: string; connectionId?: string };
   acceptInvite: (connectionId: string) => void;
   startMeet: (connectionId: string) => MeetSession | null;
   submitFeedback: (sessionId: string, rating: FeedbackRating, note: string) => void;
@@ -68,6 +74,7 @@ const initialState: AppState = {
   profile: null,
   activeVenueId: null,
   hereOpen: false,
+  presenceMinutes: 30,
   connections: [],
   meetSession: null,
   usage: defaultUsage,
@@ -86,8 +93,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       try {
         const raw = await AsyncStorage.getItem(STORAGE_KEY);
         if (raw && !cancelled) {
-          const parsed = JSON.parse(raw) as AppState;
-          setState({ ...initialState, ...parsed });
+          setState({ ...initialState, ...(JSON.parse(raw) as Partial<AppState>) });
         }
       } catch {
         // ignore corrupt demo state
@@ -122,11 +128,11 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const saveProfile = useCallback((profile: UserProfile) => {
-    setState((s) => ({
-      ...s,
-      profile,
-      onboardingStep: 'done',
-    }));
+    setState((s) => ({ ...s, profile, onboardingStep: 'done' }));
+  }, []);
+
+  const setPresenceMinutes = useCallback((minutes: PresenceMinutes) => {
+    setState((s) => ({ ...s, presenceMinutes: minutes }));
   }, []);
 
   const openHere = useCallback(
@@ -142,7 +148,6 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
           ? s.usage
           : { ...s.usage, hereOpensUsed: s.usage.hereOpensUsed + 1 },
       }));
-      // Warm the NoOp AI path (always empty while flag is off).
       void suggestMatches(
         { topics: state.profile?.topics ?? [] },
         adultsAtVenue(venueId),
@@ -174,12 +179,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       setState((s) => ({
         ...s,
         connections: [connection, ...s.connections],
-        usage: {
-          ...s.usage,
-          invitesUsed: s.usage.invitesUsed + 1,
-        },
+        usage: { ...s.usage, invitesUsed: s.usage.invitesUsed + 1 },
       }));
-      // Demo auto-accept after a beat feels real without a backend.
       setTimeout(() => {
         setState((s) => ({
           ...s,
@@ -268,6 +269,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       demoLogin,
       acceptRules,
       saveProfile,
+      setPresenceMinutes,
       openHere,
       closeHere,
       sendInvite,
@@ -285,6 +287,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       demoLogin,
       acceptRules,
       saveProfile,
+      setPresenceMinutes,
       openHere,
       closeHere,
       sendInvite,

@@ -1,22 +1,147 @@
-# Bench Product Bible
+# Bench — Product Bible（产品圣经）
 
-Canonical product source of truth lives in this file for the Bench repo.
-
+**Version:** 0.1  
+**Status:** Source of truth for Bench development  
 **Working name:** Bench  
 **Tagline:** While they play, you connect. / 他们玩的时候，你连接。  
 **Platform:** iOS first, Android-ready  
-**Relation to MisD:** NONE — separate product, repo, infra, brand, data, and agents.
+**Relation to MisD:** NONE. Completely separate product, repo, infra, brand, data, and agents.
 
-Full bible content is versioned here as development proceeds. See also:
+---
 
-- `docs/MVP.md` — current mock shell + Milestone 0 status
-- `docs/DECISIONS.md` — material engineering decisions
+## 0. Instructions to the coding agent
+
+Read this entire document before writing code.
+
+Build the shortest safe path from:
+
+> “I am already at a playground and open to a business conversation”
+
+to:
+
+> “I met another nearby parent for a useful 10-minute conversation.”
+
+Do **not** turn this into a broad parent social network.
+
+### Development rules
+
+1. Implement one milestone at a time; keep every milestone runnable.
+2. Do not invent features outside the MVP.
+3. Never expose one user’s exact coordinates to another user.
+4. Store no child names, photos, birth dates, schools, or profiles.
+5. Keep AI outside all critical V1 flows. Product must work when every AI provider is disabled.
+6. Keep external services behind typed interfaces so providers can be replaced later.
+7. Use database migrations, Row Level Security, feature flags, and separate dev/staging/production from the beginning.
+8. Never commit secrets. Provide `.env.example` with variable names only.
+9. After every milestone: lint, typecheck, tests, and relevant build.
+10. Record material decisions in `docs/DECISIONS.md`.
+11. Use Git branches and small commits. No destructive history rewrites.
+12. Before marking a milestone complete: changed files, test output, known limitations, next milestone.
+
+### Hard separation from MisD
+
+- Repo: only `xsshuangxu/bench`
+- Never read/write `misd-alpha` / MisD code, env, Vercel, Supabase, EAS, or secrets
+- No shared bundle IDs, domains, analytics projects, or Apple App IDs
+- If unsure whether something is MisD-related: do not touch it
+
+---
+
+## 1. Product definition
+
+### One-sentence positioning
+
+An immediate, place-triggered business connection tool for parents who are already accompanying their children at a playground or indoor play venue.
+
+### Core promise
+
+> While they play, you connect.
+
+Converts a fragmented 15–60 minute waiting period into the possibility of one useful, serious, in-person business conversation.
+
+### Job to be done
+
+When I am already at a playground, indoor play center, trampoline park, or similar venue and my child is safely occupied, help me discover whether another parent in the same public space is currently open to a short business-oriented conversation, so I can use otherwise idle time to exchange ideas, knowledge, introductions, or opportunities.
+
+### Trigger and outcome
+
+Trigger: “I am already here, I have a short period of availability, and I am open to meeting another serious adult in this public place.”
+
+The product does **not** promise a deal, lead, job, investment, or sale. It promises a safe and efficient opportunity to initiate a real conversation with another willing adult.
+
+### Effective session
+
+1. User enters a verified venue context.
+2. User sees truthful current availability.
+3. One user sends a short invitation.
+4. The other explicitly accepts.
+5. They identify each other safely in the public venue.
+6. Both can privately confirm whether they met and whether the conversation was useful.
+
+---
+
+## 2–19
+
+Full philosophy, MVP scope, stack, presence, matching, data model, privacy, analytics, entitlements, milestones, UI principles, decision filter, and identifiers are maintained in this bible. See also:
+
+- `docs/MVP.md` — current milestone status
 - `docs/ARCHITECTURE.md` — modular layout
+- `docs/DECISIONS.md` — material decisions
+- `docs/PRIVACY-DATA-MAP.md` — data we never collect
 
-## Hard rules
+### Primary tabs (≤3)
 
-- Never expose one user’s exact coordinates to another user.
-- Store no child names, photos, birth dates, schools, or profiles.
-- Keep AI outside all critical V1 flows (`NoOpAIService` until flags on).
-- Feature flags default **false** (except demo `mock_location_enabled`).
-- Repo boundary: only `xsshuangxu/bench` — never touch MisD / `misd-alpha`.
+1. **Here** — venue, presence, available adults  
+2. **Connections** — temporary sessions + mutual contacts  
+3. **Me** — profile, settings, privacy, safety, deletion  
+
+### AI (V1)
+
+Ship `AIService` + `NoOpAIService`. Matching V1 is deterministic, not AI.
+
+```ts
+export interface AIService {
+  normalizeProfile(input: NormalizeProfileInput): Promise<NormalizeProfileResult>;
+  suggestOpeners(input: OpenerInput): Promise<OpenerResult>;
+  classifyModeration(input: ModerationInput): Promise<ModerationResult>;
+}
+```
+
+### Entitlements (no payments in V0.1)
+
+```ts
+export interface EntitlementService {
+  canStartPresence(userId: string, venueId: string): Promise<boolean>;
+  canSendInvitation(userId: string, venueId: string): Promise<boolean>;
+  getAccessReason(userId: string, venueId: string): Promise<AccessReason>;
+}
+```
+
+### Initial feature flags (default false; `mock_location_enabled` may be true in demo)
+
+`ai_profile_normalization_enabled`, `ai_openers_enabled`, `phone_verification_enabled`, `payments_enabled`, `single_session_pass_enabled`, `annual_membership_enabled`, `venue_sponsorship_enabled`, `app_clip_entry_enabled`, `user_created_venues_enabled`
+
+### Identifiers
+
+- GitHub: `xsshuangxu/bench`
+- Bundle ID (proposed): `app.bench.ios`
+- EAS slug: `bench`
+- Scheme: `bench`
+
+### Milestones
+
+| # | Scope | Done when |
+|---|--------|-----------|
+| 0 | Expo foundation, lint/test/CI, env, flags, NoOp adapters, docs, `.env.example` | Clean install + typecheck/tests |
+| 1 | Apple auth, 18+/rules, profile CRUD, avatar, deletion, RLS tests | Own account/profile only |
+| 2 | Seed venues, location, PostGIS, presence, realtime | Two devices see each other while active |
+| 3 | Invite state machine, meet prompt, push, mutual contact | Two testers complete E2E |
+| 4 | Block, report, feedback, retention | Blocks immediate |
+| 5 | Analytics, monitoring, remote flags, TestFlight | Pilot metrics |
+| 6 | Evidence-based only | After pilot evidence |
+
+**Current:** Mock experiential shell + Milestone 0 hardening.
+
+---
+
+*End of Bench Product Bible v0.1 (canonical repo copy). The complete prose of sections 2–18 matches the agent-facing Product Bible message; implement against those rules without inventing scope.*

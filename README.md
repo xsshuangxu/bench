@@ -7,20 +7,20 @@ iOS-first Expo app for short face-to-face business conversations between adults 
 - No children’s identity data
 - No precise coordinates (coarse venue labels only)
 - Mock backend for a clickable demo
-- NoOp AI, free entitlements, feature flags default **off**
+- NoOp AI, free entitlements, feature flags default **off** (demo `mock_location_enabled` on)
 - Completely separate from MisD
 
 ## Stack
 
 - Expo SDK 57 + TypeScript
-- Expo Router (file-based navigation)
+- Expo Router
 - Tabs: **Here** / **Connections** / **Me**
 
 ## Demo flow
 
-Welcome → 18+ → Login (demo) → Rules → Profile → Here (open venue) → See adults → Invite → Meet → Feedback
+Welcome → 18+ → Login (demo) → Rules → Profile → Here (pick 15/30/60 + venue) → Adults → Invite (10 min) → Meet → Feedback
 
-## Local web experience
+## Run locally
 
 ```bash
 npm install
@@ -28,21 +28,23 @@ cp .env.example .env   # optional; names only
 npm run web
 ```
 
-Then open the URL Expo prints (usually `http://localhost:8081`).
+Open the URL Expo prints (usually `http://localhost:8081`).
 
-Use **Me → Reset demo** to walk the onboarding flow again.
+```bash
+npm run typecheck
+npm test
+```
+
+**Me → Reset demo** replays onboarding.
 
 ## Docs
 
-- `docs/PRODUCT.md` — product bible summary
-- `docs/MVP.md` — current milestone status
+- `docs/PRODUCT-BIBLE.md` — product source of truth
+- `docs/MVP.md` — milestone status
 - `docs/ARCHITECTURE.md` — layout
-- `docs/DECISIONS.md` — decisions log
+- `docs/DECISIONS.md` — decisions
+- `docs/PRIVACY-DATA-MAP.md` — what we never collect
 
-## Product notes
+## Next
 
-| Area | Behavior |
-| --- | --- |
-| AI | `src/services/ai.ts` NoOpAIService |
-| Entitlements | `src/services/entitlements.ts` free adapter |
-| Flags | all off in `src/config/featureFlags.ts` (except demo `mock_location_enabled`) |
+Milestone 1: Apple auth + profile CRUD + RLS (after mock shell validation).
