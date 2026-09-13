@@ -10,8 +10,16 @@ import { FEATURE_FLAGS } from '@/lib/featureFlags';
 import { FREE_ENTITLEMENTS } from '@/lib/entitlements';
 
 export default function MeScreen() {
-  const { profile, remainingHere, remainingInviteCount, usage, resetDemo, lastFeedbackAt } =
-    useApp();
+  const {
+    profile,
+    remainingHere,
+    remainingInviteCount,
+    usage,
+    contacts,
+    blockedPeerIds,
+    resetDemo,
+    lastFeedbackAt,
+  } = useApp();
 
   return (
     <Screen scroll>
@@ -28,12 +36,28 @@ export default function MeScreen() {
 
       <Text style={styles.section}>Free entitlements</Text>
       <View style={styles.card}>
-        <Text style={styles.row}>Here opens left: {remainingHere} / {FREE_ENTITLEMENTS.dailyHereOpens}</Text>
-        <Text style={styles.row}>Invites left: {remainingInviteCount} / {FREE_ENTITLEMENTS.dailyInvites}</Text>
-        <Text style={styles.row}>Used today — Here {usage.hereOpensUsed}, invites {usage.invitesUsed}</Text>
+        <Text style={styles.row}>
+          Here opens left: {remainingHere} / {FREE_ENTITLEMENTS.dailyHereOpens}
+        </Text>
+        <Text style={styles.row}>
+          Invites left: {remainingInviteCount} / {FREE_ENTITLEMENTS.dailyInvites}
+        </Text>
+        <Text style={styles.row}>
+          Used today — Here {usage.hereOpensUsed}, invites {usage.invitesUsed}
+        </Text>
+        <Text style={styles.row}>Mutual contacts: {contacts.length}</Text>
         {lastFeedbackAt ? (
           <Text style={styles.row}>Last feedback: {new Date(lastFeedbackAt).toLocaleString()}</Text>
         ) : null}
+      </View>
+
+      <Text style={styles.section}>Safety</Text>
+      <View style={styles.card}>
+        <Text style={styles.row}>Blocked people: {blockedPeerIds.length}</Text>
+        <Text style={styles.hint}>
+          Block and report are available on invite/meet flows. Account deletion will land with real auth
+          (Milestone 1). Children stay invisible — we never store child identity.
+        </Text>
       </View>
 
       <Text style={styles.section}>Feature flags (default off)</Text>
@@ -97,6 +121,7 @@ const styles = StyleSheet.create({
     fontSize: 13,
     color: palette.inkMuted,
     marginTop: 4,
+    lineHeight: 19,
   },
   reset: {
     marginTop: spacing.lg,

@@ -39,6 +39,22 @@ export type MeetSession = {
 
 export type FeedbackRating = 1 | 2 | 3 | 4 | 5;
 
+export type FeedbackResult = {
+  rating: FeedbackRating;
+  note: string;
+  didMeet: boolean;
+  wasUseful: boolean;
+  wantKeepInTouch: boolean;
+};
+
+export type Contact = {
+  peerId: string;
+  peerName: string;
+  venueName: string;
+  topic: string;
+  createdAt: string;
+};
+
 export type UserProfile = {
   displayName: string;
   headline: string;

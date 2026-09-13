@@ -7,20 +7,21 @@ import { fonts, palette, spacing } from '@/constants/Theme';
 import { useApp } from '@/context/AppContext';
 
 export default function ConnectionsScreen() {
-  const { connections, startMeet } = useApp();
+  const { connections, contacts, startMeet } = useApp();
 
   return (
     <Screen scroll>
       <HeroCopy
         title="Connections"
-        subtitle="Invites and short meets from venues you opened. Face-to-face first — no chat thread in this demo."
+        subtitle="Short venue sessions and mutual keep-in-touch contacts. Face-to-face first — no chat feed."
       />
 
+      <Text style={styles.section}>This visit</Text>
       {connections.length === 0 ? (
         <View style={styles.empty}>
-          <Text style={styles.emptyTitle}>No connections yet</Text>
+          <Text style={styles.emptyTitle}>No sessions yet</Text>
           <Text style={styles.emptyBody}>
-            Open Here at your venue, then invite another adult for a brief talk.
+            Open Here at your venue, then invite another adult for about 10 minutes.
           </Text>
           <Pressable onPress={() => router.push('/(tabs)/here')}>
             <Text style={styles.link}>Go to Here</Text>
@@ -52,11 +53,45 @@ export default function ConnectionsScreen() {
           ))}
         </View>
       )}
+
+      <Text style={[styles.section, styles.sectionSpaced]}>Keep in touch</Text>
+      {contacts.length === 0 ? (
+        <View style={styles.empty}>
+          <Text style={styles.emptyBody}>
+            Mutual “Keep in touch” after a meet appears here. One-sided requests do not create a contact.
+          </Text>
+        </View>
+      ) : (
+        <View style={styles.list}>
+          {contacts.map((c) => (
+            <View key={c.peerId} style={styles.card}>
+              <Text style={styles.name}>{c.peerName}</Text>
+              <Text style={styles.meta}>
+                {c.venueName} · {c.topic}
+              </Text>
+              <Text style={styles.done}>
+                Connected {new Date(c.createdAt).toLocaleDateString()}
+              </Text>
+            </View>
+          ))}
+        </View>
+      )}
     </Screen>
   );
 }
 
 const styles = StyleSheet.create({
+  section: {
+    fontFamily: fonts.bodySemi,
+    fontSize: 13,
+    color: palette.inkMuted,
+    textTransform: 'uppercase',
+    letterSpacing: 0.7,
+    marginBottom: spacing.sm,
+  },
+  sectionSpaced: {
+    marginTop: spacing.xl,
+  },
   empty: {
     backgroundColor: palette.white,
     borderRadius: 16,
@@ -64,6 +99,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: palette.border,
     gap: spacing.sm,
+    marginBottom: spacing.md,
   },
   emptyTitle: {
     fontFamily: fonts.bodyBold,

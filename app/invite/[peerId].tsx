@@ -11,7 +11,7 @@ import { MOCK_ADULTS } from '@/lib/mockData';
 
 export default function InviteScreen() {
   const { peerId } = useLocalSearchParams<{ peerId: string }>();
-  const { sendInvite, remainingInviteCount } = useApp();
+  const { sendInvite, remainingInviteCount, blockPeer, reportPeer } = useApp();
   const peer = useMemo(() => MOCK_ADULTS.find((a) => a.id === peerId), [peerId]);
   const [topic, setTopic] = useState(peer?.topics[0] ?? 'Partnerships');
   const [message, setMessage] = useState<string | null>(null);
@@ -74,6 +74,26 @@ export default function InviteScreen() {
           onPress={() => router.replace('/(tabs)/connections')}
         />
       )}
+
+      <View style={styles.safety}>
+        <Button
+          label="Block this person"
+          variant="ghost"
+          onPress={() => {
+            blockPeer(peer.id);
+            setMessage('Blocked. They won’t appear in Here for this demo.');
+            setTimeout(() => router.replace('/(tabs)/here'), 600);
+          }}
+        />
+        <Button
+          label="Report"
+          variant="ghost"
+          onPress={() => {
+            reportPeer(peer.id, 'demo_report');
+            setMessage('Report recorded locally for this demo. No child data is collected.');
+          }}
+        />
+      </View>
     </Screen>
   );
 }
@@ -118,5 +138,10 @@ const styles = StyleSheet.create({
     fontFamily: fonts.body,
     color: palette.inkMuted,
     marginBottom: spacing.md,
+  },
+  safety: {
+    marginTop: spacing.xl,
+    gap: spacing.sm,
+    marginBottom: spacing.lg,
   },
 });

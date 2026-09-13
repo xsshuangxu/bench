@@ -1,32 +1,33 @@
 # MVP status
 
-## Current: Mock experiential shell + Milestone 0 boundaries
+## Current: Mock experiential shell + Milestone 0 hardened
 
 Runnable Expo web/iOS-first demo with mock backend covering:
 
-Welcome → 18+ → Login (demo) → Rules → Profile → Here (15/30/60) → Invite (10 min) → Meet → Feedback
+Welcome → 18+ → Login (demo) → Rules → Profile → Here (15/30/60 + end time) → Invite (10 min) → Meet → Feedback (meet/useful/keep-in-touch) → Connections / contacts
 
-Tabs: **Here** / **Connections** / **Me**
+Also: honest empty venue, block/report stubs, NoOp analytics, SQL schema draft, CI.
 
 ### Included
 
 - Expo + TypeScript + Expo Router
-- `NoOpAIService` (`src/services/ai.ts`)
-- Free `EntitlementService` (`src/services/entitlements.ts`)
-- Typed feature flags default off (`src/config/featureFlags.ts`)
-- Coarse venue labels only
+- `NoOpAIService`, free `EntitlementService`, `NoOpAnalyticsService`
+- Typed feature flags default off
+- Coarse venue labels only; quiet venue with zero adults
 - Adult-only profile fields
-- `.env.example`, docs, typecheck + boundary tests
+- `.env.example`, docs, typecheck + boundary tests, GitHub Actions CI
+- `supabase/migrations/0001_init.sql` draft (not applied)
 
-### Not yet (later milestones)
+### Not yet (needs your accounts)
 
-- Sign in with Apple + Supabase Auth/RLS
-- Foreground location + PostGIS nearby venues
+- Sign in with Apple + Supabase project/keys
+- Foreground location + PostGIS nearby
 - Realtime presence
-- Push notifications
-- Block / report / account deletion backends
-- Payments
+- Push (EAS + APNs)
+- Production RLS policies + TestFlight
 
 ## Next milestone
 
-**Milestone 1:** Apple auth, 18+/rules persistence, profile CRUD with avatar, deletion, RLS tests.
+**Milestone 1:** Apple auth, 18+/rules persistence, profile CRUD + avatar, account deletion, RLS tests.
+
+Ask when you have: Apple Developer team access, Supabase project URL/anon key (names in `.env.example`), and whether EAS should use a personal or org account.

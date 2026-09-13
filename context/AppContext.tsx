@@ -10,10 +10,12 @@ import {
   type EntitlementUsage,
 } from '@/lib/entitlements';
 import { adultsAtVenue, MOCK_VENUES } from '@/lib/mockData';
+import { analyticsService } from '@/src/services/analytics';
 import type {
   AdultProfile,
   Connection,
-  FeedbackRating,
+  Contact,
+  FeedbackResult,
   MeetSession,
   OnboardingStep,
   PresenceMinutes,
@@ -21,7 +23,7 @@ import type {
   Venue,
 } from '@/types/bench';
 
-const STORAGE_KEY = 'bench.demo.v1';
+const STORAGE_KEY = 'bench.demo.v2';
 
 type AppState = {
   onboardingStep: OnboardingStep;
@@ -31,7 +33,10 @@ type AppState = {
   activeVenueId: string | null;
   hereOpen: boolean;
   presenceMinutes: PresenceMinutes;
+  availableUntil: string | null;
   connections: Connection[];
+  contacts: Contact[];
+  blockedPeerIds: string[];
   meetSession: MeetSession | null;
   usage: EntitlementUsage;
   lastFeedbackAt: string | null;
@@ -57,7 +62,9 @@ type AppContextValue = AppState & {
   ) => { ok: boolean; reason?: string; connectionId?: string };
   acceptInvite: (connectionId: string) => void;
   startMeet: (connectionId: string) => MeetSession | null;
-  submitFeedback: (sessionId: string, rating: FeedbackRating, note: string) => void;
+  submitFeedback: (sessionId: string, result: FeedbackResult) => void;
+  blockPeer: (peerId: string) => void;
+  reportPeer: (peerId: string, reason: string) => void;
   resetDemo: () => void;
 };
 
@@ -75,7 +82,10 @@ const initialState: AppState = {
   activeVenueId: null,
   hereOpen: false,
   presenceMinutes: 30,
+  availableUntil: null,
   connections: [],
+  contacts: [],
+  blockedPeerIds: [],
   meetSession: null,
   usage: defaultUsage,
   lastFeedbackAt: null,
@@ -129,6 +139,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
   const saveProfile = useCallback((profile: UserProfile) => {
     setState((s) => ({ ...s, profile, onboardingStep: 'done' }));
+    analyticsService.track('onboarding_completed');
   }, []);
 
   const setPresenceMinutes = useCallback((minutes: PresenceMinutes) => {
@@ -140,29 +151,49 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       if (!canOpenHere(state.usage) && !state.hereOpen) {
         return { ok: false, reason: 'Free daily Here opens used. Try again tomorrow.' };
       }
+      const availableUntil = new Date(
+        Date.now() + state.presenceMinutes * 60_000,
+      ).toISOString();
       setState((s) => ({
         ...s,
         activeVenueId: venueId,
         hereOpen: true,
+        availableUntil,
         usage: s.hereOpen
           ? s.usage
           : { ...s.usage, hereOpensUsed: s.usage.hereOpensUsed + 1 },
       }));
+      analyticsService.track('venue_confirmed', { venueId });
+      analyticsService.track('presence_started', {
+        venueId,
+        minutes: state.presenceMinutes,
+      });
       void suggestMatches(
         { topics: state.profile?.topics ?? [] },
         adultsAtVenue(venueId),
       );
       return { ok: true };
     },
-    [state.hereOpen, state.profile?.topics, state.usage],
+    [state.hereOpen, state.presenceMinutes, state.profile?.topics, state.usage],
   );
 
   const closeHere = useCallback(() => {
-    setState((s) => ({ ...s, hereOpen: false, activeVenueId: null }));
-  }, []);
+    analyticsService.track('presence_ended', {
+      venueId: state.activeVenueId ?? undefined,
+    });
+    setState((s) => ({
+      ...s,
+      hereOpen: false,
+      activeVenueId: null,
+      availableUntil: null,
+    }));
+  }, [state.activeVenueId]);
 
   const sendInvite = useCallback(
     (peer: AdultProfile, topic: string) => {
+      if (state.blockedPeerIds.includes(peer.id)) {
+        return { ok: false, reason: 'You blocked this person.' };
+      }
       if (!canSendInvite(state.usage)) {
         return { ok: false, reason: 'Free invite limit reached for today.' };
       }
@@ -181,6 +212,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         connections: [connection, ...s.connections],
         usage: { ...s.usage, invitesUsed: s.usage.invitesUsed + 1 },
       }));
+      analyticsService.track('invitation_sent', { peerId: peer.id });
       setTimeout(() => {
         setState((s) => ({
           ...s,
@@ -188,10 +220,11 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
             c.id === connection.id ? { ...c, status: 'accepted' } : c,
           ),
         }));
+        analyticsService.track('invitation_accepted', { peerId: peer.id });
       }, 1200);
       return { ok: true, connectionId: connection.id };
     },
-    [state.usage],
+    [state.blockedPeerIds, state.usage],
   );
 
   const acceptInvite = useCallback((connectionId: string) => {
@@ -221,40 +254,87 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         meetSession: session,
         usage: { ...s.usage, activeMeets: 1 },
       }));
+      analyticsService.track('meet_confirmed', { connectionId });
       return session;
     },
     [state.connections],
   );
 
-  const submitFeedback = useCallback(
-    (sessionId: string, _rating: FeedbackRating, _note: string) => {
-      setState((s) => {
-        const session = s.meetSession?.id === sessionId ? s.meetSession : null;
-        return {
-          ...s,
-          meetSession: null,
-          lastFeedbackAt: new Date().toISOString(),
-          usage: { ...s.usage, activeMeets: 0 },
-          connections: s.connections.map((c) =>
-            session && c.id === session.connectionId
-              ? { ...c, status: 'completed' }
-              : c,
-          ),
-        };
-      });
-    },
-    [],
-  );
+  const submitFeedback = useCallback((sessionId: string, result: FeedbackResult) => {
+    setState((s) => {
+      const session = s.meetSession?.id === sessionId ? s.meetSession : null;
+      const connection = session
+        ? s.connections.find((c) => c.id === session.connectionId)
+        : null;
+
+      let contacts = s.contacts;
+      if (result.wantKeepInTouch && connection) {
+        const exists = contacts.some((c) => c.peerId === connection.peerId);
+        if (!exists) {
+          contacts = [
+            {
+              peerId: connection.peerId,
+              peerName: connection.peerName,
+              venueName: connection.venueName,
+              topic: connection.topic,
+              createdAt: new Date().toISOString(),
+            },
+            ...contacts,
+          ];
+        }
+      }
+
+      return {
+        ...s,
+        meetSession: null,
+        lastFeedbackAt: new Date().toISOString(),
+        usage: { ...s.usage, activeMeets: 0 },
+        contacts,
+        connections: s.connections.map((c) =>
+          session && c.id === session.connectionId
+            ? { ...c, status: 'completed' as const }
+            : c,
+        ),
+      };
+    });
+    analyticsService.track('usefulness_submitted', {
+      rating: result.rating,
+      didMeet: result.didMeet,
+      wasUseful: result.wasUseful,
+      wantKeepInTouch: result.wantKeepInTouch,
+    });
+    if (result.wantKeepInTouch) {
+      analyticsService.track('contact_mutual');
+    }
+  }, []);
+
+  const blockPeer = useCallback((peerId: string) => {
+    setState((s) => ({
+      ...s,
+      blockedPeerIds: s.blockedPeerIds.includes(peerId)
+        ? s.blockedPeerIds
+        : [...s.blockedPeerIds, peerId],
+      connections: s.connections.filter((c) => c.peerId !== peerId),
+      contacts: s.contacts.filter((c) => c.peerId !== peerId),
+    }));
+  }, []);
+
+  const reportPeer = useCallback((peerId: string, reason: string) => {
+    analyticsService.track('report_submitted', { peerId, reason });
+  }, []);
 
   const resetDemo = useCallback(() => {
+    analyticsService.track('demo_reset');
     setState(initialState);
     AsyncStorage.removeItem(STORAGE_KEY).catch(() => undefined);
   }, []);
 
-  const adultsHere = useMemo(
-    () => (state.activeVenueId ? adultsAtVenue(state.activeVenueId) : []),
-    [state.activeVenueId],
-  );
+  const adultsHere = useMemo(() => {
+    if (!state.activeVenueId) return [];
+    return adultsAtVenue(state.activeVenueId).filter(
+      (a) => !state.blockedPeerIds.includes(a.id),
+    );
+  }, [state.activeVenueId, state.blockedPeerIds]);
 
   const value = useMemo<AppContextValue>(
     () => ({
@@ -276,6 +356,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       acceptInvite,
       startMeet,
       submitFeedback,
+      blockPeer,
+      reportPeer,
       resetDemo,
     }),
     [
@@ -294,6 +376,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       acceptInvite,
       startMeet,
       submitFeedback,
+      blockPeer,
+      reportPeer,
       resetDemo,
     ],
   );

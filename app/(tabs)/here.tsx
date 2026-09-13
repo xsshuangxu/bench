@@ -20,6 +20,7 @@ export default function HereScreen() {
     adultsHere,
     remainingHere,
     presenceMinutes,
+    availableUntil,
     setPresenceMinutes,
     openHere,
     closeHere,
@@ -33,9 +34,22 @@ export default function HereScreen() {
         <Animated.View entering={FadeIn.duration(400)}>
           <HeroCopy
             title={`Open at ${activeVenue.name}`}
-            subtitle={`${activeVenue.areaLabel} · open until ${activeVenue.openUntil}. Available for ${presenceMinutes} min. Adults only — never precise pins.`}
+            subtitle={`${activeVenue.areaLabel} · park open until ${activeVenue.openUntil}. Adults only — never precise pins.`}
           />
         </Animated.View>
+
+        <View style={styles.availabilityCard}>
+          <Text style={styles.availabilityLabel}>You’re open until</Text>
+          <Text style={styles.availabilityTime}>
+            {availableUntil
+              ? new Date(availableUntil).toLocaleTimeString([], {
+                  hour: '2-digit',
+                  minute: '2-digit',
+                })
+              : `${presenceMinutes} min`}
+          </Text>
+          <Text style={styles.availabilityHint}>Presence ends automatically. You can close early anytime.</Text>
+        </View>
 
         <View style={styles.metaRow}>
           <Text style={styles.meta}>{adultsHere.length} adults nearby</Text>
@@ -44,29 +58,38 @@ export default function HereScreen() {
           </Pressable>
         </View>
 
-        <View style={styles.list}>
-          {adultsHere.map((adult, index) => (
-            <Animated.View
-              key={adult.id}
-              entering={FadeInDown.delay(80 * index).duration(350)}>
-              <Pressable
-                style={styles.person}
-                onPress={() => router.push(`/invite/${adult.id}`)}>
-                <View style={styles.avatar}>
-                  <Text style={styles.avatarText}>{adult.displayName.slice(0, 1)}</Text>
-                </View>
-                <View style={styles.personBody}>
-                  <Text style={styles.personName}>{adult.displayName}</Text>
-                  <Text style={styles.personHeadline}>{adult.headline}</Text>
-                  <Text style={styles.personTopics}>
-                    {adult.topics.join(' · ')} · ~{adult.availabilityMinutes} min
-                  </Text>
-                </View>
-                <Text style={styles.chev}>Invite</Text>
-              </Pressable>
-            </Animated.View>
-          ))}
-        </View>
+        {adultsHere.length === 0 ? (
+          <View style={styles.emptyCard}>
+            <Text style={styles.emptyTitle}>Nobody else is open here right now</Text>
+            <Text style={styles.emptyBody}>
+              Bench never invents activity. Stay present if you like — you’ll see adults only when they also open Here.
+            </Text>
+          </View>
+        ) : (
+          <View style={styles.list}>
+            {adultsHere.map((adult, index) => (
+              <Animated.View
+                key={adult.id}
+                entering={FadeInDown.delay(80 * index).duration(350)}>
+                <Pressable
+                  style={styles.person}
+                  onPress={() => router.push(`/invite/${adult.id}`)}>
+                  <View style={styles.avatar}>
+                    <Text style={styles.avatarText}>{adult.displayName.slice(0, 1)}</Text>
+                  </View>
+                  <View style={styles.personBody}>
+                    <Text style={styles.personName}>{adult.displayName}</Text>
+                    <Text style={styles.personHeadline}>{adult.headline}</Text>
+                    <Text style={styles.personTopics}>
+                      {adult.topics.join(' · ')} · ~{adult.availabilityMinutes} min
+                    </Text>
+                  </View>
+                  <Text style={styles.chev}>Invite</Text>
+                </Pressable>
+              </Animated.View>
+            ))}
+          </View>
+        )}
       </Screen>
     );
   }
@@ -131,6 +154,51 @@ export default function HereScreen() {
 }
 
 const styles = StyleSheet.create({
+  availabilityCard: {
+    backgroundColor: palette.white,
+    borderRadius: 16,
+    borderWidth: 1,
+    borderColor: palette.border,
+    padding: spacing.lg,
+    marginBottom: spacing.md,
+    gap: 4,
+  },
+  availabilityLabel: {
+    fontFamily: fonts.bodySemi,
+    fontSize: 12,
+    color: palette.inkMuted,
+    textTransform: 'uppercase',
+    letterSpacing: 0.7,
+  },
+  availabilityTime: {
+    fontFamily: fonts.display,
+    fontSize: 32,
+    color: palette.leafDeep,
+  },
+  availabilityHint: {
+    fontFamily: fonts.body,
+    fontSize: 13,
+    color: palette.inkMuted,
+  },
+  emptyCard: {
+    backgroundColor: palette.white,
+    borderRadius: 16,
+    borderWidth: 1,
+    borderColor: palette.border,
+    padding: spacing.lg,
+    gap: spacing.sm,
+  },
+  emptyTitle: {
+    fontFamily: fonts.bodyBold,
+    fontSize: 17,
+    color: palette.ink,
+  },
+  emptyBody: {
+    fontFamily: fonts.body,
+    fontSize: 15,
+    lineHeight: 22,
+    color: palette.inkMuted,
+  },
   label: {
     fontFamily: fonts.bodySemi,
     fontSize: 13,

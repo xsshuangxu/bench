@@ -1,9 +1,14 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
-import { aiService, NoOpAIService } from '../services/ai';
-import { entitlementService, FREE_LIMITS } from '../services/entitlements';
 import { FEATURE_FLAGS, isFeatureEnabled } from '../config/featureFlags';
+import { aiService, NoOpAIService } from '../services/ai';
+import {
+  analyticsService,
+  NoOpAnalyticsService,
+  type AnalyticsEvent,
+} from '../services/analytics';
+import { entitlementService, FREE_LIMITS } from '../services/entitlements';
 
 describe('NoOpAIService', () => {
   it('returns empty openers', async () => {
@@ -53,5 +58,24 @@ describe('feature flags', () => {
 
   it('allows mock location in demo', () => {
     assert.equal(FEATURE_FLAGS.mock_location_enabled, true);
+  });
+});
+
+describe('NoOpAnalyticsService', () => {
+  it('accepts bible north-star events without throwing', () => {
+    const events: AnalyticsEvent[] = [
+      'onboarding_completed',
+      'venue_confirmed',
+      'presence_started',
+      'invitation_sent',
+      'meet_confirmed',
+      'usefulness_submitted',
+      'contact_mutual',
+      'report_submitted',
+    ];
+    assert.ok(analyticsService instanceof NoOpAnalyticsService);
+    for (const event of events) {
+      analyticsService.track(event, { demo: true });
+    }
   });
 });

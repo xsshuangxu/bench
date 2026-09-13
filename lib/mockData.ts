@@ -30,6 +30,13 @@ export const MOCK_VENUES: Venue[] = [
     openUntil: '17:45',
     adultsPresent: 3,
   },
+  {
+    id: 'v-quiet',
+    name: 'Willow Path Play Spot',
+    areaLabel: 'Willow Path · quiet corner',
+    openUntil: '18:15',
+    adultsPresent: 0,
+  },
 ];
 
 export const MOCK_ADULTS: AdultProfile[] = [
