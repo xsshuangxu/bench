@@ -10,7 +10,9 @@
     "web": "expo start --web",
     "typecheck": "tsc --noEmit",
     "test": "npx tsx --test src/__tests__/**/*.test.ts",
-    "lint": "tsc --noEmit"
+    "lint": "tsc --noEmit",
+    "export:web": "expo export --platform web",
+    "serve:web": "npx serve dist -l 3456"
   },
   "dependencies": {
     "@expo-google-fonts/fraunces": "^0.4.1",

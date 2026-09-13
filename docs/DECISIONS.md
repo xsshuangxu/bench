@@ -19,3 +19,7 @@ Bench lives only in `xsshuangxu/bench`. No shared code, env, or identifiers with
 ## 2026-09-13 — Empty venue honesty + keep-in-touch
 
 Added a quiet venue with zero adults (never fake activity), presence end-time on Here, mutual keep-in-touch contacts, and local block/report stubs. Analytics uses NoOp and never receives message bodies or coordinates.
+
+## 2026-09-13 — Web demo first, then TestFlight
+
+Ship a static web export for shareable demos (`expo export`, Cloudflare tunnel now, GitHub Pages for permanence). TestFlight waits on Apple Developer + EAS credentials; `eas.json` preview profile targets store/TestFlight.
