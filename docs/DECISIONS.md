@@ -23,3 +23,11 @@ Added a quiet venue with zero adults (never fake activity), presence end-time on
 ## 2026-09-13 — Web demo first, then TestFlight
 
 Ship a static web export for shareable demos (`expo export`, Cloudflare tunnel now, GitHub Pages for permanence). TestFlight waits on Apple Developer + EAS credentials; `eas.json` preview profile targets store/TestFlight.
+
+## 2026-09-13 — Venue coverage without BD; no generic hangouts
+
+Public playgrounds and parent–child play venues may be seeded from open/public datasets (e.g. OSM playgrounds, public park catalogs). Listing a venue does **not** require prior BD, partnership, or operator onboarding. Presence still requires the adult to confirm they are at that coarse venue.
+
+Out of MVP scope: cafés / Starbucks-style hangouts and other non–child-play contexts. Bench stays place-triggered for parents already accompanying children at play venues — not a generic nearby social product.
+
+Venue sponsorship, App Clip entry, and user-created venues remain optional later (feature flags off). They are growth accelerators, not coverage prerequisites.
