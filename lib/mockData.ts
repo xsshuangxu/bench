@@ -1,0 +1,96 @@
+import type { AdultProfile, Venue } from '@/types/bench';
+
+/** Coarse venue labels only — never lat/lng or street-level pins. */
+export const MOCK_VENUES: Venue[] = [
+  {
+    id: 'v-riverside',
+    name: 'Riverside Play Lawn',
+    areaLabel: 'Riverside · east side',
+    openUntil: '18:30',
+    adultsPresent: 7,
+  },
+  {
+    id: 'v-oak',
+    name: 'Oak Grove Pocket Park',
+    areaLabel: 'Oak Grove · near library',
+    openUntil: '19:00',
+    adultsPresent: 4,
+  },
+  {
+    id: 'v-harbor',
+    name: 'Harbor View Playground',
+    areaLabel: 'Harbor district · north gate',
+    openUntil: '18:00',
+    adultsPresent: 9,
+  },
+  {
+    id: 'v-maple',
+    name: 'Maple Court Green',
+    areaLabel: 'Maple Court · court side',
+    openUntil: '17:45',
+    adultsPresent: 3,
+  },
+];
+
+export const MOCK_ADULTS: AdultProfile[] = [
+  {
+    id: 'a-mei',
+    displayName: 'Mei L.',
+    headline: 'Product ops · early-stage SaaS',
+    topics: ['Ops systems', 'Hiring', 'Parent founders'],
+    availabilityMinutes: 20,
+    venueId: 'v-riverside',
+  },
+  {
+    id: 'a-jordan',
+    displayName: 'Jordan K.',
+    headline: 'B2B sales lead',
+    topics: ['Outbound', 'Partnerships'],
+    availabilityMinutes: 15,
+    venueId: 'v-riverside',
+  },
+  {
+    id: 'a-sam',
+    displayName: 'Sam R.',
+    headline: 'Freelance brand designer',
+    topics: ['Brand kits', 'Side projects'],
+    availabilityMinutes: 25,
+    venueId: 'v-riverside',
+  },
+  {
+    id: 'a-priya',
+    displayName: 'Priya N.',
+    headline: 'Fintech PM',
+    topics: ['Payments', 'Roadmaps'],
+    availabilityMinutes: 15,
+    venueId: 'v-oak',
+  },
+  {
+    id: 'a-chris',
+    displayName: 'Chris T.',
+    headline: 'Agency founder',
+    topics: ['Client work', 'Referrals'],
+    availabilityMinutes: 20,
+    venueId: 'v-harbor',
+  },
+  {
+    id: 'a-lena',
+    displayName: 'Lena W.',
+    headline: 'Community builder',
+    topics: ['Events', 'Local collabs'],
+    availabilityMinutes: 30,
+    venueId: 'v-harbor',
+  },
+  {
+    id: 'a-owen',
+    displayName: 'Owen P.',
+    headline: 'Devtools engineer',
+    topics: ['DX', 'Open source'],
+    availabilityMinutes: 15,
+    venueId: 'v-maple',
+  },
+];
+
+export function adultsAtVenue(venueId: string): AdultProfile[] {
+  return MOCK_ADULTS.filter((a) => a.venueId === venueId);
+}
