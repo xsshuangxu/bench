@@ -6,6 +6,7 @@ import Animated, { FadeIn } from 'react-native-reanimated';
 import { Button } from '@/components/ui/Button';
 import { HeroCopy } from '@/components/ui/HeroCopy';
 import { Screen } from '@/components/ui/Screen';
+import { StatusBadge } from '@/components/ui/StatusBadge';
 import { fonts, palette, spacing } from '@/constants/Theme';
 import { useApp } from '@/context/AppContext';
 
@@ -41,13 +42,17 @@ export default function MeetScreen() {
 
   const mm = String(Math.floor(seconds / 60)).padStart(2, '0');
   const ss = String(seconds % 60).padStart(2, '0');
+  const suggestedLeft = Math.max(0, 10 * 60 - seconds);
+  const leftMm = String(Math.floor(suggestedLeft / 60)).padStart(2, '0');
+  const leftSs = String(suggestedLeft % 60).padStart(2, '0');
 
   return (
     <Screen scroll contentStyle={styles.content}>
       <Animated.View entering={FadeIn.duration(500)}>
+        <StatusBadge label="Meet in progress" tone="active" style={styles.topBadge} />
         <HeroCopy
           title={`Meeting ${connection.peerName}`}
-          subtitle={`${connection.venueName} · ${connection.topic}. Keep it brief and in person.`}
+          subtitle="Keep it brief and in person. Coordination only — not an open chat."
         />
       </Animated.View>
 
@@ -59,10 +64,26 @@ export default function MeetScreen() {
         <Text style={styles.hint}>Suggested window ~10 minutes</Text>
       </View>
 
-      <View style={styles.tips}>
-        <Text style={styles.tip}>• Stay near the play area — don’t wander off alone.</Text>
-        <Text style={styles.tip}>• No child details. Adult topics only.</Text>
-        <Text style={styles.tip}>• End courteously when time’s up.</Text>
+      <View style={styles.card}>
+        <Text style={styles.cardTitle}>Meet window</Text>
+        <Text style={styles.cardBody}>
+          Suggested remaining: {leftMm}:{leftSs}
+        </Text>
+        <Text style={styles.cardMeta}>
+          {connection.venueName} · {connection.topic}
+        </Text>
+      </View>
+
+      <View style={styles.card}>
+        <Text style={styles.cardTitle}>Safety reminder</Text>
+        <Text style={styles.cardBody}>Stay near the play area. Adult topics only. No child details.</Text>
+      </View>
+
+      <View style={styles.card}>
+        <Text style={styles.cardTitle}>How to wrap</Text>
+        <Text style={styles.cardBody}>
+          End courteously when time’s up, then leave private feedback. Keep-in-touch is mutual only.
+        </Text>
       </View>
 
       <Button
@@ -81,6 +102,9 @@ export default function MeetScreen() {
 const styles = StyleSheet.create({
   content: {
     paddingBottom: spacing.xxl,
+  },
+  topBadge: {
+    marginBottom: spacing.sm,
   },
   timerCard: {
     alignItems: 'center',
@@ -108,17 +132,34 @@ const styles = StyleSheet.create({
     fontFamily: fonts.body,
     color: palette.inkMuted,
   },
-  tips: {
-    gap: 8,
-    marginBottom: spacing.lg,
+  card: {
+    backgroundColor: palette.white,
+    borderRadius: 16,
+    borderWidth: 1,
+    borderColor: palette.border,
+    padding: spacing.lg,
+    gap: 4,
+    marginBottom: spacing.md,
   },
-  tip: {
+  cardTitle: {
+    fontFamily: fonts.bodyBold,
+    fontSize: 16,
+    color: palette.ink,
+  },
+  cardBody: {
     fontFamily: fonts.body,
     fontSize: 15,
-    color: palette.ink,
     lineHeight: 22,
+    color: palette.ink,
+  },
+  cardMeta: {
+    marginTop: 4,
+    fontFamily: fonts.body,
+    fontSize: 13,
+    color: palette.inkMuted,
   },
   cta: {
+    marginTop: spacing.sm,
     marginBottom: spacing.lg,
   },
 });
