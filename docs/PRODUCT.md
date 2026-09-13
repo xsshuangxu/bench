@@ -69,6 +69,10 @@ Trigger: “I am already here, I have a short period of availability, and I am o
 
 The product does **not** promise a deal, lead, job, investment, or sale. It promises a safe and efficient opportunity to initiate a real conversation with another willing adult.
 
+### Venue coverage (MVP)
+
+Public playgrounds and parent–child play venues are listed from open/public data — **no prior BD or venue partnership required**. Adults still confirm presence at a coarse venue label. Cafés and other non–play hangouts are out of scope so Bench does not become a generic nearby social app.
+
 ### Effective session
 
 1. User enters a verified venue context.
