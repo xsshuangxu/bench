@@ -1,9 +1,25 @@
+export type VenueType =
+  | 'public_playground'
+  | 'indoor_play_center'
+  | 'trampoline_park'
+  | 'family_entertainment'
+  | 'other';
+
 export type Venue = {
   id: string;
   name: string;
   areaLabel: string; // coarse area only — never precise coords
+  venueType: VenueType;
   openUntil: string;
   adultsPresent: number;
+};
+
+export const VENUE_TYPE_LABEL: Record<VenueType, string> = {
+  public_playground: 'Public playground',
+  indoor_play_center: 'Indoor play',
+  trampoline_park: 'Trampoline park',
+  family_entertainment: 'Family entertainment',
+  other: 'Play venue',
 };
 
 export type AdultProfile = {

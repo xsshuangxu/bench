@@ -1,16 +1,26 @@
 import { router } from 'expo-router';
-import { useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { useMemo, useState } from 'react';
+import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import Animated, { FadeIn, FadeInDown } from 'react-native-reanimated';
 
 import { Button } from '@/components/ui/Button';
 import { HeroCopy } from '@/components/ui/HeroCopy';
 import { Screen } from '@/components/ui/Screen';
+import { StatusBadge } from '@/components/ui/StatusBadge';
 import { fonts, palette, spacing } from '@/constants/Theme';
 import { useApp } from '@/context/AppContext';
 import type { PresenceMinutes } from '@/types/bench';
+import { VENUE_TYPE_LABEL } from '@/types/bench';
 
 const PRESENCE_OPTIONS: PresenceMinutes[] = [15, 30, 60];
+
+function remainingLabel(availableUntil: string | null, presenceMinutes: number) {
+  if (!availableUntil) return `${presenceMinutes} min open`;
+  const ms = new Date(availableUntil).getTime() - Date.now();
+  if (ms <= 0) return 'Ending';
+  const mins = Math.max(1, Math.ceil(ms / 60000));
+  return `Available ${mins} min`;
+}
 
 export default function HereScreen() {
   const {
@@ -26,15 +36,34 @@ export default function HereScreen() {
     closeHere,
   } = useApp();
   const [error, setError] = useState<string | null>(null);
+  const [query, setQuery] = useState('');
+  const [selectedVenueId, setSelectedVenueId] = useState<string | null>(null);
+  const [missingNote, setMissingNote] = useState<string | null>(null);
+
   const activeVenue = venues.find((v) => v.id === activeVenueId);
+  const selectedVenue = venues.find((v) => v.id === selectedVenueId);
+
+  const filteredVenues = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!q) return venues;
+    return venues.filter((v) => {
+      const hay = `${v.name} ${v.areaLabel} ${VENUE_TYPE_LABEL[v.venueType]}`.toLowerCase();
+      return hay.includes(q);
+    });
+  }, [venues, query]);
 
   if (hereOpen && activeVenue) {
     return (
       <Screen scroll>
         <Animated.View entering={FadeIn.duration(400)}>
+          <StatusBadge
+            label={remainingLabel(availableUntil, presenceMinutes)}
+            tone="active"
+            style={styles.topBadge}
+          />
           <HeroCopy
-            title={`Open at ${activeVenue.name}`}
-            subtitle={`${activeVenue.areaLabel} · park open until ${activeVenue.openUntil}. Adults only — never precise pins.`}
+            title={activeVenue.name}
+            subtitle={`${VENUE_TYPE_LABEL[activeVenue.venueType]} · ${activeVenue.areaLabel}. Adults only — never precise pins.`}
           />
         </Animated.View>
 
@@ -48,11 +77,17 @@ export default function HereScreen() {
                 })
               : `${presenceMinutes} min`}
           </Text>
-          <Text style={styles.availabilityHint}>Presence ends automatically. You can close early anytime.</Text>
+          <Text style={styles.availabilityHint}>
+            Presence ends automatically. You can close early anytime.
+          </Text>
         </View>
 
         <View style={styles.metaRow}>
-          <Text style={styles.meta}>{adultsHere.length} adults nearby</Text>
+          <Text style={styles.meta}>
+            {adultsHere.length === 0
+              ? 'Quiet venue'
+              : `${adultsHere.length} adults open nearby`}
+          </Text>
           <Pressable onPress={closeHere}>
             <Text style={styles.link}>Close Here</Text>
           </Pressable>
@@ -60,9 +95,11 @@ export default function HereScreen() {
 
         {adultsHere.length === 0 ? (
           <View style={styles.emptyCard}>
+            <StatusBadge label="Honest empty" tone="quiet" />
             <Text style={styles.emptyTitle}>Nobody else is open here right now</Text>
             <Text style={styles.emptyBody}>
-              Bench never invents activity. Stay present if you like — you’ll see adults only when they also open Here.
+              Bench never invents activity. Stay present if you like — you’ll see adults only when
+              they also open Here.
             </Text>
           </View>
         ) : (
@@ -97,11 +134,11 @@ export default function HereScreen() {
   return (
     <Screen scroll>
       <HeroCopy
-        title="You’re already at the park"
-        subtitle="Confirm the venue you’re standing in, set how long you’re open, then activate. Bench never shows exact coordinates."
+        title="Find your playground"
+        subtitle="One step at a time: set how long you’re open, confirm the play venue you’re already in, then start Here."
       />
 
-      <Text style={styles.label}>Availability</Text>
+      <Text style={styles.stepLabel}>1 · How long are you open?</Text>
       <View style={styles.presenceRow}>
         {PRESENCE_OPTIONS.map((mins) => (
           <Pressable
@@ -119,34 +156,86 @@ export default function HereScreen() {
         ))}
       </View>
 
+      <Text style={styles.stepLabel}>2 · Which venue are you at?</Text>
+      <TextInput
+        value={query}
+        onChangeText={setQuery}
+        placeholder="Try a park name or area"
+        placeholderTextColor={palette.inkMuted}
+        style={styles.search}
+        autoCorrect={false}
+        autoCapitalize="none"
+      />
+
       <Text style={styles.quota}>{remainingHere} free Here opens left today</Text>
       {error ? <Text style={styles.error}>{error}</Text> : null}
 
       <View style={styles.list}>
-        {venues.map((venue) => (
-          <Pressable
-            key={venue.id}
-            style={styles.venue}
-            onPress={() => {
-              const result = openHere(venue.id);
-              if (!result.ok) setError(result.reason ?? 'Unable to open Here');
-              else setError(null);
-            }}>
-            <Text style={styles.venueName}>{venue.name}</Text>
-            <Text style={styles.venueArea}>{venue.areaLabel}</Text>
-            <Text style={styles.venueMeta}>
-              Open until {venue.openUntil} · ~{venue.adultsPresent} adults present
-            </Text>
-            <Text style={styles.openCta}>Open to a business conversation</Text>
-          </Pressable>
-        ))}
+        {filteredVenues.map((venue) => {
+          const selected = selectedVenueId === venue.id;
+          return (
+            <Pressable
+              key={venue.id}
+              style={[styles.venue, selected && styles.venueSelected]}
+              onPress={() => {
+                setSelectedVenueId(venue.id);
+                setError(null);
+                setMissingNote(null);
+              }}>
+              <View style={styles.venueHeader}>
+                <Text style={styles.venueName}>{venue.name}</Text>
+                {selected ? <StatusBadge label="Selected" tone="active" /> : null}
+              </View>
+              <Text style={styles.venueArea}>
+                {VENUE_TYPE_LABEL[venue.venueType]} · {venue.areaLabel}
+              </Text>
+              <Text style={styles.venueMeta}>
+                Open until {venue.openUntil}
+                {venue.adultsPresent === 0
+                  ? ' · quiet right now'
+                  : ` · ~${venue.adultsPresent} adults may be around`}
+              </Text>
+            </Pressable>
+          );
+        })}
       </View>
+
+      <Pressable
+        onPress={() =>
+          setMissingNote(
+            'Thanks — missing play venues can be reported for review. No café hangouts; parent–child play places only.',
+          )
+        }>
+        <Text style={styles.missingLink}>Venue not listed? Report a missing play spot</Text>
+      </Pressable>
+      {missingNote ? <Text style={styles.missingBody}>{missingNote}</Text> : null}
+
+      <Button
+        label={
+          selectedVenue
+            ? `I'm here · open for ${presenceMinutes} min`
+            : 'Select a venue to continue'
+        }
+        disabled={!selectedVenue}
+        onPress={() => {
+          if (!selectedVenueId) {
+            setError('Select the playground or play venue you’re standing in.');
+            return;
+          }
+          const result = openHere(selectedVenueId);
+          if (!result.ok) setError(result.reason ?? 'Unable to open Here');
+          else setError(null);
+        }}
+        style={styles.primaryCta}
+      />
 
       <Button
         label="How Here works"
         variant="ghost"
         onPress={() =>
-          setError('Open Here = you’re present now. Invites are for ~10-minute face-to-face talks only.')
+          setError(
+            'Open Here = you’re present now at this coarse venue. Invites are for ~10-minute face-to-face talks only.',
+          )
         }
       />
     </Screen>
@@ -154,6 +243,9 @@ export default function HereScreen() {
 }
 
 const styles = StyleSheet.create({
+  topBadge: {
+    marginBottom: spacing.sm,
+  },
   availabilityCard: {
     backgroundColor: palette.white,
     borderRadius: 16,
@@ -199,11 +291,12 @@ const styles = StyleSheet.create({
     lineHeight: 22,
     color: palette.inkMuted,
   },
-  label: {
+  stepLabel: {
     fontFamily: fonts.bodySemi,
     fontSize: 13,
     color: palette.inkMuted,
     marginBottom: spacing.sm,
+    marginTop: spacing.sm,
   },
   presenceRow: {
     flexDirection: 'row',
@@ -229,6 +322,18 @@ const styles = StyleSheet.create({
   presenceTextOn: {
     color: palette.white,
   },
+  search: {
+    backgroundColor: palette.white,
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: palette.border,
+    paddingHorizontal: spacing.md,
+    paddingVertical: 12,
+    fontFamily: fonts.body,
+    fontSize: 16,
+    color: palette.ink,
+    marginBottom: spacing.md,
+  },
   quota: {
     fontFamily: fonts.bodySemi,
     fontSize: 14,
@@ -251,7 +356,18 @@ const styles = StyleSheet.create({
     borderColor: palette.border,
     gap: 4,
   },
+  venueSelected: {
+    borderColor: palette.leaf,
+    backgroundColor: palette.mist,
+  },
+  venueHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    gap: spacing.sm,
+  },
   venueName: {
+    flex: 1,
     fontFamily: fonts.bodyBold,
     fontSize: 18,
     color: palette.ink,
@@ -267,11 +383,21 @@ const styles = StyleSheet.create({
     color: palette.moss,
     marginTop: 6,
   },
-  openCta: {
-    marginTop: spacing.sm,
-    fontFamily: fonts.bodyBold,
+  missingLink: {
+    marginTop: spacing.md,
+    fontFamily: fonts.bodySemi,
     fontSize: 14,
     color: palette.leaf,
+  },
+  missingBody: {
+    marginTop: spacing.sm,
+    fontFamily: fonts.body,
+    fontSize: 13,
+    lineHeight: 19,
+    color: palette.inkMuted,
+  },
+  primaryCta: {
+    marginTop: spacing.lg,
   },
   metaRow: {
     flexDirection: 'row',

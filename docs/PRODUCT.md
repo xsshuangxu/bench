@@ -73,6 +73,10 @@ The product does **not** promise a deal, lead, job, investment, or sale. It prom
 
 Public playgrounds and parent–child play venues are listed from open/public data — **no prior BD or venue partnership required**. Adults still confirm presence at a coarse venue label. Cafés and other non–play hangouts are out of scope so Bench does not become a generic nearby social app.
 
+### UX posture (MVP)
+
+Here is a short task funnel (duration → confirm play venue → open presence), not a social feed. Status badges and structured meet cards keep coordination readable. Tabs stay **Here / Connections / Me**. No public activity wall and no referral tab in MVP.
+
 ### Effective session
 
 1. User enters a verified venue context.

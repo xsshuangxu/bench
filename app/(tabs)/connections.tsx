@@ -3,8 +3,38 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { HeroCopy } from '@/components/ui/HeroCopy';
 import { Screen } from '@/components/ui/Screen';
+import { StatusBadge } from '@/components/ui/StatusBadge';
 import { fonts, palette, spacing } from '@/constants/Theme';
 import { useApp } from '@/context/AppContext';
+import type { ConnectionStatus } from '@/types/bench';
+
+function statusTone(status: ConnectionStatus) {
+  switch (status) {
+    case 'accepted':
+      return 'active' as const;
+    case 'pending':
+      return 'pending' as const;
+    case 'completed':
+      return 'done' as const;
+    default:
+      return 'neutral' as const;
+  }
+}
+
+function statusLabel(status: ConnectionStatus) {
+  switch (status) {
+    case 'accepted':
+      return 'Ready to meet';
+    case 'pending':
+      return 'Invite pending';
+    case 'completed':
+      return 'Completed';
+    case 'declined':
+      return 'Declined';
+    default:
+      return status;
+  }
+}
 
 export default function ConnectionsScreen() {
   const { connections, contacts, startMeet } = useApp();
@@ -31,11 +61,13 @@ export default function ConnectionsScreen() {
         <View style={styles.list}>
           {connections.map((c) => (
             <View key={c.id} style={styles.card}>
-              <Text style={styles.name}>{c.peerName}</Text>
+              <View style={styles.cardHeader}>
+                <Text style={styles.name}>{c.peerName}</Text>
+                <StatusBadge label={statusLabel(c.status)} tone={statusTone(c.status)} />
+              </View>
               <Text style={styles.meta}>
                 {c.venueName} · {c.topic}
               </Text>
-              <Text style={styles.status}>Status: {c.status}</Text>
               {c.status === 'accepted' ? (
                 <Pressable
                   style={styles.cta}
@@ -47,7 +79,7 @@ export default function ConnectionsScreen() {
                 </Pressable>
               ) : null}
               {c.status === 'completed' ? (
-                <Text style={styles.done}>Completed · thanks for the feedback</Text>
+                <Text style={styles.done}>Thanks for the feedback</Text>
               ) : null}
             </View>
           ))}
@@ -58,14 +90,18 @@ export default function ConnectionsScreen() {
       {contacts.length === 0 ? (
         <View style={styles.empty}>
           <Text style={styles.emptyBody}>
-            Mutual “Keep in touch” after a meet appears here. One-sided requests do not create a contact.
+            Mutual “Keep in touch” after a meet appears here. One-sided requests do not create a
+            contact.
           </Text>
         </View>
       ) : (
         <View style={styles.list}>
           {contacts.map((c) => (
             <View key={c.peerId} style={styles.card}>
-              <Text style={styles.name}>{c.peerName}</Text>
+              <View style={styles.cardHeader}>
+                <Text style={styles.name}>{c.peerName}</Text>
+                <StatusBadge label="Mutual contact" tone="neutral" />
+              </View>
               <Text style={styles.meta}>
                 {c.venueName} · {c.topic}
               </Text>
@@ -128,7 +164,15 @@ const styles = StyleSheet.create({
     borderColor: palette.border,
     gap: 4,
   },
+  cardHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    gap: spacing.sm,
+    marginBottom: 2,
+  },
   name: {
+    flex: 1,
     fontFamily: fonts.bodyBold,
     fontSize: 17,
     color: palette.ink,
@@ -136,12 +180,6 @@ const styles = StyleSheet.create({
   meta: {
     fontFamily: fonts.body,
     color: palette.inkMuted,
-  },
-  status: {
-    fontFamily: fonts.bodySemi,
-    color: palette.moss,
-    marginTop: 6,
-    textTransform: 'capitalize',
   },
   cta: {
     marginTop: spacing.md,

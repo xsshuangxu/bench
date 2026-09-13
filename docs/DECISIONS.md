@@ -31,3 +31,22 @@ Public playgrounds and parent–child play venues may be seeded from open/public
 Out of MVP scope: cafés / Starbucks-style hangouts and other non–child-play contexts. Bench stays place-triggered for parents already accompanying children at play venues — not a generic nearby social product.
 
 Venue sponsorship, App Clip entry, and user-created venues remain optional later (feature flags off). They are growth accelerators, not coverage prerequisites.
+
+## 2026-09-13 — Borrow task UX patterns; reject social feed patterns
+
+Reference study of Off the Record informed Bench mock UX, selectively:
+
+**Adopted**
+- Single-job steps on Here (duration → search/select venue → primary CTA)
+- Searchable venue list with title + type/area subtitle
+- Status badges for presence / invite / meet state
+- Structured meet cards (window, safety, wrap) instead of open chat
+- Settings-style Me rows (account, entitlements, privacy)
+
+**Rejected**
+- Public activity feed (“who just checked in”)
+- Referral as a primary tab
+- Photo/document upload as venue proof
+- Expanding beyond Here / Connections / Me
+
+Bench remains a place-triggered task product, not a nearby social network.
