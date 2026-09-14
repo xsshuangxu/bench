@@ -59,6 +59,10 @@ describe('feature flags', () => {
   it('allows mock location in demo', () => {
     assert.equal(FEATURE_FLAGS.mock_location_enabled, true);
   });
+
+  it('keeps demo entitlements unlimited during development', () => {
+    assert.equal(FEATURE_FLAGS.demo_unlimited_entitlements_enabled, true);
+  });
 });
 
 describe('NoOpAnalyticsService', () => {

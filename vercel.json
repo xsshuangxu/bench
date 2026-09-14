@@ -1,0 +1,22 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "rewrites": [
+    {
+      "source": "/invite/:peerId",
+      "destination": "/invite/[peerId].html"
+    },
+    {
+      "source": "/meet/:connectionId",
+      "destination": "/meet/[connectionId].html"
+    },
+    {
+      "source": "/feedback/:sessionId",
+      "destination": "/feedback/[sessionId].html"
+    },
+    {
+      "source": "/((?!_expo/|assets/).*)",
+      "destination": "/index.html"
+    }
+  ]
+}

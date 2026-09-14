@@ -14,6 +14,11 @@ export const FEATURE_FLAGS = {
   user_created_venues_enabled: false as boolean,
   /** Demo-only: skip real GPS and use curated venue list */
   mock_location_enabled: true as boolean,
+  /**
+   * Demo / development shell: no daily Here / invite quotas.
+   * Turn off when shipping real free-tier limits.
+   */
+  demo_unlimited_entitlements_enabled: true as boolean,
 };
 
 export type FeatureFlagKey = keyof typeof FEATURE_FLAGS;

@@ -7,7 +7,27 @@ import { Screen } from '@/components/ui/Screen';
 import { fonts, palette, spacing } from '@/constants/Theme';
 import { useApp } from '@/context/AppContext';
 import { FEATURE_FLAGS } from '@/lib/featureFlags';
-import { FREE_ENTITLEMENTS } from '@/lib/entitlements';
+import { FREE_ENTITLEMENTS, isDemoUnlimited } from '@/lib/entitlements';
+
+type Row = { label: string; value: string; muted?: boolean };
+
+function SettingsBlock({ title, rows }: { title: string; rows: Row[] }) {
+  return (
+    <>
+      <Text style={styles.section}>{title}</Text>
+      <View style={styles.card}>
+        {rows.map((row, index) => (
+          <View
+            key={row.label}
+            style={[styles.rowItem, index < rows.length - 1 && styles.rowBorder]}>
+            <Text style={styles.rowLabel}>{row.label}</Text>
+            <Text style={[styles.rowValue, row.muted && styles.rowMuted]}>{row.value}</Text>
+          </View>
+        ))}
+      </View>
+    </>
+  );
+}
 
 export default function MeScreen() {
   const {
@@ -21,54 +41,88 @@ export default function MeScreen() {
     lastFeedbackAt,
   } = useApp();
 
+  const unlimited = isDemoUnlimited();
+
   return (
     <Screen scroll>
       <HeroCopy
         brand
-        title={profile?.headline ?? 'Your profile'}
-        subtitle={profile?.bio}
+        title={profile?.displayName ?? 'Demo adult'}
+        subtitle={profile?.headline ?? 'Your adult profile'}
       />
 
-      <View style={styles.card}>
-        <Text style={styles.cardTitle}>{profile?.displayName ?? 'Demo adult'}</Text>
-        <Text style={styles.topics}>{(profile?.topics ?? []).join(' · ')}</Text>
-      </View>
+      <SettingsBlock
+        title="Account"
+        rows={[
+          { label: 'Display name', value: profile?.displayName ?? '—' },
+          { label: 'Topics', value: (profile?.topics ?? []).join(' · ') || '—' },
+          { label: 'Bio', value: profile?.bio || '—', muted: true },
+        ]}
+      />
 
-      <Text style={styles.section}>Free entitlements</Text>
-      <View style={styles.card}>
-        <Text style={styles.row}>
-          Here opens left: {remainingHere} / {FREE_ENTITLEMENTS.dailyHereOpens}
-        </Text>
-        <Text style={styles.row}>
-          Invites left: {remainingInviteCount} / {FREE_ENTITLEMENTS.dailyInvites}
-        </Text>
-        <Text style={styles.row}>
-          Used today — Here {usage.hereOpensUsed}, invites {usage.invitesUsed}
-        </Text>
-        <Text style={styles.row}>Mutual contacts: {contacts.length}</Text>
-        {lastFeedbackAt ? (
-          <Text style={styles.row}>Last feedback: {new Date(lastFeedbackAt).toLocaleString()}</Text>
-        ) : null}
-      </View>
+      <SettingsBlock
+        title={unlimited ? 'Entitlements (demo unlimited)' : 'Free entitlements'}
+        rows={[
+          {
+            label: 'Here opens left',
+            value: unlimited
+              ? 'Unlimited (dev)'
+              : `${remainingHere} / ${FREE_ENTITLEMENTS.dailyHereOpens}`,
+          },
+          {
+            label: 'Invites left',
+            value: unlimited
+              ? 'Unlimited (dev)'
+              : `${remainingInviteCount} / ${FREE_ENTITLEMENTS.dailyInvites}`,
+          },
+          {
+            label: 'Used today',
+            value: `Here ${usage.hereOpensUsed} · invites ${usage.invitesUsed}`,
+          },
+          { label: 'Mutual contacts', value: String(contacts.length) },
+          {
+            label: 'Last feedback',
+            value: lastFeedbackAt ? new Date(lastFeedbackAt).toLocaleString() : 'None yet',
+            muted: true,
+          },
+        ]}
+      />
 
-      <Text style={styles.section}>Safety</Text>
-      <View style={styles.card}>
-        <Text style={styles.row}>Blocked people: {blockedPeerIds.length}</Text>
-        <Text style={styles.hint}>
-          Block and report are available on invite/meet flows. Account deletion will land with real auth
-          (Milestone 1). Children stay invisible — we never store child identity.
-        </Text>
-      </View>
+      <SettingsBlock
+        title="Privacy & safety"
+        rows={[
+          { label: 'Blocked people', value: String(blockedPeerIds.length) },
+          {
+            label: 'Child data',
+            value: 'Never collected',
+            muted: true,
+          },
+          {
+            label: 'Coordinates to peers',
+            value: 'Never shared',
+            muted: true,
+          },
+          {
+            label: 'Account deletion',
+            value: 'With real auth (M1)',
+            muted: true,
+          },
+        ]}
+      />
 
-      <Text style={styles.section}>Feature flags (default off)</Text>
-      <View style={styles.card}>
-        {Object.entries(FEATURE_FLAGS).map(([key, value]) => (
-          <Text key={key} style={styles.row}>
-            {key}: {value ? 'ON' : 'off'}
-          </Text>
-        ))}
-        <Text style={styles.hint}>NoOp AI is active. Core flows work with every AI flag off.</Text>
-      </View>
+      <SettingsBlock
+        title="Feature flags"
+        rows={Object.entries(FEATURE_FLAGS).map(([key, value]) => ({
+          label: key,
+          value: value ? 'ON' : 'off',
+          muted: !value,
+        }))}
+      />
+
+      <Text style={styles.hint}>
+        Demo entitlements are unlimited while developing. NoOp AI stays on; referral tabs and public
+        activity feeds stay out of Bench. Use Reset demo to clear local mock state.
+      </Text>
 
       <Button
         label="Reset demo"
@@ -84,24 +138,6 @@ export default function MeScreen() {
 }
 
 const styles = StyleSheet.create({
-  card: {
-    backgroundColor: palette.white,
-    borderRadius: 16,
-    padding: spacing.lg,
-    borderWidth: 1,
-    borderColor: palette.border,
-    gap: 6,
-    marginBottom: spacing.md,
-  },
-  cardTitle: {
-    fontFamily: fonts.bodyBold,
-    fontSize: 18,
-    color: palette.ink,
-  },
-  topics: {
-    fontFamily: fonts.body,
-    color: palette.inkMuted,
-  },
   section: {
     fontFamily: fonts.bodySemi,
     fontSize: 13,
@@ -111,20 +147,45 @@ const styles = StyleSheet.create({
     marginBottom: spacing.sm,
     marginTop: spacing.sm,
   },
-  row: {
-    fontFamily: fonts.body,
-    fontSize: 15,
+  card: {
+    backgroundColor: palette.white,
+    borderRadius: 16,
+    paddingHorizontal: spacing.lg,
+    borderWidth: 1,
+    borderColor: palette.border,
+    marginBottom: spacing.md,
+  },
+  rowItem: {
+    paddingVertical: spacing.md,
+    gap: 4,
+  },
+  rowBorder: {
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderBottomColor: palette.border,
+  },
+  rowLabel: {
+    fontFamily: fonts.bodySemi,
+    fontSize: 14,
     color: palette.ink,
+  },
+  rowValue: {
+    fontFamily: fonts.body,
+    fontSize: 14,
+    color: palette.ink,
+    lineHeight: 20,
+  },
+  rowMuted: {
+    color: palette.inkMuted,
   },
   hint: {
     fontFamily: fonts.body,
     fontSize: 13,
     color: palette.inkMuted,
-    marginTop: 4,
     lineHeight: 19,
+    marginBottom: spacing.md,
   },
   reset: {
-    marginTop: spacing.lg,
+    marginTop: spacing.sm,
     marginBottom: spacing.xl,
   },
 });
