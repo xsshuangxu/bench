@@ -76,3 +76,15 @@ Venue pick cards get stronger hierarchy (type label, display name, action strip,
 **Bench** stays the working/repo name for now. **Provisional App Store display name: Good Ten** — names the ~10-minute useful face-to-face outcome; ZH subtitle draft「场边十分钟正事」. Full shortlist and rationale: `docs/NAMING-AND-MATCHING.md`. Trademark / store collision check still required before App Store Connect.
 
 Matching for V-next: **present-tense session intents over CV**. Browse shows open window + topic chips + optional soft line; company/title/pedigree stay off the card and unlock only after mutual consent. Sort by intent overlap, never prestige. Goal: useful 10-minute talks without class theater.
+
+## 2026-09-14 — Match topics, not titles; three privacy layers
+
+Core matching change: **do not match identity roles** (VP, owner, full-time parent, sales, engineer, investor). Match **what both sides are willing to discuss now**, time left, and a topic both can enter.
+
+Privacy structure (detail in `docs/NAMING-AND-MATCHING.md`):
+
+1. **Platform-only:** real name, phone/Apple login, 18+, verification internals, account age. Peers only see flat **Identity checked** — no verification tiers.  
+2. **Pre-accept:** initial/handle, languages, minutes left, 愿意聊 / 可以分享 / 想听听, Identity checked. No company, title, income, school, LinkedIn, ratings, child data; avatar not required.  
+3. **Post-accept:** first name, optional avatar/clothing cue, coarse meet area, optional one-liner, suggested opener. External contacts / full identity / company / LinkedIn only after **mutual keep-in-touch**.
+
+Input rule: every field is drop-off risk — require venue + duration + ≥1 topic; keep share/hear optional and short; prefer chips and “same as last time” over typing.
