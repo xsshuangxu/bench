@@ -2,7 +2,7 @@
 
 **Version:** 0.1  
 **Status:** Source of truth for Bench development  
-**Working name:** Bench  
+**Working name:** Bench（上架显示名待定 — 见 `docs/NAMING-AND-MATCHING.md`）  
 **Tagline:** While they play, you connect. / 他们玩的时候，你连接。  
 **Platform:** iOS first, Android-ready  
 **Relation to MisD:** NONE. Completely separate product, repo, infra, brand, data, and agents.
