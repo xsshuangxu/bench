@@ -10,8 +10,9 @@ import { StatusBadge } from '@/components/ui/StatusBadge';
 import { fonts, palette, spacing } from '@/constants/Theme';
 import { useApp } from '@/context/AppContext';
 import { isDemoUnlimited } from '@/lib/entitlements';
-import type { PresenceMinutes, Venue } from '@/types/bench';
-import { VENUE_TYPE_LABEL } from '@/types/bench';
+import { overlapTopics } from '@/lib/mockData';
+import type { AdultProfile, PresenceMinutes, Venue } from '@/types/bench';
+import { VENUE_TYPE_LABEL, WILLING_TOPIC_CHIPS } from '@/types/bench';
 
 const PRESENCE_OPTIONS: PresenceMinutes[] = [15, 30, 60];
 
@@ -21,6 +22,54 @@ function remainingLabel(availableUntil: string | null, presenceMinutes: number) 
   if (ms <= 0) return 'Ending';
   const mins = Math.max(1, Math.ceil(ms / 60000));
   return `Available ${mins} min`;
+}
+
+function Layer2Card({
+  adult,
+  myTopics,
+  index,
+}: {
+  adult: AdultProfile;
+  myTopics: string[];
+  index: number;
+}) {
+  const overlap = overlapTopics(myTopics, adult.willingTopics);
+  return (
+    <Animated.View entering={FadeInDown.delay(80 * index).duration(350)}>
+      <Pressable
+        style={({ pressed }) => [styles.person, pressed && styles.personPressed]}
+        onPress={() => router.push(`/invite/${adult.id}`)}>
+        <View style={styles.personBody}>
+          <Text style={styles.personMeta}>
+            {adult.handle} · 还有{adult.availabilityMinutes}分钟 · {adult.languages.join('/')}
+          </Text>
+          <Text style={styles.personLine}>
+            <Text style={styles.personLabel}>愿意聊：</Text>
+            {adult.willingTopics.join('、')}
+          </Text>
+          {adult.canShare ? (
+            <Text style={styles.personLine}>
+              <Text style={styles.personLabel}>可以分享：</Text>
+              {adult.canShare}
+            </Text>
+          ) : null}
+          {adult.wantToHear ? (
+            <Text style={styles.personLine}>
+              <Text style={styles.personLabel}>想听听：</Text>
+              {adult.wantToHear}
+            </Text>
+          ) : null}
+          {overlap.length > 0 ? (
+            <Text style={styles.overlap}>Overlap · {overlap.join(' · ')}</Text>
+          ) : null}
+          {adult.identityChecked ? (
+            <Text style={styles.checked}>✓ Identity checked</Text>
+          ) : null}
+        </View>
+        <Text style={styles.chev}>Invite</Text>
+      </Pressable>
+    </Animated.View>
+  );
 }
 
 function VenueCard({
@@ -73,15 +122,23 @@ export default function HereScreen() {
     remainingHere,
     presenceMinutes,
     availableUntil,
+    sessionTopics,
+    sessionCanShare,
+    sessionWantToHear,
     setPresenceMinutes,
+    setSessionTopics,
+    setSessionCanShare,
+    setSessionWantToHear,
     openHere,
     closeHere,
   } = useApp();
   const [error, setError] = useState<string | null>(null);
   const [query, setQuery] = useState('');
   const [missingNote, setMissingNote] = useState<string | null>(null);
+  const [showOptional, setShowOptional] = useState(false);
 
   const activeVenue = venues.find((v) => v.id === activeVenueId);
+  const canBrowse = sessionTopics.length >= 1;
 
   const filteredVenues = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -91,6 +148,14 @@ export default function HereScreen() {
       return hay.includes(q);
     });
   }, [venues, query]);
+
+  const toggleTopic = (topic: string) => {
+    setSessionTopics(
+      sessionTopics.includes(topic)
+        ? sessionTopics.filter((t) => t !== topic)
+        : [...sessionTopics, topic].slice(0, 4),
+    );
+  };
 
   const confirmVenue = (venueId: string) => {
     setMissingNote(null);
@@ -119,7 +184,7 @@ export default function HereScreen() {
           />
           <HeroCopy
             title={activeVenue.name}
-            subtitle={`${VENUE_TYPE_LABEL[activeVenue.venueType]} · ${activeVenue.areaLabel}. Adults open nearby — never precise pins.`}
+            subtitle={`${VENUE_TYPE_LABEL[activeVenue.venueType]} · ${activeVenue.areaLabel}. Match on what you’re willing to discuss now — not titles.`}
           />
         </Animated.View>
 
@@ -141,33 +206,74 @@ export default function HereScreen() {
           ))}
         </View>
 
-        <View style={styles.availabilityCard}>
-          <Text style={styles.availabilityLabel}>You’re open until</Text>
-          <Text style={styles.availabilityTime}>
-            {availableUntil
-              ? new Date(availableUntil).toLocaleTimeString([], {
-                  hour: '2-digit',
-                  minute: '2-digit',
-                })
-              : `${presenceMinutes} min`}
-          </Text>
-          <Text style={styles.availabilityHint}>
-            Change the duration above anytime. Presence ends automatically, or close early below.
-          </Text>
+        <Text style={styles.stepLabel}>愿意聊 · pick ≥1 topic</Text>
+        <View style={styles.topicWrap}>
+          {WILLING_TOPIC_CHIPS.map((topic) => {
+            const on = sessionTopics.includes(topic);
+            return (
+              <Pressable
+                key={topic}
+                onPress={() => toggleTopic(topic)}
+                style={[styles.topicChip, on && styles.topicChipOn]}>
+                <Text style={[styles.topicChipText, on && styles.topicChipTextOn]}>{topic}</Text>
+              </Pressable>
+            );
+          })}
         </View>
+        {!canBrowse ? (
+          <Text style={styles.topicHint}>Nearby adults appear after you pick a topic.</Text>
+        ) : null}
+
+        <Pressable onPress={() => setShowOptional((v) => !v)}>
+          <Text style={styles.optionalToggle}>
+            {showOptional ? 'Hide optional lines' : 'Optional: 可以分享 / 想听听'}
+          </Text>
+        </Pressable>
+        {showOptional ? (
+          <View style={styles.optionalBox}>
+            <Text style={styles.optionalLabel}>可以分享</Text>
+            <TextInput
+              value={sessionCanShare}
+              onChangeText={setSessionCanShare}
+              placeholder="One short perspective (skip OK)"
+              placeholderTextColor={palette.inkMuted}
+              style={styles.optionalInput}
+              maxLength={60}
+            />
+            <Text style={styles.optionalLabel}>想听听</Text>
+            <TextInput
+              value={sessionWantToHear}
+              onChangeText={setSessionWantToHear}
+              placeholder="What you hope to hear (skip OK)"
+              placeholderTextColor={palette.inkMuted}
+              style={styles.optionalInput}
+              maxLength={60}
+            />
+          </View>
+        ) : null}
 
         <View style={styles.metaRow}>
           <Text style={styles.meta}>
-            {adultsHere.length === 0
-              ? 'Quiet venue'
-              : `${adultsHere.length} adults open nearby`}
+            {!canBrowse
+              ? 'Set a topic to browse'
+              : adultsHere.length === 0
+                ? 'Quiet venue'
+                : `${adultsHere.length} adults open nearby`}
           </Text>
           <Pressable onPress={handleChangeVenue}>
             <Text style={styles.link}>Change venue</Text>
           </Pressable>
         </View>
 
-        {adultsHere.length === 0 ? (
+        {!canBrowse ? (
+          <View style={styles.emptyCard}>
+            <StatusBadge label="Almost open" tone="pending" />
+            <Text style={styles.emptyTitle}>What are you willing to discuss today?</Text>
+            <Text style={styles.emptyBody}>
+              We match on present-tense topics — not job titles. One chip is enough.
+            </Text>
+          </View>
+        ) : adultsHere.length === 0 ? (
           <View style={styles.emptyCard}>
             <StatusBadge label="Honest empty" tone="quiet" />
             <Text style={styles.emptyTitle}>Nobody else is open here right now</Text>
@@ -179,25 +285,12 @@ export default function HereScreen() {
         ) : (
           <View style={styles.list}>
             {adultsHere.map((adult, index) => (
-              <Animated.View
+              <Layer2Card
                 key={adult.id}
-                entering={FadeInDown.delay(80 * index).duration(350)}>
-                <Pressable
-                  style={({ pressed }) => [styles.person, pressed && styles.personPressed]}
-                  onPress={() => router.push(`/invite/${adult.id}`)}>
-                  <View style={styles.avatar}>
-                    <Text style={styles.avatarText}>{adult.displayName.slice(0, 1)}</Text>
-                  </View>
-                  <View style={styles.personBody}>
-                    <Text style={styles.personName}>{adult.displayName}</Text>
-                    <Text style={styles.personHeadline}>{adult.headline}</Text>
-                    <Text style={styles.personTopics}>
-                      {adult.topics.join(' · ')} · ~{adult.availabilityMinutes} min
-                    </Text>
-                  </View>
-                  <Text style={styles.chev}>Invite</Text>
-                </Pressable>
-              </Animated.View>
+                adult={adult}
+                myTopics={sessionTopics}
+                index={index}
+              />
             ))}
           </View>
         )}
@@ -209,7 +302,7 @@ export default function HereScreen() {
     <Screen scroll contentStyle={styles.tabPad}>
       <HeroCopy
         title="Confirm your playground"
-        subtitle="Tap a venue card to confirm you’re there. Next you’ll set how long you’re open and see people nearby."
+        subtitle="Tap a venue card to confirm you’re there. Next: how long you’re open, one topic, then people nearby."
       />
 
       <Text style={styles.stepLabel}>Which venue are you at?</Text>
@@ -251,7 +344,7 @@ export default function HereScreen() {
         variant="ghost"
         onPress={() =>
           setError(
-            'Tap a playground card to confirm. Then set how long you’re open and invite nearby adults for ~10-minute face-to-face talks.',
+            'Tap a playground card → set duration → pick ≥1 topic → invite nearby adults for ~10-minute face-to-face talks.',
           )
         }
       />
@@ -265,32 +358,6 @@ const styles = StyleSheet.create({
   },
   topBadge: {
     marginBottom: spacing.sm,
-  },
-  availabilityCard: {
-    backgroundColor: palette.white,
-    borderRadius: 16,
-    borderWidth: 1,
-    borderColor: palette.border,
-    padding: spacing.lg,
-    marginBottom: spacing.md,
-    gap: 4,
-  },
-  availabilityLabel: {
-    fontFamily: fonts.bodySemi,
-    fontSize: 12,
-    color: palette.inkMuted,
-    textTransform: 'uppercase',
-    letterSpacing: 0.7,
-  },
-  availabilityTime: {
-    fontFamily: fonts.display,
-    fontSize: 32,
-    color: palette.leafDeep,
-  },
-  availabilityHint: {
-    fontFamily: fonts.body,
-    fontSize: 13,
-    color: palette.inkMuted,
   },
   emptyCard: {
     backgroundColor: palette.white,
@@ -341,6 +408,64 @@ const styles = StyleSheet.create({
   },
   presenceTextOn: {
     color: palette.white,
+  },
+  topicWrap: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 8,
+    marginBottom: spacing.sm,
+  },
+  topicChip: {
+    borderRadius: 10,
+    borderWidth: 1,
+    borderColor: palette.border,
+    backgroundColor: palette.white,
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+  },
+  topicChipOn: {
+    backgroundColor: palette.leaf,
+    borderColor: palette.leaf,
+  },
+  topicChipText: {
+    fontFamily: fonts.bodySemi,
+    fontSize: 13,
+    color: palette.ink,
+  },
+  topicChipTextOn: {
+    color: palette.white,
+  },
+  topicHint: {
+    fontFamily: fonts.body,
+    fontSize: 13,
+    color: palette.inkMuted,
+    marginBottom: spacing.sm,
+  },
+  optionalToggle: {
+    fontFamily: fonts.bodySemi,
+    fontSize: 13,
+    color: palette.leaf,
+    marginBottom: spacing.sm,
+  },
+  optionalBox: {
+    gap: 6,
+    marginBottom: spacing.md,
+  },
+  optionalLabel: {
+    fontFamily: fonts.bodySemi,
+    fontSize: 12,
+    color: palette.inkMuted,
+  },
+  optionalInput: {
+    backgroundColor: palette.white,
+    borderRadius: 10,
+    borderWidth: 1,
+    borderColor: palette.border,
+    paddingHorizontal: spacing.md,
+    paddingVertical: 10,
+    fontFamily: fonts.body,
+    fontSize: 15,
+    color: palette.ink,
   },
   search: {
     backgroundColor: palette.white,
@@ -475,6 +600,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     marginBottom: spacing.md,
+    marginTop: spacing.sm,
   },
   meta: {
     fontFamily: fonts.bodySemi,
@@ -486,7 +612,7 @@ const styles = StyleSheet.create({
   },
   person: {
     flexDirection: 'row',
-    alignItems: 'center',
+    alignItems: 'flex-start',
     gap: spacing.md,
     backgroundColor: palette.white,
     borderRadius: 16,
@@ -498,42 +624,41 @@ const styles = StyleSheet.create({
     backgroundColor: palette.mist,
     borderColor: palette.leaf,
   },
-  avatar: {
-    width: 44,
-    height: 44,
-    borderRadius: 22,
-    backgroundColor: palette.mistDeep,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  avatarText: {
-    fontFamily: fonts.display,
-    fontSize: 20,
-    color: palette.leafDeep,
-  },
   personBody: {
     flex: 1,
-    gap: 2,
+    gap: 4,
   },
-  personName: {
+  personMeta: {
     fontFamily: fonts.bodyBold,
-    fontSize: 16,
+    fontSize: 15,
     color: palette.ink,
   },
-  personHeadline: {
+  personLine: {
     fontFamily: fonts.body,
-    fontSize: 14,
+    fontSize: 13,
+    lineHeight: 19,
+    color: palette.ink,
+  },
+  personLabel: {
+    fontFamily: fonts.bodySemi,
     color: palette.inkMuted,
   },
-  personTopics: {
-    fontFamily: fonts.body,
+  overlap: {
+    marginTop: 2,
+    fontFamily: fonts.bodySemi,
+    fontSize: 12,
+    color: palette.leafDeep,
+  },
+  checked: {
+    marginTop: 2,
+    fontFamily: fonts.bodySemi,
     fontSize: 12,
     color: palette.moss,
-    marginTop: 2,
   },
   chev: {
     fontFamily: fonts.bodyBold,
     color: palette.leaf,
     fontSize: 13,
+    marginTop: 2,
   },
 });

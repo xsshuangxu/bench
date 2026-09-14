@@ -76,7 +76,11 @@ Public playgrounds and parent–child play venues are listed from open/public da
 
 ### UX posture (MVP)
 
-Here is a short task funnel (**confirm play venue first** → set duration on the nearby-adults screen → invite), not a social feed. Status badges and structured meet cards keep coordination readable. Tabs stay **Here / Connections / Me**. No public activity wall and no referral tab in MVP.
+Here is a short task funnel (**confirm play venue first** → set duration + ≥1 topic chip on the nearby-adults screen → invite), not a social feed. Status badges and structured meet cards keep coordination readable. Tabs stay **Here / Connections / Me**. No public activity wall and no referral tab in MVP.
+
+### Matching & privacy (V-next locked in design)
+
+**Match topics and willingness now — not identity roles** (VP, owner, full-time parent, sales, engineer, investor). Browse shows handle · time left · languages · 愿意聊 / 可以分享 / 想听听 · flat **Identity checked**. Company, title, income, school, LinkedIn, ratings, and child data stay off the card. After mutual accept: first name, optional clothing cue, coarse meet area, suggested opener. External contacts unlock only after **mutual keep-in-touch**. Detail: `docs/NAMING-AND-MATCHING.md`, `docs/PRIVACY-DATA-MAP.md`.
 
 ### Effective session
 

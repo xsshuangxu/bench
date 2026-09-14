@@ -40,6 +40,8 @@ export default function MeetScreen() {
     );
   }
 
+  const session =
+    meetSession?.connectionId === connection.id ? meetSession : null;
   const mm = String(Math.floor(seconds / 60)).padStart(2, '0');
   const ss = String(seconds % 60).padStart(2, '0');
   const suggestedLeft = Math.max(0, 10 * 60 - seconds);
@@ -51,8 +53,8 @@ export default function MeetScreen() {
       <Animated.View entering={FadeIn.duration(500)}>
         <StatusBadge label="Meet in progress" tone="active" style={styles.topBadge} />
         <HeroCopy
-          title={`Meeting ${connection.peerName}`}
-          subtitle="Keep it brief and in person. Coordination only — not an open chat."
+          title={`Meeting ${connection.peerFirstName}`}
+          subtitle="Layer 3 unlock — enough to find each other. Contacts stay locked until mutual keep-in-touch."
         />
       </Animated.View>
 
@@ -65,24 +67,45 @@ export default function MeetScreen() {
       </View>
 
       <View style={styles.card}>
+        <Text style={styles.cardTitle}>Find each other</Text>
+        <Text style={styles.cardBody}>
+          First name: {connection.peerFirstName}
+        </Text>
+        {session?.clothingCue ? (
+          <Text style={styles.cardBody}>Look for: {session.clothingCue}</Text>
+        ) : (
+          <Text style={styles.cardMeta}>No clothing cue shared — stay near the play area.</Text>
+        )}
+        <Text style={styles.cardMeta}>
+          Meet area: {connection.venueName} (public · coarse label)
+        </Text>
+        {session?.softBackground ? (
+          <Text style={styles.cardMeta}>{session.softBackground}</Text>
+        ) : null}
+      </View>
+
+      <View style={styles.card}>
+        <Text style={styles.cardTitle}>Suggested opener</Text>
+        <Text style={styles.cardBody}>
+          {session?.suggestedOpener ?? `Got ~10 minutes for ${connection.topic}?`}
+        </Text>
+      </View>
+
+      <View style={styles.card}>
         <Text style={styles.cardTitle}>Meet window</Text>
         <Text style={styles.cardBody}>
           Suggested remaining: {leftMm}:{leftSs}
         </Text>
         <Text style={styles.cardMeta}>
-          {connection.venueName} · {connection.topic}
+          Topic: {connection.topic}
         </Text>
       </View>
 
       <View style={styles.card}>
         <Text style={styles.cardTitle}>Safety reminder</Text>
-        <Text style={styles.cardBody}>Stay near the play area. Adult topics only. No child details.</Text>
-      </View>
-
-      <View style={styles.card}>
-        <Text style={styles.cardTitle}>How to wrap</Text>
         <Text style={styles.cardBody}>
-          End courteously when time’s up, then leave private feedback. Keep-in-touch is mutual only.
+          Stay near the play area. Adult topics only. No child details. Full name, company, and
+          LinkedIn stay private until both keep in touch.
         </Text>
       </View>
 

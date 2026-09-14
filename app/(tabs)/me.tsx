@@ -47,16 +47,35 @@ export default function MeScreen() {
     <Screen scroll>
       <HeroCopy
         brand
-        title={profile?.displayName ?? 'Demo adult'}
-        subtitle={profile?.headline ?? 'Your adult profile'}
+        title={profile ? `${profile.handle} · ${profile.firstName}` : 'Demo adult'}
+        subtitle={
+          profile
+            ? `${profile.languages.join(' / ')} · match on topics, not titles`
+            : 'Session intents · Identity checked'
+        }
       />
 
       <SettingsBlock
         title="Account"
         rows={[
-          { label: 'Display name', value: profile?.displayName ?? '—' },
-          { label: 'Topics', value: (profile?.topics ?? []).join(' · ') || '—' },
-          { label: 'Bio', value: profile?.bio || '—', muted: true },
+          { label: 'Handle (Layer 2)', value: profile?.handle ?? '—' },
+          { label: 'First name (Layer 3)', value: profile?.firstName ?? '—' },
+          { label: 'Languages', value: (profile?.languages ?? []).join(' · ') || '—' },
+          {
+            label: '愿意聊',
+            value: (profile?.willingTopics ?? []).join(' · ') || '—',
+          },
+          {
+            label: '可以分享',
+            value: profile?.canShare || '—',
+            muted: true,
+          },
+          {
+            label: '想听听',
+            value: profile?.wantToHear || '—',
+            muted: true,
+          },
+          { label: 'Peer trust mark', value: 'Identity checked', muted: true },
         ]}
       />
 
