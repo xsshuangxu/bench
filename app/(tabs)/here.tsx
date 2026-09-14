@@ -53,9 +53,20 @@ export default function HereScreen() {
     });
   }, [venues, query]);
 
+  const confirmVenue = (venueId: string) => {
+    setSelectedVenueId(venueId);
+    setMissingNote(null);
+    const result = openHere(venueId);
+    if (!result.ok) {
+      setError(result.reason ?? 'Unable to open Here');
+      return;
+    }
+    setError(null);
+  };
+
   if (hereOpen && activeVenue) {
     return (
-      <Screen scroll>
+      <Screen scroll contentStyle={styles.tabPad}>
         <Animated.View entering={FadeIn.duration(400)}>
           <StatusBadge
             label={remainingLabel(availableUntil, presenceMinutes)}
@@ -151,99 +162,118 @@ export default function HereScreen() {
   }
 
   return (
-    <Screen scroll>
-      <HeroCopy
-        title="Confirm your playground"
-        subtitle="First step only: pick the play venue you’re already in. You’ll set how long you’re open on the next screen with people nearby."
-      />
+    <View style={styles.shell}>
+      <Screen scroll contentStyle={styles.pickPad}>
+        <HeroCopy
+          title="Confirm your playground"
+          subtitle="Tap a venue to confirm you’re there. Next you’ll set how long you’re open and see people nearby."
+        />
 
-      <Text style={styles.stepLabel}>Which venue are you at?</Text>
-      <TextInput
-        value={query}
-        onChangeText={setQuery}
-        placeholder="Try a park name or area"
-        placeholderTextColor={palette.inkMuted}
-        style={styles.search}
-        autoCorrect={false}
-        autoCapitalize="none"
-      />
+        <Text style={styles.stepLabel}>Which venue are you at?</Text>
+        <TextInput
+          value={query}
+          onChangeText={setQuery}
+          placeholder="Try a park name or area"
+          placeholderTextColor={palette.inkMuted}
+          style={styles.search}
+          autoCorrect={false}
+          autoCapitalize="none"
+        />
 
-      <Text style={styles.quota}>
-        {isDemoUnlimited()
-          ? 'Demo mode · unlimited Here opens'
-          : `${remainingHere} free Here opens left today`}
-      </Text>
-      {error ? <Text style={styles.error}>{error}</Text> : null}
+        <Text style={styles.quota}>
+          {isDemoUnlimited()
+            ? 'Demo mode · unlimited Here opens'
+            : `${remainingHere} free Here opens left today`}
+        </Text>
+        {error ? <Text style={styles.error}>{error}</Text> : null}
 
-      <View style={styles.list}>
-        {filteredVenues.map((venue) => {
-          const selected = selectedVenueId === venue.id;
-          return (
-            <Pressable
-              key={venue.id}
-              style={[styles.venue, selected && styles.venueSelected]}
-              onPress={() => {
-                setSelectedVenueId(venue.id);
-                setError(null);
-                setMissingNote(null);
-              }}>
-              <View style={styles.venueHeader}>
-                <Text style={styles.venueName}>{venue.name}</Text>
-                {selected ? <StatusBadge label="Selected" tone="active" /> : null}
-              </View>
-              <Text style={styles.venueArea}>
-                {VENUE_TYPE_LABEL[venue.venueType]} · {venue.areaLabel}
-              </Text>
-              <Text style={styles.venueMeta}>
-                Open until {venue.openUntil}
-                {venue.adultsPresent === 0
-                  ? ' · quiet right now'
-                  : ` · ~${venue.adultsPresent} adults may be around`}
-              </Text>
-            </Pressable>
-          );
-        })}
-      </View>
+        <View style={styles.list}>
+          {filteredVenues.map((venue) => {
+            const selected = selectedVenueId === venue.id;
+            return (
+              <Pressable
+                key={venue.id}
+                accessibilityRole="button"
+                accessibilityLabel={`Confirm ${venue.name}`}
+                style={[styles.venue, selected && styles.venueSelected]}
+                onPress={() => confirmVenue(venue.id)}>
+                <View style={styles.venueHeader}>
+                  <Text style={styles.venueName}>{venue.name}</Text>
+                  <StatusBadge label={selected ? 'Confirming…' : 'Select'} tone="active" />
+                </View>
+                <Text style={styles.venueArea}>
+                  {VENUE_TYPE_LABEL[venue.venueType]} · {venue.areaLabel}
+                </Text>
+                <Text style={styles.venueMeta}>
+                  Open until {venue.openUntil}
+                  {venue.adultsPresent === 0
+                    ? ' · quiet right now'
+                    : ` · ~${venue.adultsPresent} adults may be around`}
+                </Text>
+                <Text style={styles.venueCta}>I’m here · continue</Text>
+              </Pressable>
+            );
+          })}
+        </View>
 
-      <Pressable
-        onPress={() =>
-          setMissingNote(
-            'Thanks — missing play venues can be reported for review. No café hangouts; parent–child play places only.',
-          )
-        }>
-        <Text style={styles.missingLink}>Venue not listed? Report a missing play spot</Text>
-      </Pressable>
-      {missingNote ? <Text style={styles.missingBody}>{missingNote}</Text> : null}
+        <Pressable
+          onPress={() =>
+            setMissingNote(
+              'Thanks — missing play venues can be reported for review. No café hangouts; parent–child play places only.',
+            )
+          }>
+          <Text style={styles.missingLink}>Venue not listed? Report a missing play spot</Text>
+        </Pressable>
+        {missingNote ? <Text style={styles.missingBody}>{missingNote}</Text> : null}
 
-      <Button
-        label={selectedVenue ? `Confirm ${selectedVenue.name}` : 'Select a venue to continue'}
-        disabled={!selectedVenue}
-        onPress={() => {
-          if (!selectedVenueId) {
-            setError('Select the playground or play venue you’re standing in.');
-            return;
+        <Button
+          label="How Here works"
+          variant="ghost"
+          onPress={() =>
+            setError(
+              'Tap a playground card to confirm. Then set how long you’re open and invite nearby adults for ~10-minute face-to-face talks.',
+            )
           }
-          const result = openHere(selectedVenueId);
-          if (!result.ok) setError(result.reason ?? 'Unable to open Here');
-          else setError(null);
-        }}
-        style={styles.primaryCta}
-      />
+        />
+      </Screen>
 
-      <Button
-        label="How Here works"
-        variant="ghost"
-        onPress={() =>
-          setError(
-            'Confirm venue first. Then set how long you’re open and invite nearby adults for ~10-minute face-to-face talks.',
-          )
-        }
-      />
-    </Screen>
+      {selectedVenue ? (
+        <View style={styles.stickyBar} pointerEvents="box-none">
+          <Button
+            label={`Confirm ${selectedVenue.name}`}
+            onPress={() => confirmVenue(selectedVenue.id)}
+            style={styles.stickyButton}
+          />
+        </View>
+      ) : null}
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
+  shell: {
+    flex: 1,
+  },
+  tabPad: {
+    paddingBottom: 96,
+  },
+  pickPad: {
+    paddingBottom: 120,
+  },
+  stickyBar: {
+    position: 'absolute',
+    left: 0,
+    right: 0,
+    bottom: 64,
+    paddingHorizontal: spacing.lg,
+    paddingBottom: spacing.sm,
+    backgroundColor: 'rgba(247, 251, 248, 0.96)',
+    borderTopWidth: StyleSheet.hairlineWidth,
+    borderTopColor: palette.border,
+  },
+  stickyButton: {
+    marginTop: spacing.sm,
+  },
   topBadge: {
     marginBottom: spacing.sm,
   },
@@ -384,6 +414,12 @@ const styles = StyleSheet.create({
     color: palette.moss,
     marginTop: 6,
   },
+  venueCta: {
+    marginTop: spacing.sm,
+    fontFamily: fonts.bodyBold,
+    fontSize: 15,
+    color: palette.leaf,
+  },
   missingLink: {
     marginTop: spacing.md,
     fontFamily: fonts.bodySemi,
@@ -396,9 +432,6 @@ const styles = StyleSheet.create({
     fontSize: 13,
     lineHeight: 19,
     color: palette.inkMuted,
-  },
-  primaryCta: {
-    marginTop: spacing.lg,
   },
   metaRow: {
     flexDirection: 'row',

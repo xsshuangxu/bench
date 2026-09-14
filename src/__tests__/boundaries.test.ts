@@ -65,6 +65,17 @@ describe('feature flags', () => {
   });
 });
 
+describe('demo entitlements bypass', () => {
+  it('allows Here opens even after free quota is exhausted', async () => {
+    const { canOpenHere, isDemoUnlimited } = await import('../../lib/entitlements');
+    assert.equal(isDemoUnlimited(), true);
+    assert.equal(
+      canOpenHere({ hereOpensUsed: 99, invitesUsed: 99, activeMeets: 0 }),
+      true,
+    );
+  });
+});
+
 describe('NoOpAnalyticsService', () => {
   it('accepts bible north-star events without throwing', () => {
     const events: AnalyticsEvent[] = [
