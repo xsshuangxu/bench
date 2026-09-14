@@ -13,24 +13,19 @@ import { HeroCopy } from '@/components/ui/HeroCopy';
 import { Screen } from '@/components/ui/Screen';
 import { fonts, palette, spacing } from '@/constants/Theme';
 import { useApp } from '@/context/AppContext';
+import { WILLING_TOPIC_CHIPS } from '@/types/bench';
 
-const TOPIC_OPTIONS = [
-  'Hiring',
-  'Partnerships',
-  'Side projects',
-  'Product',
-  'Sales',
-  'Design',
-  'Fundraising',
-  'Local collabs',
-];
+const LANG_OPTIONS = ['English', '中文', 'Español', 'Other'];
 
 export default function ProfileSetupScreen() {
   const { saveProfile } = useApp();
-  const [displayName, setDisplayName] = useState('Alex M.');
-  const [headline, setHeadline] = useState('Operator · early-stage');
-  const [bio, setBio] = useState('Happy to trade notes for 15 minutes while kids play.');
-  const [topics, setTopics] = useState<string[]>(['Partnerships', 'Product']);
+  const [handle, setHandle] = useState('A');
+  const [firstName, setFirstName] = useState('Alex');
+  const [languages, setLanguages] = useState<string[]>(['English']);
+  const [topics, setTopics] = useState<string[]>(['Partnerships', 'Product idea']);
+  const [canShare, setCanShare] = useState('');
+  const [wantToHear, setWantToHear] = useState('');
+  const [showOptional, setShowOptional] = useState(false);
 
   const toggleTopic = (topic: string) => {
     setTopics((prev) =>
@@ -38,43 +33,62 @@ export default function ProfileSetupScreen() {
     );
   };
 
-  const canContinue = displayName.trim().length > 1 && headline.trim().length > 1 && topics.length > 0;
+  const toggleLang = (lang: string) => {
+    setLanguages((prev) => {
+      if (prev.includes(lang)) {
+        if (prev.length === 1) return prev;
+        return prev.filter((l) => l !== lang);
+      }
+      return [...prev, lang];
+    });
+  };
+
+  const canContinue =
+    handle.trim().length >= 1 && firstName.trim().length >= 1 && topics.length > 0;
 
   return (
     <Screen scroll>
       <HeroCopy
-        title="Your adult profile"
-        subtitle="Only adult professional context. Nothing about children."
+        title="Open lightly"
+        subtitle="Handle + languages + what you’re willing to discuss. No company, title, or photo required."
       />
 
-      <Text style={styles.label}>Display name</Text>
+      <Text style={styles.label}>Handle (initial or nickname)</Text>
       <TextInput
-        value={displayName}
-        onChangeText={setDisplayName}
+        value={handle}
+        onChangeText={(t) => setHandle(t.slice(0, 12))}
+        style={styles.input}
+        placeholder="M"
+        placeholderTextColor={palette.inkMuted}
+        autoCapitalize="characters"
+      />
+
+      <Text style={styles.label}>First name (shown only after accept)</Text>
+      <TextInput
+        value={firstName}
+        onChangeText={setFirstName}
         style={styles.input}
         placeholderTextColor={palette.inkMuted}
       />
 
-      <Text style={styles.label}>Headline</Text>
-      <TextInput
-        value={headline}
-        onChangeText={setHeadline}
-        style={styles.input}
-        placeholderTextColor={palette.inkMuted}
-      />
-
-      <Text style={styles.label}>Short bio</Text>
-      <TextInput
-        value={bio}
-        onChangeText={setBio}
-        style={[styles.input, styles.bio]}
-        multiline
-        placeholderTextColor={palette.inkMuted}
-      />
-
-      <Text style={styles.label}>Topics (up to 4)</Text>
+      <Text style={styles.label}>Languages</Text>
       <View style={styles.topics}>
-        {TOPIC_OPTIONS.map((topic) => {
+        {LANG_OPTIONS.map((lang) => {
+          const on = languages.includes(lang);
+          return (
+            <Pressable
+              key={lang}
+              onPress={() => toggleLang(lang)}
+              style={[styles.topic, on && styles.topicOn]}>
+              <Text style={[styles.topicText, on && styles.topicTextOn]}>{lang}</Text>
+            </Pressable>
+          );
+        })}
+      </View>
+
+      <Text style={styles.label}>愿意聊 · usual topics (≥1)</Text>
+      <View style={styles.topics}>
+        {WILLING_TOPIC_CHIPS.map((topic) => {
           const on = topics.includes(topic);
           return (
             <Pressable
@@ -87,15 +101,45 @@ export default function ProfileSetupScreen() {
         })}
       </View>
 
+      <Pressable onPress={() => setShowOptional((v) => !v)}>
+        <Text style={styles.optionalToggle}>
+          {showOptional ? 'Hide optional' : 'Optional: 可以分享 / 想听听'}
+        </Text>
+      </Pressable>
+      {showOptional ? (
+        <>
+          <Text style={styles.label}>可以分享</Text>
+          <TextInput
+            value={canShare}
+            onChangeText={setCanShare}
+            style={styles.input}
+            placeholder="Short perspective (skip OK)"
+            placeholderTextColor={palette.inkMuted}
+            maxLength={60}
+          />
+          <Text style={styles.label}>想听听</Text>
+          <TextInput
+            value={wantToHear}
+            onChangeText={setWantToHear}
+            style={styles.input}
+            placeholder="What you hope to hear (skip OK)"
+            placeholderTextColor={palette.inkMuted}
+            maxLength={60}
+          />
+        </>
+      ) : null}
+
       <Button
         label="Enter Bench"
         disabled={!canContinue}
         onPress={() => {
           saveProfile({
-            displayName: displayName.trim(),
-            headline: headline.trim(),
-            bio: bio.trim(),
-            topics,
+            handle: handle.trim(),
+            firstName: firstName.trim(),
+            languages,
+            willingTopics: topics,
+            canShare: canShare.trim() || undefined,
+            wantToHear: wantToHear.trim() || undefined,
           });
           router.replace('/(tabs)/here');
         }}
@@ -124,10 +168,6 @@ const styles = StyleSheet.create({
     fontSize: 16,
     color: palette.ink,
   },
-  bio: {
-    minHeight: 88,
-    textAlignVertical: 'top',
-  },
   topics: {
     flexDirection: 'row',
     flexWrap: 'wrap',
@@ -152,6 +192,12 @@ const styles = StyleSheet.create({
   },
   topicTextOn: {
     color: palette.white,
+  },
+  optionalToggle: {
+    marginTop: spacing.md,
+    fontFamily: fonts.bodySemi,
+    fontSize: 13,
+    color: palette.leaf,
   },
   cta: {
     marginTop: spacing.xl,

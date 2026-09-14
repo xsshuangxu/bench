@@ -9,7 +9,7 @@ import {
   remainingInvites,
   type EntitlementUsage,
 } from '@/lib/entitlements';
-import { adultsAtVenue, MOCK_VENUES } from '@/lib/mockData';
+import { adultsAtVenue, MOCK_ADULTS, MOCK_VENUES, suggestedOpener } from '@/lib/mockData';
 import { analyticsService } from '@/src/services/analytics';
 import type {
   AdultProfile,
@@ -23,7 +23,7 @@ import type {
   Venue,
 } from '@/types/bench';
 
-const STORAGE_KEY = 'bench.demo.v2';
+const STORAGE_KEY = 'bench.demo.v3';
 
 type AppState = {
   onboardingStep: OnboardingStep;
@@ -34,6 +34,10 @@ type AppState = {
   hereOpen: boolean;
   presenceMinutes: PresenceMinutes;
   availableUntil: string | null;
+  /** Session 愿意聊 — required ≥1 to invite */
+  sessionTopics: string[];
+  sessionCanShare: string;
+  sessionWantToHear: string;
   connections: Connection[];
   contacts: Contact[];
   blockedPeerIds: string[];
@@ -54,6 +58,9 @@ type AppContextValue = AppState & {
   acceptRules: () => void;
   saveProfile: (profile: UserProfile) => void;
   setPresenceMinutes: (minutes: PresenceMinutes) => void;
+  setSessionTopics: (topics: string[]) => void;
+  setSessionCanShare: (value: string) => void;
+  setSessionWantToHear: (value: string) => void;
   openHere: (venueId: string) => { ok: boolean; reason?: string };
   closeHere: () => void;
   sendInvite: (
@@ -83,6 +90,9 @@ const initialState: AppState = {
   hereOpen: false,
   presenceMinutes: 30,
   availableUntil: null,
+  sessionTopics: [],
+  sessionCanShare: '',
+  sessionWantToHear: '',
   connections: [],
   contacts: [],
   blockedPeerIds: [],
@@ -92,6 +102,37 @@ const initialState: AppState = {
 };
 
 const AppContext = createContext<AppContextValue | null>(null);
+
+function normalizeProfile(raw: unknown): UserProfile | null {
+  if (!raw || typeof raw !== 'object') return null;
+  const p = raw as Record<string, unknown>;
+  if (typeof p.handle === 'string' && typeof p.firstName === 'string') {
+    return {
+      handle: p.handle,
+      firstName: p.firstName,
+      languages: Array.isArray(p.languages) ? (p.languages as string[]) : ['English'],
+      willingTopics: Array.isArray(p.willingTopics)
+        ? (p.willingTopics as string[])
+        : Array.isArray(p.topics)
+          ? (p.topics as string[])
+          : [],
+      canShare: typeof p.canShare === 'string' ? p.canShare : undefined,
+      wantToHear: typeof p.wantToHear === 'string' ? p.wantToHear : undefined,
+    };
+  }
+  // Legacy v2 profile shape
+  if (typeof p.displayName === 'string') {
+    const name = p.displayName as string;
+    return {
+      handle: name.slice(0, 1).toUpperCase() || 'A',
+      firstName: name.split(/[\s.]+/)[0] || 'Alex',
+      languages: ['English'],
+      willingTopics: Array.isArray(p.topics) ? (p.topics as string[]) : [],
+      canShare: typeof p.bio === 'string' ? p.bio : undefined,
+    };
+  }
+  return null;
+}
 
 export function AppProvider({ children }: { children: React.ReactNode }) {
   const [state, setState] = useState<AppState>(initialState);
@@ -103,7 +144,16 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       try {
         const raw = await AsyncStorage.getItem(STORAGE_KEY);
         if (raw && !cancelled) {
-          setState({ ...initialState, ...(JSON.parse(raw) as Partial<AppState>) });
+          const parsed = JSON.parse(raw) as Partial<AppState> & { profile?: unknown };
+          setState({
+            ...initialState,
+            ...parsed,
+            profile: normalizeProfile(parsed.profile) ?? null,
+            sessionTopics: Array.isArray(parsed.sessionTopics) ? parsed.sessionTopics : [],
+            sessionCanShare: typeof parsed.sessionCanShare === 'string' ? parsed.sessionCanShare : '',
+            sessionWantToHear:
+              typeof parsed.sessionWantToHear === 'string' ? parsed.sessionWantToHear : '',
+          });
         }
       } catch {
         // ignore corrupt demo state
@@ -146,11 +196,22 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     setState((s) => ({
       ...s,
       presenceMinutes: minutes,
-      // If Already Here, changing duration restarts the presence window.
       availableUntil: s.hereOpen
         ? new Date(Date.now() + minutes * 60_000).toISOString()
         : s.availableUntil,
     }));
+  }, []);
+
+  const setSessionTopics = useCallback((topics: string[]) => {
+    setState((s) => ({ ...s, sessionTopics: topics }));
+  }, []);
+
+  const setSessionCanShare = useCallback((value: string) => {
+    setState((s) => ({ ...s, sessionCanShare: value }));
+  }, []);
+
+  const setSessionWantToHear = useCallback((value: string) => {
+    setState((s) => ({ ...s, sessionWantToHear: value }));
   }, []);
 
   const openHere = useCallback(
@@ -161,11 +222,18 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       const availableUntil = new Date(
         Date.now() + state.presenceMinutes * 60_000,
       ).toISOString();
+      const seedTopics =
+        state.sessionTopics.length > 0
+          ? state.sessionTopics
+          : (state.profile?.willingTopics ?? []);
       setState((s) => ({
         ...s,
         activeVenueId: venueId,
         hereOpen: true,
         availableUntil,
+        sessionTopics: seedTopics,
+        sessionCanShare: s.sessionCanShare || s.profile?.canShare || '',
+        sessionWantToHear: s.sessionWantToHear || s.profile?.wantToHear || '',
         usage: s.hereOpen
           ? s.usage
           : { ...s.usage, hereOpensUsed: s.usage.hereOpensUsed + 1 },
@@ -176,12 +244,18 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         minutes: state.presenceMinutes,
       });
       void suggestMatches(
-        { topics: state.profile?.topics ?? [] },
+        { topics: seedTopics },
         adultsAtVenue(venueId),
       );
       return { ok: true };
     },
-    [state.hereOpen, state.presenceMinutes, state.profile?.topics, state.usage],
+    [
+      state.hereOpen,
+      state.presenceMinutes,
+      state.profile?.willingTopics,
+      state.sessionTopics,
+      state.usage,
+    ],
   );
 
   const closeHere = useCallback(() => {
@@ -201,6 +275,9 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       if (state.blockedPeerIds.includes(peer.id)) {
         return { ok: false, reason: 'You blocked this person.' };
       }
+      if (state.sessionTopics.length < 1) {
+        return { ok: false, reason: 'Pick at least one topic you’re willing to discuss.' };
+      }
       if (!canSendInvite(state.usage)) {
         return { ok: false, reason: 'Free invite limit reached for today.' };
       }
@@ -208,7 +285,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       const connection: Connection = {
         id: `c-${Date.now()}`,
         peerId: peer.id,
-        peerName: peer.displayName,
+        peerHandle: peer.handle,
+        peerFirstName: peer.firstName,
         venueName: venue?.name ?? 'Park',
         status: 'pending',
         topic,
@@ -231,7 +309,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       }, 1200);
       return { ok: true, connectionId: connection.id };
     },
-    [state.blockedPeerIds, state.usage],
+    [state.blockedPeerIds, state.sessionTopics.length, state.usage],
   );
 
   const acceptInvite = useCallback((connectionId: string) => {
@@ -247,14 +325,20 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     (connectionId: string) => {
       const connection = state.connections.find((c) => c.id === connectionId);
       if (!connection) return null;
+      const peer = MOCK_ADULTS.find((a) => a.id === connection.peerId);
       const session: MeetSession = {
         id: `m-${Date.now()}`,
         connectionId,
-        peerName: connection.peerName,
+        peerFirstName: connection.peerFirstName,
         venueName: connection.venueName,
         topic: connection.topic,
         startedAt: new Date().toISOString(),
         durationMinutes: 10,
+        clothingCue: peer?.clothingCue,
+        softBackground: peer?.softBackground,
+        suggestedOpener: peer
+          ? suggestedOpener(connection.topic, peer)
+          : `Got ~10 minutes for ${connection.topic}?`,
       };
       setState((s) => ({
         ...s,
@@ -281,7 +365,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
           contacts = [
             {
               peerId: connection.peerId,
-              peerName: connection.peerName,
+              peerName: connection.peerFirstName,
               venueName: connection.venueName,
               topic: connection.topic,
               createdAt: new Date().toISOString(),
@@ -357,6 +441,9 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       acceptRules,
       saveProfile,
       setPresenceMinutes,
+      setSessionTopics,
+      setSessionCanShare,
+      setSessionWantToHear,
       openHere,
       closeHere,
       sendInvite,
@@ -377,6 +464,9 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       acceptRules,
       saveProfile,
       setPresenceMinutes,
+      setSessionTopics,
+      setSessionCanShare,
+      setSessionWantToHear,
       openHere,
       closeHere,
       sendInvite,

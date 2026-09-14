@@ -36,8 +36,6 @@ Recommendation: keep repo/code `bench` for now; pick a **listing display name** 
 
 ## 3. Name shortlist (fit → scene)
 
-Scored for scene fit, uniqueness likelihood, and tone (serious but human).
-
 | Candidate | EN feel | Why it fits | Watch-outs |
 |-----------|---------|-------------|------------|
 | **Good Ten** ✓ 暂定 | Clear, memorable | Names the product outcome: one useful ~10-minute face-to-face talk | Must not read as timer/fitness app; ZH needs a strong subtitle |
@@ -96,7 +94,8 @@ Showing nothing → idle chat, which Good Ten forbids.
 
 ### Principle
 
-**Match on present-tense willingness + topic stakes; reveal identity only after mutual consent — and keep every input step tiny.**
+**Match on present-tense willingness + topic stakes; reveal identity only after mutual consent.**  
+**Every extra input is drop-off risk — stay fast and light.**
 
 ---
 
@@ -111,10 +110,10 @@ Used only for safety / trust / abuse prevention:
 | Legal / real name | No |
 | Phone or Apple Sign In | No |
 | 18+ confirmation | No (gate only) |
-| Identity verification status | Only as flat badge (below) |
+| Identity verification internals | No |
 | Account created-at | No |
 
-Peers see a **single flat mark**:
+Peers see a **single flat mark** only:
 
 > ✓ Identity checked  
 
@@ -129,9 +128,9 @@ Only what this conversation needs **today**:
 | Initial or chosen handle | `M` |
 | Languages | 中文 / English |
 | Time still open | 还有 28 分钟 |
-| Willing to talk about | 美国本地销售、一个副业想法 |
-| Can offer (perspective) | 供应链落地经验 |
-| Hopes to hear (perspective) | 如何判断新产品值不值得做 |
+| Willing to talk about（愿意聊） | 美国本地销售、一个副业想法 |
+| Can offer（可以分享） | 供应链落地经验 |
+| Hopes to hear（想听听） | 如何判断新产品值不值得做 |
 | Flat trust mark | ✓ Identity checked |
 
 **Example card**
@@ -155,7 +154,7 @@ M · 还有28分钟 · 中文/English
 - Follower / network counts  
 - Public ratings  
 - Any child information  
-- Required avatar (avatar optional; photo / clothing cue only after accept)
+- Required avatar (photo / clothing cue only after accept)
 
 ### Layer 3 — After both accept (safe meet coordination)
 
@@ -166,7 +165,7 @@ Enough to find each other in a public place — still not a full résumé:
 - Optional clothing cue (voluntary)  
 - Coarse public meet area (venue label, not GPS pin)  
 - Optional one-line background (session soft line)  
-- One suggested opener (from overlapping intents; NoOp-safe templates first)
+- One suggested opener (from overlapping intents; template-first, AI later/off by default)
 
 ### After the talk — keep-in-touch gate
 
@@ -176,22 +175,22 @@ External contact, full legal name, company, LinkedIn exchange **only if both** c
 
 ## 4.2 Session fields that power matching
 
-Minimum to go Open (optimize for speed — every extra field is churn):
+**Minimum to go Open** (optimize for speed):
 
 1. Confirm coarse play venue (already in MVP)  
 2. How long open (15 / 30 / 60)  
-3. **≥1 “愿意聊” topic** (required)  
-4. Optional: **可以分享** / **想听听** (one line each, or chip + short free text)  
+3. **≥1「愿意聊」topic** (required)  
+4. Optional:「可以分享」/「想听听」(short line or chip each)  
 5. Languages (default from device / profile; one tap to edit)
 
 Do **not** require: bio essay, company, title, photo, LinkedIn.
 
-Suggested defaults / shortcuts to cut typing:
+**Typing reducers**
 
-- Reuse last session’s topic chips with one tap “Same as last time”  
-- Curated chip set first; free text only as overflow  
-- Soft lines capped short (e.g. ≤40–60 chars)  
-- Skip optional fields entirely; Open still works with venue + duration + ≥1 topic  
+- Chip set first; free text only as overflow  
+- “Same as last time” for topic chips  
+- Soft lines capped short (≈40–60 chars)  
+- Optional fields truly skippable — Open works with venue + duration + ≥1 topic  
 
 ### Sort / score (V-next)
 
@@ -214,7 +213,7 @@ Never sort by title seniority, company size, verification “tier,” or social 
 
 Precision = **same place + same time window + overlapping conversation intents**, not demographic targeting.
 
-Two people at Willow Path, both open 28 minutes, both marked “副业想法” + one offers “供应链落地” while the other wants “新产品值不值得做” → high match **without** knowing employer or title.
+Two people at Willow Path, both open 28 minutes, both marked “副业想法”, one offers “供应链落地” while the other wants “新产品值不值得做” → high match **without** knowing employer or title.
 
 If intents don’t overlap, stay quiet / weak — do not invent “interesting people nearby” via status.
 
@@ -223,10 +222,10 @@ If intents don’t overlap, stay quiet / weak — do not invent “interesting p
 ## 5. Next iteration scope (suggested)
 
 1. ~~Listing name~~ → **Good Ten** tentatively chosen; trademark/store search before Connect.  
-2. Mock Here list: Layer-2 card layout (handle · time · languages · 愿意聊 / 可以分享 / 想听听 · Identity checked).  
-3. Open flow: require ≥1 topic chip; optional share/hear lines; minimize typing.  
-4. Invite card: show **overlapping** intents explicitly.  
-5. Accept → Layer-3 meet cues only; contacts after mutual keep-in-touch.  
+2. ~~Mock Here list: Layer-2 card~~ → shipped in mock (handle · time · languages · 愿意聊 / 可以分享 / 想听听 · Identity checked).  
+3. ~~Open flow: ≥1 topic chip~~ → shipped; optional share/hear; minimize typing.  
+4. ~~Invite card: overlapping intents~~ → shipped.  
+5. ~~Accept → Layer-3 meet cues~~ → shipped; contacts after mutual keep-in-touch.  
 6. Optionally surface “Good Ten” in welcome copy while repo stays Bench.
 
 ---
@@ -236,4 +235,3 @@ If intents don’t overlap, stay quiet / weak — do not invent “interesting p
 If a field cannot answer “helps start a useful ~10-minute talk **today** without ranking people,” it does not belong on the pre-accept surface.
 
 If a field can be skipped without breaking safety or topic match, **skip it by default** — every input is drop-off risk.
-

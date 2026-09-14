@@ -22,12 +22,26 @@ export const VENUE_TYPE_LABEL: Record<VenueType, string> = {
   other: 'Play venue',
 };
 
+/** Layer-2 peer card — no company, title, or résumé. */
 export type AdultProfile = {
   id: string;
-  displayName: string;
-  headline: string;
-  topics: string[];
+  /** Initial or chosen handle shown before accept */
+  handle: string;
+  /** Unlocked only after mutual accept */
+  firstName: string;
+  languages: string[];
   availabilityMinutes: number;
+  /** 愿意聊 */
+  willingTopics: string[];
+  /** 可以分享 — optional */
+  canShare?: string;
+  /** 想听听 — optional */
+  wantToHear?: string;
+  identityChecked: boolean;
+  /** Layer 3 — voluntary clothing cue */
+  clothingCue?: string;
+  /** Layer 3 — optional one-line soft background */
+  softBackground?: string;
   venueId: string;
 };
 
@@ -36,7 +50,8 @@ export type ConnectionStatus = 'pending' | 'accepted' | 'declined' | 'completed'
 export type Connection = {
   id: string;
   peerId: string;
-  peerName: string;
+  peerHandle: string;
+  peerFirstName: string;
   venueName: string;
   status: ConnectionStatus;
   topic: string;
@@ -46,11 +61,14 @@ export type Connection = {
 export type MeetSession = {
   id: string;
   connectionId: string;
-  peerName: string;
+  peerFirstName: string;
   venueName: string;
   topic: string;
   startedAt: string;
   durationMinutes: number;
+  clothingCue?: string;
+  softBackground?: string;
+  suggestedOpener: string;
 };
 
 export type FeedbackRating = 1 | 2 | 3 | 4 | 5;
@@ -71,11 +89,14 @@ export type Contact = {
   createdAt: string;
 };
 
+/** Lightweight adult session profile — minimize typing. */
 export type UserProfile = {
-  displayName: string;
-  headline: string;
-  topics: string[];
-  bio: string;
+  handle: string;
+  firstName: string;
+  languages: string[];
+  willingTopics: string[];
+  canShare?: string;
+  wantToHear?: string;
 };
 
 export type PresenceMinutes = 15 | 30 | 60;
@@ -87,3 +108,17 @@ export type OnboardingStep =
   | 'rules'
   | 'profile'
   | 'done';
+
+/** Curated chips for 愿意聊 — free text only as overflow later. */
+export const WILLING_TOPIC_CHIPS = [
+  'Side project',
+  'Local sales',
+  'Hiring',
+  'Product idea',
+  'Partnerships',
+  'Fundraising',
+  'Ops / systems',
+  'Design craft',
+  'Parent founders',
+  'Local collabs',
+] as const;

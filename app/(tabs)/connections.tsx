@@ -62,7 +62,9 @@ export default function ConnectionsScreen() {
           {connections.map((c) => (
             <View key={c.id} style={styles.card}>
               <View style={styles.cardHeader}>
-                <Text style={styles.name}>{c.peerName}</Text>
+                <Text style={styles.name}>
+                  {c.status === 'pending' ? c.peerHandle : c.peerFirstName}
+                </Text>
                 <StatusBadge label={statusLabel(c.status)} tone={statusTone(c.status)} />
               </View>
               <Text style={styles.meta}>

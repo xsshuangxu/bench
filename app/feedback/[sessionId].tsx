@@ -26,7 +26,7 @@ export default function FeedbackScreen() {
         title="How was the meet?"
         subtitle={
           session
-            ? `Private notes about your talk with ${session.peerName}. Only mutual “Keep in touch” creates a lasting connection.`
+            ? `Private notes about your talk with ${session.peerFirstName}. Only mutual “Keep in touch” unlocks contacts / LinkedIn-style exchange.`
             : 'Thanks for meeting face-to-face.'
         }
       />
