@@ -75,7 +75,7 @@ Public playgrounds and parent–child play venues are listed from open/public da
 
 ### UX posture (MVP)
 
-Here is a short task funnel (duration → confirm play venue → open presence), not a social feed. Status badges and structured meet cards keep coordination readable. Tabs stay **Here / Connections / Me**. No public activity wall and no referral tab in MVP.
+Here is a short task funnel (**confirm play venue first** → set duration on the nearby-adults screen → invite), not a social feed. Status badges and structured meet cards keep coordination readable. Tabs stay **Here / Connections / Me**. No public activity wall and no referral tab in MVP.
 
 ### Effective session
 

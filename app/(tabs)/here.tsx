@@ -63,9 +63,27 @@ export default function HereScreen() {
           />
           <HeroCopy
             title={activeVenue.name}
-            subtitle={`${VENUE_TYPE_LABEL[activeVenue.venueType]} · ${activeVenue.areaLabel}. Adults only — never precise pins.`}
+            subtitle={`${VENUE_TYPE_LABEL[activeVenue.venueType]} · ${activeVenue.areaLabel}. Adults open nearby — never precise pins.`}
           />
         </Animated.View>
+
+        <Text style={styles.stepLabel}>How long are you open?</Text>
+        <View style={styles.presenceRow}>
+          {PRESENCE_OPTIONS.map((mins) => (
+            <Pressable
+              key={mins}
+              onPress={() => setPresenceMinutes(mins)}
+              style={[styles.presenceChip, presenceMinutes === mins && styles.presenceChipOn]}>
+              <Text
+                style={[
+                  styles.presenceText,
+                  presenceMinutes === mins && styles.presenceTextOn,
+                ]}>
+                {mins} min
+              </Text>
+            </Pressable>
+          ))}
+        </View>
 
         <View style={styles.availabilityCard}>
           <Text style={styles.availabilityLabel}>You’re open until</Text>
@@ -78,7 +96,7 @@ export default function HereScreen() {
               : `${presenceMinutes} min`}
           </Text>
           <Text style={styles.availabilityHint}>
-            Presence ends automatically. You can close early anytime.
+            Change the duration above anytime. Presence ends automatically, or close early below.
           </Text>
         </View>
 
@@ -89,7 +107,7 @@ export default function HereScreen() {
               : `${adultsHere.length} adults open nearby`}
           </Text>
           <Pressable onPress={closeHere}>
-            <Text style={styles.link}>Close Here</Text>
+            <Text style={styles.link}>Change venue</Text>
           </Pressable>
         </View>
 
@@ -134,29 +152,11 @@ export default function HereScreen() {
   return (
     <Screen scroll>
       <HeroCopy
-        title="Find your playground"
-        subtitle="One step at a time: set how long you’re open, confirm the play venue you’re already in, then start Here."
+        title="Confirm your playground"
+        subtitle="First step only: pick the play venue you’re already in. You’ll set how long you’re open on the next screen with people nearby."
       />
 
-      <Text style={styles.stepLabel}>1 · How long are you open?</Text>
-      <View style={styles.presenceRow}>
-        {PRESENCE_OPTIONS.map((mins) => (
-          <Pressable
-            key={mins}
-            onPress={() => setPresenceMinutes(mins)}
-            style={[styles.presenceChip, presenceMinutes === mins && styles.presenceChipOn]}>
-            <Text
-              style={[
-                styles.presenceText,
-                presenceMinutes === mins && styles.presenceTextOn,
-              ]}>
-              {mins} min
-            </Text>
-          </Pressable>
-        ))}
-      </View>
-
-      <Text style={styles.stepLabel}>2 · Which venue are you at?</Text>
+      <Text style={styles.stepLabel}>Which venue are you at?</Text>
       <TextInput
         value={query}
         onChangeText={setQuery}
@@ -211,11 +211,7 @@ export default function HereScreen() {
       {missingNote ? <Text style={styles.missingBody}>{missingNote}</Text> : null}
 
       <Button
-        label={
-          selectedVenue
-            ? `I'm here · open for ${presenceMinutes} min`
-            : 'Select a venue to continue'
-        }
+        label={selectedVenue ? `Confirm ${selectedVenue.name}` : 'Select a venue to continue'}
         disabled={!selectedVenue}
         onPress={() => {
           if (!selectedVenueId) {
@@ -234,7 +230,7 @@ export default function HereScreen() {
         variant="ghost"
         onPress={() =>
           setError(
-            'Open Here = you’re present now at this coarse venue. Invites are for ~10-minute face-to-face talks only.',
+            'Confirm venue first. Then set how long you’re open and invite nearby adults for ~10-minute face-to-face talks.',
           )
         }
       />

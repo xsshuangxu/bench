@@ -143,7 +143,14 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const setPresenceMinutes = useCallback((minutes: PresenceMinutes) => {
-    setState((s) => ({ ...s, presenceMinutes: minutes }));
+    setState((s) => ({
+      ...s,
+      presenceMinutes: minutes,
+      // If Already Here, changing duration restarts the presence window.
+      availableUntil: s.hereOpen
+        ? new Date(Date.now() + minutes * 60_000).toISOString()
+        : s.availableUntil,
+    }));
   }, []);
 
   const openHere = useCallback(
