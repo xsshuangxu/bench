@@ -29,6 +29,23 @@ npm run export:web                 # root hosting
 WEB_BASE_URL=/bench npm run export:web   # GitHub project Pages
 ```
 
+### Vercel (Hobby / personal project `bench`)
+
+Repo root includes `vercel.json` so deep links like `/invite/:id` and refresh on client routes do not 404.
+
+Suggested project settings:
+
+| Field | Value |
+|-------|--------|
+| Framework | Other |
+| Build | `npx expo export --platform web` |
+| Output | `dist` |
+| Install | `npm install` |
+
+Stable demo URL after import: the project **Domains** value (e.g. `https://bench-nine-cyan.vercel.app`).
+
+If you still see `404: NOT_FOUND` after a while, hard-refresh or reopen the Domains URL (not a stale deployment URL ending in `-mis-d`). Redeploy once so `vercel.json` is applied.
+
 ---
 
 ## Stage B — TestFlight (next)

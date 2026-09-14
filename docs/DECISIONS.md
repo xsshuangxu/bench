@@ -37,7 +37,7 @@ Venue sponsorship, App Clip entry, and user-created venues remain optional later
 Reference study of Off the Record informed Bench mock UX, selectively:
 
 **Adopted**
-- Single-job steps on Here (duration → search/select venue → primary CTA)
+- Single-job steps on Here (confirm venue first; duration on the nearby-people view)
 - Searchable venue list with title + type/area subtitle
 - Status badges for presence / invite / meet state
 - Structured meet cards (window, safety, wrap) instead of open chat
@@ -50,3 +50,11 @@ Reference study of Off the Record informed Bench mock UX, selectively:
 - Expanding beyond Here / Connections / Me
 
 Bench remains a place-triggered task product, not a nearby social network.
+
+## 2026-09-13 — Here: venue first, duration with nearby people
+
+Confirming a play venue is the only first step. Presence duration (15/30/60) lives on the open Here / nearby-adults screen so “where am I?” stays separate from “how long am I open?”.
+
+## 2026-09-13 — Vercel SPA rewrites for static export
+
+Expo static export writes dynamic routes as `[param].html`. Without host rewrites, visiting `/invite/:id` (or refreshing mid-flow) returns Vercel `404: NOT_FOUND`. `vercel.json` maps those paths and falls back safely so the web demo survives deep links.
