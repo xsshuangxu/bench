@@ -3,7 +3,8 @@
 Canonical copy of the Product Bible used by this repository.
 
 **Version:** 0.1  
-**Working name:** Bench  
+**Working / repo name:** Bench  
+**Provisional listing name:** Good Ten  
 **Tagline:** While they play, you connect. / 他们玩的时候，你连接。  
 **Platform:** iOS first, Android-ready  
 **Relation to MisD:** NONE

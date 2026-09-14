@@ -73,6 +73,6 @@ Venue pick cards get stronger hierarchy (type label, display name, action strip,
 
 ## 2026-09-14 — Listing name + intent-first matching (next iteration)
 
-**Bench** stays the working/repo name for now; App Store display name should move off Bench because of collision risk and weak “willingness” signal. Shortlist and rationale live in `docs/NAMING-AND-MATCHING.md` (Meanwhile / Sideline / SideOpen · 场边 / 愿聊).
+**Bench** stays the working/repo name for now. **Provisional App Store display name: Good Ten** — names the ~10-minute useful face-to-face outcome; ZH subtitle draft「场边十分钟正事」. Full shortlist and rationale: `docs/NAMING-AND-MATCHING.md`. Trademark / store collision check still required before App Store Connect.
 
 Matching for V-next: **present-tense session intents over CV**. Browse shows open window + topic chips + optional soft line; company/title/pedigree stay off the card and unlock only after mutual consent. Sort by intent overlap, never prestige. Goal: useful 10-minute talks without class theater.

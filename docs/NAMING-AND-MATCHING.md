@@ -1,8 +1,9 @@
 # Naming & Intent-First Matching（下一轮迭代）
 
-**Status:** Design for next iteration — not yet product rename / not yet shipped in mock  
+**Status:** Design for next iteration — listing name tentatively chosen; mock UI rename later  
 **Date:** 2026-09-14  
-**Working name today:** Bench（上架名建议替换）
+**Repo / working name:** Bench  
+**Provisional listing name:** **Good Ten**（暂定上架名）
 
 ---
 
@@ -39,25 +40,23 @@ Scored for scene fit, uniqueness likelihood, and tone (serious but human).
 
 | Candidate | EN feel | Why it fits | Watch-outs |
 |-----------|---------|-------------|------------|
-| **Meanwhile** | Soft, precise | “Meanwhile, they play / you connect” — already the product beat | Check trademark; soft word, needs strong icon |
+| **Good Ten** ✓ 暂定 | Clear, memorable | Names the product outcome: one useful ~10-minute face-to-face talk | Must not read as timer/fitness app; ZH needs a strong subtitle |
+| **Meanwhile** | Soft, precise | “Meanwhile, they play / you connect” — already the product beat | Soft word; needs strong icon |
 | **Sideline** | Physical | Parent stands on the sideline of play | Sports-app collisions |
-| **Interlude** | Time-boxed | A short adult interlude during play | Music/media collisions |
-| **Parkside** | Place | Clear place without “Bench” | Real-estate / local brand noise |
-| **SideOpen** | Intent | “Open on the side” — willingness first | Slightly coined; needs education |
-| **Willing** | Intent-first | Matches matching philosophy (愿聊) | Generic; subtitle must carry place |
-| **场边** | ZH-first | Literal playground edge | Needs EN store name pair |
-| **愿聊** | ZH-first | Willingness without status | Needs EN pair; may feel too chatty |
-| **间隙** | ZH-first | The gap while kids play | Abstract; pair with concrete EN |
+| **SideOpen** | Intent | “Open on the side” — willingness first | Slightly coined |
+| **场边 / 愿聊 / 间隙** | ZH-first | Place / willingness / gap metaphors | Need EN store pair |
 
-### Suggested pairing for App Store
+### Provisional App Store pairing（已选）
 
-1. **Primary recommendation:** **Meanwhile** — EN listing; ZH subtitle「他们玩的时候」  
-2. **Strong alt:** **Sideline** — EN; ZH「场边」  
-3. **Intent-led alt:** **SideOpen** / ZH「愿聊」— if we want the matching philosophy in the name itself  
+| Field | Value |
+|-------|--------|
+| **EN display name** | Good Ten |
+| **ZH subtitle (draft)** | 场边十分钟正事 / 他们玩的时候，聊十分钟 |
+| **Tagline (keep)** | While they play, you connect. / 他们玩的时候，你连接。 |
+| **Bundle / slug (draft)** | `app.goodten.ios` / `goodten` — confirm before App Store Connect |
+| **Repo** | Stay `xsshuangxu/bench` until a deliberate rename |
 
-Tagline can stay close to bible: *While they play, you connect.* / *他们玩的时候，你连接。*
-
-Do a formal App Store / trademark search before locking. Do **not** rename repo until listing name is chosen.
+Still run a formal App Store / trademark search before locking for store submission.
 
 ---
 
@@ -123,11 +122,12 @@ If intents don’t overlap, show low-key empty / weak match — do not invent �
 
 ## 5. Next iteration scope (suggested)
 
-1. Owner picks listing name from shortlist (Meanwhile / Sideline / SideOpen).  
+1. ~~Owner picks listing name~~ → **Good Ten** tentatively chosen; trademark/store search before Connect.  
 2. Mock Here list: replace résumé-ish headlines with **session intents + soft line**.  
 3. Open flow: require ≥1 intent chip before presence starts.  
 4. Invite card: show overlapping intents explicitly (“You both marked …”).  
-5. Keep L4 unlock behind mutual accept only.
+5. Keep L4 unlock behind mutual accept only.  
+6. Optionally surface “Good Ten” in welcome/hero copy while repo stays Bench.
 
 ---
 
