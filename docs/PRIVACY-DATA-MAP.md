@@ -75,7 +75,7 @@ For a safe face-to-face meet:
 
 ## After the talk — mutual keep-in-touch only
 
-External contact, full name, company, LinkedIn (and similar) exchange **only if both** choose keep-in-touch at feedback. Default is no exchange.
+External contact, full name, company, LinkedIn (and similar) exchange **only if both** choose keep-in-touch on the post-meet screen (that screen asks nothing else by default). Default is no exchange.
 
 ---
 

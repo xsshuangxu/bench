@@ -7,7 +7,7 @@
 
 Runnable Expo web/iOS-first demo with mock backend covering:
 
-Welcome → 18+ → Login (demo) → Rules → Profile → Here (15/30/60 + end time) → Invite (10 min) → Meet → Feedback (meet/useful/keep-in-touch) → Connections / contacts
+Welcome → 18+ → Login (demo) → Rules → Profile → Here (15/30/60 + end time) → Invite (10 min) → Meet → Feedback (keep-in-touch only) → Connections / contacts
 
 Also: honest empty venue, block/report stubs, NoOp analytics, SQL schema draft, CI.
 

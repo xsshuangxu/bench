@@ -207,7 +207,7 @@ Never sort by title seniority, company size, verification “tier,” or social 
 2. No education / YoE required fields.  
 3. Display is initial or chosen handle until mutual accept.  
 4. Verification is binary: checked / not — one badge only.  
-5. Post-meet feedback asks “useful?” not “were they senior enough?”
+5. Post-meet screen asks only **Keep in touch?** (mutual unlock) — not ratings, seniority, or essay notes.
 
 ### How precision still works
 

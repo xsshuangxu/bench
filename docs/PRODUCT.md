@@ -89,7 +89,7 @@ Here is a short task funnel (**confirm play venue first** → set duration + ≥
 3. One user sends a short invitation.
 4. The other explicitly accepts.
 5. They identify each other safely in the public venue.
-6. Both can privately confirm whether they met and whether the conversation was useful.
+6. Both privately choose whether to keep in touch; contacts unlock only if mutual.
 
 ---
 
