@@ -17,7 +17,7 @@ type Props = {
   contentStyle?: StyleProp<ViewStyle>;
 };
 
-export function Screen({ children, scroll, style, contentStyle }: Props) {
+export function Screen({ children, scroll = false, style, contentStyle }: Props) {
   const body = scroll ? (
     <ScrollView
       contentContainerStyle={[styles.content, contentStyle]}
