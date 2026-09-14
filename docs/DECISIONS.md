@@ -66,3 +66,7 @@ During the mock / development shell, `demo_unlimited_entitlements_enabled` stays
 ## 2026-09-14 — Here venue confirm is one tap
 
 Selecting a playground card immediately opens Here. The previous select-then-scroll-to-Confirm pattern buried the CTA under the tab bar on mobile, so “Selected” looked broken. Cards now act as the confirm control, with a sticky Confirm bar as backup.
+
+## 2026-09-14 — Venue cards depth + remove sticky Confirm
+
+Venue pick cards get stronger hierarchy (type label, display name, action strip, press state). The leftover sticky Confirm bar is removed — one-tap card confirm is enough, and Change venue no longer resurfaces a stale Confirm overlay.
