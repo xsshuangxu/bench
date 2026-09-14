@@ -7,7 +7,7 @@ import { Screen } from '@/components/ui/Screen';
 import { fonts, palette, spacing } from '@/constants/Theme';
 import { useApp } from '@/context/AppContext';
 import { FEATURE_FLAGS } from '@/lib/featureFlags';
-import { FREE_ENTITLEMENTS } from '@/lib/entitlements';
+import { FREE_ENTITLEMENTS, isDemoUnlimited } from '@/lib/entitlements';
 
 type Row = { label: string; value: string; muted?: boolean };
 
@@ -41,6 +41,8 @@ export default function MeScreen() {
     lastFeedbackAt,
   } = useApp();
 
+  const unlimited = isDemoUnlimited();
+
   return (
     <Screen scroll>
       <HeroCopy
@@ -59,15 +61,19 @@ export default function MeScreen() {
       />
 
       <SettingsBlock
-        title="Free entitlements"
+        title={unlimited ? 'Entitlements (demo unlimited)' : 'Free entitlements'}
         rows={[
           {
             label: 'Here opens left',
-            value: `${remainingHere} / ${FREE_ENTITLEMENTS.dailyHereOpens}`,
+            value: unlimited
+              ? 'Unlimited (dev)'
+              : `${remainingHere} / ${FREE_ENTITLEMENTS.dailyHereOpens}`,
           },
           {
             label: 'Invites left',
-            value: `${remainingInviteCount} / ${FREE_ENTITLEMENTS.dailyInvites}`,
+            value: unlimited
+              ? 'Unlimited (dev)'
+              : `${remainingInviteCount} / ${FREE_ENTITLEMENTS.dailyInvites}`,
           },
           {
             label: 'Used today',
@@ -114,8 +120,8 @@ export default function MeScreen() {
       />
 
       <Text style={styles.hint}>
-        NoOp AI is active. Core flows work with every AI flag off. Referral tabs and public activity
-        feeds stay out of Bench.
+        Demo entitlements are unlimited while developing. NoOp AI stays on; referral tabs and public
+        activity feeds stay out of Bench. Use Reset demo to clear local mock state.
       </Text>
 
       <Button

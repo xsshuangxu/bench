@@ -58,3 +58,7 @@ Confirming a play venue is the only first step. Presence duration (15/30/60) liv
 ## 2026-09-13 — Vercel SPA rewrites for static export
 
 Expo static export writes dynamic routes as `[param].html`. Without host rewrites, visiting `/invite/:id` (or refreshing mid-flow) returns Vercel `404: NOT_FOUND`. `vercel.json` maps those paths and falls back safely so the web demo survives deep links.
+
+## 2026-09-14 — Demo unlimited entitlements
+
+During the mock / development shell, `demo_unlimited_entitlements_enabled` stays **on**. Daily Here / invite counters are not enforced so product walkthroughs are not blocked. Documented free-tier ceilings remain in `FREE_LIMITS` for a later paid/free launch; turn the flag off to enforce them.

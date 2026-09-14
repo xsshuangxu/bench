@@ -9,6 +9,7 @@ import { Screen } from '@/components/ui/Screen';
 import { StatusBadge } from '@/components/ui/StatusBadge';
 import { fonts, palette, spacing } from '@/constants/Theme';
 import { useApp } from '@/context/AppContext';
+import { isDemoUnlimited } from '@/lib/entitlements';
 import type { PresenceMinutes } from '@/types/bench';
 import { VENUE_TYPE_LABEL } from '@/types/bench';
 
@@ -167,7 +168,11 @@ export default function HereScreen() {
         autoCapitalize="none"
       />
 
-      <Text style={styles.quota}>{remainingHere} free Here opens left today</Text>
+      <Text style={styles.quota}>
+        {isDemoUnlimited()
+          ? 'Demo mode · unlimited Here opens'
+          : `${remainingHere} free Here opens left today`}
+      </Text>
       {error ? <Text style={styles.error}>{error}</Text> : null}
 
       <View style={styles.list}>
