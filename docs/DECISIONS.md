@@ -88,3 +88,7 @@ Privacy structure (detail in `docs/NAMING-AND-MATCHING.md`):
 3. **Post-accept:** first name, optional avatar/clothing cue, coarse meet area, optional one-liner, suggested opener. External contacts / full identity / company / LinkedIn only after **mutual keep-in-touch**.
 
 Input rule: every field is drop-off risk — require venue + duration + ≥1 topic; keep share/hear optional and short; prefer chips and “same as last time” over typing.
+
+## 2026-09-14 — Post-meet screen is keep-in-touch only
+
+After a meet, the only required choice is **Keep in touch?** with a short hint that contacts / LinkedIn-style exchange unlock only if **both** say yes. Dropped meet/useful toggles, 1–5 rating, and optional notes from the default feedback screen — they add friction without unlocking the product’s next step. Analytics still fires `usefulness_submitted` with the keep-in-touch boolean; deeper quality surveys can come later as optional, not blocking.

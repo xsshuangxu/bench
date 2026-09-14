@@ -1,95 +1,54 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
-import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { Button } from '@/components/ui/Button';
 import { HeroCopy } from '@/components/ui/HeroCopy';
 import { Screen } from '@/components/ui/Screen';
 import { fonts, palette, spacing } from '@/constants/Theme';
 import { useApp } from '@/context/AppContext';
-import type { FeedbackRating } from '@/types/bench';
 
 export default function FeedbackScreen() {
   const { sessionId } = useLocalSearchParams<{ sessionId: string }>();
   const { meetSession, submitFeedback } = useApp();
-  const [rating, setRating] = useState<FeedbackRating>(4);
-  const [note, setNote] = useState('');
-  const [didMeet, setDidMeet] = useState(true);
-  const [wasUseful, setWasUseful] = useState(true);
-  const [wantKeepInTouch, setWantKeepInTouch] = useState(false);
+  const [wantKeepInTouch, setWantKeepInTouch] = useState<boolean | null>(null);
 
   const session = meetSession?.id === sessionId ? meetSession : meetSession;
+  const peerName = session?.peerFirstName ?? 'them';
 
   return (
     <Screen scroll>
       <HeroCopy
-        title="How was the meet?"
-        subtitle={
-          session
-            ? `Private notes about your talk with ${session.peerFirstName}. Only mutual “Keep in touch” unlocks contacts / LinkedIn-style exchange.`
-            : 'Thanks for meeting face-to-face.'
-        }
+        title="Keep in touch?"
+        subtitle={`Only if both you and ${peerName} say yes do we unlock contacts / LinkedIn-style exchange. One-sided interest stays private.`}
       />
 
-      <Text style={styles.label}>Did you meet in person?</Text>
-      <View style={styles.toggleRow}>
-        <ToggleChip label="Yes" active={didMeet} onPress={() => setDidMeet(true)} />
-        <ToggleChip label="No" active={!didMeet} onPress={() => setDidMeet(false)} />
-      </View>
-
-      <Text style={styles.label}>Was it useful?</Text>
-      <View style={styles.toggleRow}>
-        <ToggleChip label="Yes" active={wasUseful} onPress={() => setWasUseful(true)} />
-        <ToggleChip label="Not really" active={!wasUseful} onPress={() => setWasUseful(false)} />
-      </View>
-
-      <Text style={styles.label}>Rating</Text>
-      <View style={styles.ratings}>
-        {([1, 2, 3, 4, 5] as FeedbackRating[]).map((n) => (
-          <Pressable
-            key={n}
-            onPress={() => setRating(n)}
-            style={[styles.rating, rating === n && styles.ratingOn]}>
-            <Text style={[styles.ratingText, rating === n && styles.ratingTextOn]}>{n}</Text>
-          </Pressable>
-        ))}
-      </View>
-
-      <Text style={styles.label}>Keep in touch? (mutual only)</Text>
-      <View style={styles.toggleRow}>
-        <ToggleChip
+      <View style={styles.choices}>
+        <Choice
           label="Yes — keep in touch"
-          active={wantKeepInTouch}
+          hint="Unlocks contact exchange if they also say yes"
+          active={wantKeepInTouch === true}
           onPress={() => setWantKeepInTouch(true)}
         />
-        <ToggleChip
+        <Choice
           label="No thanks"
-          active={!wantKeepInTouch}
+          hint="End here — no contact details shared"
+          active={wantKeepInTouch === false}
           onPress={() => setWantKeepInTouch(false)}
         />
       </View>
 
-      <Text style={styles.label}>Optional note (adults only)</Text>
-      <TextInput
-        value={note}
-        onChangeText={setNote}
-        style={styles.input}
-        placeholder="Clear, respectful, on-topic…"
-        placeholderTextColor={palette.inkMuted}
-        multiline
-      />
+      <Text style={styles.footnote}>
+        We don’t ask for ratings or notes after the talk. The only job of this screen is whether
+        both of you want a way to continue later.
+      </Text>
 
       <Button
-        label="Submit feedback"
+        label="Done"
+        disabled={wantKeepInTouch === null}
         onPress={() => {
-          if (sessionId) {
-            submitFeedback(sessionId, {
-              rating,
-              note: note.trim(),
-              didMeet,
-              wasUseful,
-              wantKeepInTouch,
-            });
+          if (sessionId && wantKeepInTouch !== null) {
+            submitFeedback(sessionId, { wantKeepInTouch });
           }
           router.replace('/(tabs)/connections');
         }}
@@ -99,90 +58,66 @@ export default function FeedbackScreen() {
   );
 }
 
-function ToggleChip({
+function Choice({
   label,
+  hint,
   active,
   onPress,
 }: {
   label: string;
+  hint: string;
   active: boolean;
   onPress: () => void;
 }) {
   return (
-    <Pressable onPress={onPress} style={[styles.chip, active && styles.chipOn]}>
-      <Text style={[styles.chipText, active && styles.chipTextOn]}>{label}</Text>
+    <Pressable onPress={onPress} style={[styles.choice, active && styles.choiceOn]}>
+      <Text style={[styles.choiceLabel, active && styles.choiceLabelOn]}>{label}</Text>
+      <Text style={[styles.choiceHint, active && styles.choiceHintOn]}>{hint}</Text>
     </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
-  label: {
-    fontFamily: fonts.bodySemi,
-    color: palette.inkMuted,
-    marginBottom: spacing.sm,
+  choices: {
+    gap: spacing.sm,
     marginTop: spacing.md,
   },
-  toggleRow: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: 8,
-  },
-  chip: {
-    borderRadius: 10,
+  choice: {
+    borderRadius: 14,
     borderWidth: 1,
     borderColor: palette.border,
     backgroundColor: palette.white,
-    paddingHorizontal: 12,
-    paddingVertical: 10,
+    paddingHorizontal: spacing.md,
+    paddingVertical: spacing.md,
+    gap: 4,
   },
-  chipOn: {
+  choiceOn: {
     backgroundColor: palette.leaf,
     borderColor: palette.leaf,
   },
-  chipText: {
-    fontFamily: fonts.bodySemi,
-    color: palette.ink,
-  },
-  chipTextOn: {
-    color: palette.white,
-  },
-  ratings: {
-    flexDirection: 'row',
-    gap: 10,
-  },
-  rating: {
-    width: 48,
-    height: 48,
-    borderRadius: 12,
-    borderWidth: 1,
-    borderColor: palette.border,
-    backgroundColor: palette.white,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  ratingOn: {
-    backgroundColor: palette.leaf,
-    borderColor: palette.leaf,
-  },
-  ratingText: {
+  choiceLabel: {
     fontFamily: fonts.bodyBold,
-    fontSize: 18,
+    fontSize: 17,
     color: palette.ink,
   },
-  ratingTextOn: {
+  choiceLabelOn: {
     color: palette.white,
   },
-  input: {
-    minHeight: 100,
-    backgroundColor: palette.white,
-    borderRadius: 12,
-    borderWidth: 1,
-    borderColor: palette.border,
-    padding: spacing.md,
+  choiceHint: {
     fontFamily: fonts.body,
-    fontSize: 16,
-    color: palette.ink,
-    textAlignVertical: 'top',
+    fontSize: 13,
+    lineHeight: 18,
+    color: palette.inkMuted,
+  },
+  choiceHintOn: {
+    color: 'rgba(255,255,255,0.85)',
+  },
+  footnote: {
+    marginTop: spacing.lg,
+    fontFamily: fonts.body,
+    fontSize: 13,
+    lineHeight: 19,
+    color: palette.inkMuted,
   },
   cta: {
     marginTop: spacing.xl,

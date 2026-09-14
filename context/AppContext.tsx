@@ -388,10 +388,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         ),
       };
     });
+    // North-star event kept; payload is keep-in-touch only (no rating/notes friction).
     analyticsService.track('usefulness_submitted', {
-      rating: result.rating,
-      didMeet: result.didMeet,
-      wasUseful: result.wasUseful,
       wantKeepInTouch: result.wantKeepInTouch,
     });
     if (result.wantKeepInTouch) {

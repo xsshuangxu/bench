@@ -71,13 +71,8 @@ export type MeetSession = {
   suggestedOpener: string;
 };
 
-export type FeedbackRating = 1 | 2 | 3 | 4 | 5;
-
+/** Post-meet screen collects only mutual keep-in-touch — no ratings/notes. */
 export type FeedbackResult = {
-  rating: FeedbackRating;
-  note: string;
-  didMeet: boolean;
-  wasUseful: boolean;
   wantKeepInTouch: boolean;
 };
 
