@@ -9,6 +9,7 @@ export type AnalyticsEvent =
   | 'presence_ended'
   | 'invitation_sent'
   | 'invitation_accepted'
+  | 'topic_signal_tapped'
   | 'meet_confirmed'
   | 'usefulness_submitted'
   | 'contact_mutual'

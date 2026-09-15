@@ -1,6 +1,6 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { useMemo, useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { Button } from '@/components/ui/Button';
 import { HeroCopy } from '@/components/ui/HeroCopy';
@@ -8,17 +8,31 @@ import { Screen } from '@/components/ui/Screen';
 import { fonts, palette, spacing } from '@/constants/Theme';
 import { useApp } from '@/context/AppContext';
 import { MOCK_ADULTS, overlapTopics } from '@/lib/mockData';
+import type { TopicSignal } from '@/types/bench';
+import { formatTopicSignal, topicSignalKey } from '@/types/bench';
 
 export default function InviteScreen() {
   const { peerId } = useLocalSearchParams<{ peerId: string }>();
-  const { sendInvite, remainingInviteCount, sessionTopics, blockPeer, reportPeer } = useApp();
+  const {
+    sendInvite,
+    remainingInviteCount,
+    sessionTopics,
+    topicSignalsByPeer,
+    toggleTopicSignal,
+    signalNotice,
+    clearSignalNotice,
+    blockPeer,
+    reportPeer,
+  } = useApp();
   const peer = useMemo(() => MOCK_ADULTS.find((a) => a.id === peerId), [peerId]);
   const overlap = useMemo(
     () => (peer ? overlapTopics(sessionTopics, peer.willingTopics) : []),
     [peer, sessionTopics],
   );
-  const [topic, setTopic] = useState(
-    overlap[0] ?? peer?.willingTopics[0] ?? sessionTopics[0] ?? 'Partnerships',
+  const selected = peer ? (topicSignalsByPeer[peer.id] ?? []) : [];
+  const selectedKeys = useMemo(
+    () => new Set(selected.map(topicSignalKey)),
+    [selected],
   );
   const [message, setMessage] = useState<string | null>(null);
   const [sentId, setSentId] = useState<string | null>(null);
@@ -32,65 +46,82 @@ export default function InviteScreen() {
     );
   }
 
-  const topicChoices = Array.from(
-    new Set([...overlap, ...peer.willingTopics, ...sessionTopics]),
-  ).slice(0, 6);
+  const toggle = (signal: TopicSignal) => toggleTopicSignal(peer, signal);
 
   return (
     <Screen scroll>
       <HeroCopy
         title={`Invite ${peer.handle}`}
-        subtitle="Propose a ~10-minute face-to-face talk. They only see today’s conversation info — not your résumé."
+        subtitle="Tap 愿意聊 / 可以分享 (multi-ok). They get the same tips so the talk is already pointed."
       />
 
       <View style={styles.card}>
         <Text style={styles.metaLine}>
           {peer.handle} · 还有{peer.availabilityMinutes}分钟 · {peer.languages.join('/')}
         </Text>
-        <Text style={styles.line}>
-          <Text style={styles.labelInline}>愿意聊：</Text>
-          {peer.willingTopics.join('、')}
-        </Text>
-        {peer.canShare ? (
-          <Text style={styles.line}>
-            <Text style={styles.labelInline}>可以分享：</Text>
-            {peer.canShare}
-          </Text>
-        ) : null}
-        {peer.wantToHear ? (
-          <Text style={styles.line}>
-            <Text style={styles.labelInline}>想听听：</Text>
-            {peer.wantToHear}
-          </Text>
-        ) : null}
         {peer.identityChecked ? (
           <Text style={styles.checked}>✓ Identity checked</Text>
         ) : null}
       </View>
 
-      {overlap.length > 0 ? (
+      {signalNotice ? (
+        <Pressable style={styles.notice} onPress={clearSignalNotice}>
+          <Text style={styles.noticeText}>{signalNotice}</Text>
+          <Text style={styles.noticeDismiss}>Tap to dismiss</Text>
+        </Pressable>
+      ) : null}
+
+      <Text style={styles.label}>愿意聊 · tip them</Text>
+      <View style={styles.chipRow}>
+        {peer.willingTopics.map((label) => {
+          const signal: TopicSignal = { kind: 'willing', label };
+          const on = selectedKeys.has(topicSignalKey(signal));
+          return (
+            <Pressable
+              key={`w-${label}`}
+              onPress={() => toggle(signal)}
+              style={[styles.chip, on && styles.chipOn]}>
+              <Text style={[styles.chipText, on && styles.chipTextOn]}>{label}</Text>
+            </Pressable>
+          );
+        })}
+      </View>
+
+      {peer.canShare ? (
+        <>
+          <Text style={styles.label}>可以分享 · tip them</Text>
+          <View style={styles.chipRow}>
+            {(() => {
+              const signal: TopicSignal = { kind: 'canShare', label: peer.canShare! };
+              const on = selectedKeys.has(topicSignalKey(signal));
+              return (
+                <Pressable
+                  onPress={() => toggle(signal)}
+                  style={[styles.chip, on && styles.chipOn]}>
+                  <Text style={[styles.chipText, on && styles.chipTextOn]}>{peer.canShare}</Text>
+                </Pressable>
+              );
+            })()}
+          </View>
+        </>
+      ) : null}
+
+      {selected.length > 0 ? (
         <View style={styles.overlapCard}>
-          <Text style={styles.overlapTitle}>You both marked</Text>
-          <Text style={styles.overlapBody}>{overlap.join(' · ')}</Text>
+          <Text style={styles.overlapTitle}>They’ll see you pointed at</Text>
+          <Text style={styles.overlapBody}>
+            {selected.map(formatTopicSignal).join(' · ')}
+          </Text>
         </View>
       ) : (
         <Text style={styles.softNote}>
-          No exact topic overlap yet — pick a shared angle carefully, or go back and add a topic.
+          Select at least one tip so the invite has a clear talk anchor.
         </Text>
       )}
 
-      <Text style={styles.label}>Talk about</Text>
-      <View style={styles.topics}>
-        {topicChoices.map((t) => (
-          <Button
-            key={t}
-            label={t}
-            variant={topic === t ? 'primary' : 'secondary'}
-            onPress={() => setTopic(t)}
-            style={styles.topicBtn}
-          />
-        ))}
-      </View>
+      {overlap.length > 0 ? (
+        <Text style={styles.softNote}>Overlap with you · {overlap.join(' · ')}</Text>
+      ) : null}
 
       <Text style={styles.quota}>{remainingInviteCount} free invites left today</Text>
       {message ? <Text style={styles.message}>{message}</Text> : null}
@@ -99,13 +130,13 @@ export default function InviteScreen() {
         <Button
           label="Invite for 10 minutes"
           onPress={() => {
-            const result = sendInvite(peer, topic);
+            const result = sendInvite(peer, selected);
             if (!result.ok) {
               setMessage(result.reason ?? 'Could not send');
               return;
             }
             setSentId(result.connectionId ?? null);
-            setMessage('Invite sent. In this demo they usually accept within a second.');
+            setMessage('Invite sent with your tips. In this demo they usually accept within a second.');
           }}
         />
       ) : (
@@ -153,21 +184,60 @@ const styles = StyleSheet.create({
     fontSize: 16,
     color: palette.ink,
   },
-  line: {
-    fontFamily: fonts.body,
-    fontSize: 14,
-    lineHeight: 20,
-    color: palette.ink,
-  },
-  labelInline: {
-    fontFamily: fonts.bodySemi,
-    color: palette.inkMuted,
-  },
   checked: {
-    marginTop: 4,
     fontFamily: fonts.bodySemi,
     fontSize: 13,
     color: palette.moss,
+  },
+  notice: {
+    backgroundColor: palette.mistDeep,
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: palette.leaf,
+    padding: spacing.md,
+    marginBottom: spacing.md,
+    gap: 4,
+  },
+  noticeText: {
+    fontFamily: fonts.bodySemi,
+    fontSize: 14,
+    color: palette.leafDeep,
+  },
+  noticeDismiss: {
+    fontFamily: fonts.body,
+    fontSize: 12,
+    color: palette.inkMuted,
+  },
+  label: {
+    fontFamily: fonts.bodySemi,
+    color: palette.inkMuted,
+    marginBottom: spacing.sm,
+    marginTop: spacing.sm,
+  },
+  chipRow: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 8,
+    marginBottom: spacing.sm,
+  },
+  chip: {
+    borderRadius: 10,
+    borderWidth: 1,
+    borderColor: palette.border,
+    backgroundColor: palette.white,
+    paddingHorizontal: 12,
+    paddingVertical: 10,
+  },
+  chipOn: {
+    backgroundColor: palette.leaf,
+    borderColor: palette.leaf,
+  },
+  chipText: {
+    fontFamily: fonts.bodySemi,
+    color: palette.ink,
+  },
+  chipTextOn: {
+    color: palette.white,
   },
   overlapCard: {
     backgroundColor: palette.mistDeep,
@@ -193,18 +263,6 @@ const styles = StyleSheet.create({
     fontSize: 13,
     color: palette.inkMuted,
     marginBottom: spacing.md,
-  },
-  label: {
-    fontFamily: fonts.bodySemi,
-    color: palette.inkMuted,
-    marginBottom: spacing.sm,
-  },
-  topics: {
-    gap: spacing.sm,
-    marginBottom: spacing.lg,
-  },
-  topicBtn: {
-    minHeight: 44,
   },
   quota: {
     fontFamily: fonts.bodySemi,

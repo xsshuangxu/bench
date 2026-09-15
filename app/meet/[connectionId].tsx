@@ -85,6 +85,22 @@ export default function MeetScreen() {
       </View>
 
       <View style={styles.card}>
+        <Text style={styles.cardTitle}>Talk anchors</Text>
+        {(session?.signals?.length ?? connection.signals?.length) ? (
+          (session?.signals ?? connection.signals).map((s) => (
+            <Text key={`${s.kind}-${s.label}`} style={styles.cardBody}>
+              {s.kind === 'willing' ? '愿意聊' : '可以分享'} · {s.label}
+            </Text>
+          ))
+        ) : (
+          <Text style={styles.cardBody}>{connection.topic}</Text>
+        )}
+        <Text style={styles.cardMeta}>
+          These tips were sent before the meet so both sides know where to start.
+        </Text>
+      </View>
+
+      <View style={styles.card}>
         <Text style={styles.cardTitle}>Suggested opener</Text>
         <Text style={styles.cardBody}>
           {session?.suggestedOpener ?? `Got ~10 minutes for ${connection.topic}?`}
@@ -95,9 +111,6 @@ export default function MeetScreen() {
         <Text style={styles.cardTitle}>Meet window</Text>
         <Text style={styles.cardBody}>
           Suggested remaining: {leftMm}:{leftSs}
-        </Text>
-        <Text style={styles.cardMeta}>
-          Topic: {connection.topic}
         </Text>
       </View>
 

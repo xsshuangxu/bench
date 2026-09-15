@@ -19,11 +19,13 @@ import type {
   MeetSession,
   OnboardingStep,
   PresenceMinutes,
+  TopicSignal,
   UserProfile,
   Venue,
 } from '@/types/bench';
+import { formatTopicSignal, topicSignalKey } from '@/types/bench';
 
-const STORAGE_KEY = 'bench.demo.v3';
+const STORAGE_KEY = 'bench.demo.v4';
 
 type AppState = {
   onboardingStep: OnboardingStep;
@@ -38,6 +40,10 @@ type AppState = {
   sessionTopics: string[];
   sessionCanShare: string;
   sessionWantToHear: string;
+  /** Multi-select talk anchors tapped on a peer’s Layer-2 card */
+  topicSignalsByPeer: Record<string, TopicSignal[]>;
+  /** Demo toast: peer was tipped */
+  signalNotice: string | null;
   connections: Connection[];
   contacts: Contact[];
   blockedPeerIds: string[];
@@ -61,11 +67,13 @@ type AppContextValue = AppState & {
   setSessionTopics: (topics: string[]) => void;
   setSessionCanShare: (value: string) => void;
   setSessionWantToHear: (value: string) => void;
+  toggleTopicSignal: (peer: AdultProfile, signal: TopicSignal) => void;
+  clearSignalNotice: () => void;
   openHere: (venueId: string) => { ok: boolean; reason?: string };
   closeHere: () => void;
   sendInvite: (
     peer: AdultProfile,
-    topic: string,
+    signals: TopicSignal[],
   ) => { ok: boolean; reason?: string; connectionId?: string };
   acceptInvite: (connectionId: string) => void;
   startMeet: (connectionId: string) => MeetSession | null;
@@ -93,6 +101,8 @@ const initialState: AppState = {
   sessionTopics: [],
   sessionCanShare: '',
   sessionWantToHear: '',
+  topicSignalsByPeer: {},
+  signalNotice: null,
   connections: [],
   contacts: [],
   blockedPeerIds: [],
@@ -153,6 +163,11 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
             sessionCanShare: typeof parsed.sessionCanShare === 'string' ? parsed.sessionCanShare : '',
             sessionWantToHear:
               typeof parsed.sessionWantToHear === 'string' ? parsed.sessionWantToHear : '',
+            topicSignalsByPeer:
+              parsed.topicSignalsByPeer && typeof parsed.topicSignalsByPeer === 'object'
+                ? (parsed.topicSignalsByPeer as Record<string, TopicSignal[]>)
+                : {},
+            signalNotice: null,
           });
         }
       } catch {
@@ -214,6 +229,33 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     setState((s) => ({ ...s, sessionWantToHear: value }));
   }, []);
 
+  const clearSignalNotice = useCallback(() => {
+    setState((s) => ({ ...s, signalNotice: null }));
+  }, []);
+
+  const toggleTopicSignal = useCallback((peer: AdultProfile, signal: TopicSignal) => {
+    setState((s) => {
+      const current = s.topicSignalsByPeer[peer.id] ?? [];
+      const key = topicSignalKey(signal);
+      const exists = current.some((x) => topicSignalKey(x) === key);
+      const next = exists
+        ? current.filter((x) => topicSignalKey(x) !== key)
+        : [...current, signal];
+      const notice = exists
+        ? null
+        : `${peer.handle} 收到提示：有人对「${formatTopicSignal(signal)}」感兴趣`;
+      return {
+        ...s,
+        topicSignalsByPeer: { ...s.topicSignalsByPeer, [peer.id]: next },
+        signalNotice: notice,
+      };
+    });
+    analyticsService.track('topic_signal_tapped', {
+      peerId: peer.id,
+      kind: signal.kind,
+    });
+  }, []);
+
   const openHere = useCallback(
     (venueId: string) => {
       if (!canOpenHere(state.usage) && !state.hereOpen) {
@@ -271,17 +313,28 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   }, [state.activeVenueId]);
 
   const sendInvite = useCallback(
-    (peer: AdultProfile, topic: string) => {
+    (peer: AdultProfile, signals: TopicSignal[]) => {
       if (state.blockedPeerIds.includes(peer.id)) {
         return { ok: false, reason: 'You blocked this person.' };
       }
       if (state.sessionTopics.length < 1) {
         return { ok: false, reason: 'Pick at least one topic you’re willing to discuss.' };
       }
+      const selected =
+        signals.length > 0
+          ? signals
+          : (state.topicSignalsByPeer[peer.id] ?? []);
+      if (selected.length < 1) {
+        return {
+          ok: false,
+          reason: 'Tap at least one 愿意聊 or 可以分享 so they know what to talk about.',
+        };
+      }
       if (!canSendInvite(state.usage)) {
         return { ok: false, reason: 'Free invite limit reached for today.' };
       }
       const venue = MOCK_VENUES.find((v) => v.id === peer.venueId);
+      const topic = selected.map((s) => s.label).join(' · ');
       const connection: Connection = {
         id: `c-${Date.now()}`,
         peerId: peer.id,
@@ -290,14 +343,19 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         venueName: venue?.name ?? 'Park',
         status: 'pending',
         topic,
+        signals: selected,
         createdAt: new Date().toISOString(),
       };
       setState((s) => ({
         ...s,
         connections: [connection, ...s.connections],
         usage: { ...s.usage, invitesUsed: s.usage.invitesUsed + 1 },
+        signalNotice: `${peer.handle} 会看到你点的：${selected.map(formatTopicSignal).join('、')}`,
       }));
-      analyticsService.track('invitation_sent', { peerId: peer.id });
+      analyticsService.track('invitation_sent', {
+        peerId: peer.id,
+        signalCount: selected.length,
+      });
       setTimeout(() => {
         setState((s) => ({
           ...s,
@@ -309,7 +367,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       }, 1200);
       return { ok: true, connectionId: connection.id };
     },
-    [state.blockedPeerIds, state.sessionTopics.length, state.usage],
+    [state.blockedPeerIds, state.sessionTopics.length, state.topicSignalsByPeer, state.usage],
   );
 
   const acceptInvite = useCallback((connectionId: string) => {
@@ -332,6 +390,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         peerFirstName: connection.peerFirstName,
         venueName: connection.venueName,
         topic: connection.topic,
+        signals: connection.signals ?? [],
         startedAt: new Date().toISOString(),
         durationMinutes: 10,
         clothingCue: peer?.clothingCue,
@@ -442,6 +501,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       setSessionTopics,
       setSessionCanShare,
       setSessionWantToHear,
+      toggleTopicSignal,
+      clearSignalNotice,
       openHere,
       closeHere,
       sendInvite,
@@ -465,6 +526,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       setSessionTopics,
       setSessionCanShare,
       setSessionWantToHear,
+      toggleTopicSignal,
+      clearSignalNotice,
       openHere,
       closeHere,
       sendInvite,
