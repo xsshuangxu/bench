@@ -92,3 +92,7 @@ Input rule: every field is drop-off risk — require venue + duration + ≥1 top
 ## 2026-09-14 — Post-meet screen is keep-in-touch only
 
 After a meet, the only required choice is **Keep in touch?** with a short hint that contacts / LinkedIn-style exchange unlock only if **both** say yes. Dropped meet/useful toggles, 1–5 rating, and optional notes from the default feedback screen — they add friction without unlocking the product’s next step. Analytics still fires `usefulness_submitted` with the keep-in-touch boolean; deeper quality surveys can come later as optional, not blocking.
+
+## 2026-09-15 — Willing topics: unlimited + custom
+
+「愿意聊」chips no longer cap at 3–4 selections — pick every preset that fits today. Users can also **Add** a short custom topic (≤40 chars); it joins the chip row and stays selected. Still require ≥1 topic to browse / invite.

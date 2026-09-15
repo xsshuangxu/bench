@@ -179,17 +179,18 @@ External contact, full legal name, company, LinkedIn exchange **only if both** c
 
 1. Confirm coarse play venue (already in MVP)  
 2. How long open (15 / 30 / 60)  
-3. **≥1「愿意聊」topic** (required)  
-4. Optional:「可以分享」/「想听听」(short line or chip each)  
-5. Languages (default from device / profile; one tap to edit)
+3. **≥1「愿意聊」topic** (required; no upper cap — select all that fit)  
+4. Optional: custom topic via Add (short free text → chip)  
+5. Optional:「可以分享」/「想听听」(short line or chip each)  
+6. Languages (default from device / profile; one tap to edit)
 
 Do **not** require: bio essay, company, title, photo, LinkedIn.
 
 **Typing reducers**
 
-- Chip set first; free text only as overflow  
+- Chip set first; custom Add only when presets miss the mark  
 - “Same as last time” for topic chips  
-- Soft lines capped short (≈40–60 chars)  
+- Soft lines / custom topics capped short (≈40–60 chars)  
 - Optional fields truly skippable — Open works with venue + duration + ≥1 topic  
 
 ### Sort / score (V-next)
