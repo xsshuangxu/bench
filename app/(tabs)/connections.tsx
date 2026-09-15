@@ -68,8 +68,23 @@ export default function ConnectionsScreen() {
                 <StatusBadge label={statusLabel(c.status)} tone={statusTone(c.status)} />
               </View>
               <Text style={styles.meta}>
-                {c.venueName} · {c.topic}
+                {c.venueName}
+                {c.signals?.length
+                  ? ` · ${c.signals.map((s) => s.label).join(' · ')}`
+                  : c.topic
+                    ? ` · ${c.topic}`
+                    : ''}
               </Text>
+              {c.signals?.length ? (
+                <Text style={styles.signals}>
+                  Tips they saw ·{' '}
+                  {c.signals
+                    .map((s) =>
+                      s.kind === 'willing' ? `愿意聊 · ${s.label}` : `可以分享 · ${s.label}`,
+                    )
+                    .join(' · ')}
+                </Text>
+              ) : null}
               {c.status === 'accepted' ? (
                 <Pressable
                   style={styles.cta}
@@ -182,6 +197,12 @@ const styles = StyleSheet.create({
   meta: {
     fontFamily: fonts.body,
     color: palette.inkMuted,
+  },
+  signals: {
+    marginTop: 4,
+    fontFamily: fonts.bodySemi,
+    fontSize: 13,
+    color: palette.leafDeep,
   },
   cta: {
     marginTop: spacing.md,

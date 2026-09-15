@@ -47,6 +47,22 @@ export type AdultProfile = {
 
 export type ConnectionStatus = 'pending' | 'accepted' | 'declined' | 'completed';
 
+/** Tap on a peer’s 愿意聊 / 可以分享 — multi-select talk anchors before invite. */
+export type TopicSignalKind = 'willing' | 'canShare';
+
+export type TopicSignal = {
+  kind: TopicSignalKind;
+  label: string;
+};
+
+export function topicSignalKey(signal: TopicSignal): string {
+  return `${signal.kind}:${signal.label}`;
+}
+
+export function formatTopicSignal(signal: TopicSignal): string {
+  return signal.kind === 'willing' ? `愿意聊 · ${signal.label}` : `可以分享 · ${signal.label}`;
+}
+
 export type Connection = {
   id: string;
   peerId: string;
@@ -54,7 +70,10 @@ export type Connection = {
   peerFirstName: string;
   venueName: string;
   status: ConnectionStatus;
+  /** Primary label for lists (first signal or fallback). */
   topic: string;
+  /** Multi-select talk anchors the peer was tipped about. */
+  signals: TopicSignal[];
   createdAt: string;
 };
 
@@ -64,6 +83,7 @@ export type MeetSession = {
   peerFirstName: string;
   venueName: string;
   topic: string;
+  signals: TopicSignal[];
   startedAt: string;
   durationMinutes: number;
   clothingCue?: string;

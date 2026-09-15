@@ -96,3 +96,7 @@ After a meet, the only required choice is **Keep in touch?** with a short hint t
 ## 2026-09-15 — Willing topics: unlimited + custom
 
 「愿意聊」chips no longer cap at 3–4 selections — pick every preset that fits today. Users can also **Add** a short custom topic (≤40 chars); it joins the chip row and stays selected. Still require ≥1 topic to browse / invite.
+
+## 2026-09-15 — Tap peer topics to tip them (multi)
+
+On Layer-2 cards and invite, tap a peer’s **愿意聊** chips and/or **可以分享** line (multi-select). The peer receives the same tip so the talk is already pointed before invite/meet. Invite requires ≥1 tip; tips travel on the connection into Connections and Meet.
