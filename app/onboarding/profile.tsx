@@ -1,5 +1,5 @@
 import { router } from 'expo-router';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import {
   StyleSheet,
   Text,
@@ -23,14 +23,40 @@ export default function ProfileSetupScreen() {
   const [firstName, setFirstName] = useState('Alex');
   const [languages, setLanguages] = useState<string[]>(['English']);
   const [topics, setTopics] = useState<string[]>(['Partnerships', 'Product idea']);
+  const [customDraft, setCustomDraft] = useState('');
   const [canShare, setCanShare] = useState('');
   const [wantToHear, setWantToHear] = useState('');
   const [showOptional, setShowOptional] = useState(false);
 
+  const presetTopics = useMemo(() => new Set<string>(WILLING_TOPIC_CHIPS), []);
+  const customTopicChips = useMemo(
+    () => topics.filter((t) => !presetTopics.has(t)),
+    [topics, presetTopics],
+  );
+
   const toggleTopic = (topic: string) => {
     setTopics((prev) =>
-      prev.includes(topic) ? prev.filter((t) => t !== topic) : [...prev, topic].slice(0, 4),
+      prev.includes(topic) ? prev.filter((t) => t !== topic) : [...prev, topic],
     );
+  };
+
+  const addCustomTopic = () => {
+    const next = customDraft.trim().replace(/\s+/g, ' ');
+    if (!next) return;
+    const capped = next.slice(0, 40);
+    const presetHit = WILLING_TOPIC_CHIPS.find(
+      (t) => t.toLowerCase() === capped.toLowerCase(),
+    );
+    if (presetHit) {
+      setTopics((prev) => (prev.includes(presetHit) ? prev : [...prev, presetHit]));
+    } else {
+      setTopics((prev) =>
+        prev.some((t) => t.toLowerCase() === capped.toLowerCase())
+          ? prev
+          : [...prev, capped],
+      );
+    }
+    setCustomDraft('');
   };
 
   const toggleLang = (lang: string) => {
@@ -86,9 +112,9 @@ export default function ProfileSetupScreen() {
         })}
       </View>
 
-      <Text style={styles.label}>愿意聊 · usual topics (≥1)</Text>
+      <Text style={styles.label}>愿意聊 · any topics (≥1)</Text>
       <View style={styles.topics}>
-        {WILLING_TOPIC_CHIPS.map((topic) => {
+        {[...WILLING_TOPIC_CHIPS, ...customTopicChips].map((topic) => {
           const on = topics.includes(topic);
           return (
             <Pressable
@@ -99,6 +125,24 @@ export default function ProfileSetupScreen() {
             </Pressable>
           );
         })}
+      </View>
+      <View style={styles.customRow}>
+        <TextInput
+          value={customDraft}
+          onChangeText={setCustomDraft}
+          placeholder="Add your own topic"
+          placeholderTextColor={palette.inkMuted}
+          style={styles.customInput}
+          maxLength={40}
+          returnKeyType="done"
+          onSubmitEditing={addCustomTopic}
+        />
+        <Pressable
+          onPress={addCustomTopic}
+          disabled={!customDraft.trim()}
+          style={[styles.customAdd, !customDraft.trim() && styles.customAddDisabled]}>
+          <Text style={styles.customAddText}>Add</Text>
+        </Pressable>
       </View>
 
       <Pressable onPress={() => setShowOptional((v) => !v)}>
@@ -191,6 +235,38 @@ const styles = StyleSheet.create({
     color: palette.ink,
   },
   topicTextOn: {
+    color: palette.white,
+  },
+  customRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    marginTop: spacing.sm,
+  },
+  customInput: {
+    flex: 1,
+    backgroundColor: palette.white,
+    borderRadius: 10,
+    borderWidth: 1,
+    borderColor: palette.border,
+    paddingHorizontal: spacing.md,
+    paddingVertical: 10,
+    fontFamily: fonts.body,
+    fontSize: 15,
+    color: palette.ink,
+  },
+  customAdd: {
+    borderRadius: 10,
+    backgroundColor: palette.leaf,
+    paddingHorizontal: 14,
+    paddingVertical: 11,
+  },
+  customAddDisabled: {
+    opacity: 0.4,
+  },
+  customAddText: {
+    fontFamily: fonts.bodyBold,
+    fontSize: 14,
     color: palette.white,
   },
   optionalToggle: {

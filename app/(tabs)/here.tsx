@@ -136,9 +136,15 @@ export default function HereScreen() {
   const [query, setQuery] = useState('');
   const [missingNote, setMissingNote] = useState<string | null>(null);
   const [showOptional, setShowOptional] = useState(false);
+  const [customDraft, setCustomDraft] = useState('');
 
   const activeVenue = venues.find((v) => v.id === activeVenueId);
   const canBrowse = sessionTopics.length >= 1;
+  const presetTopics = useMemo(() => new Set<string>(WILLING_TOPIC_CHIPS), []);
+  const customTopicChips = useMemo(
+    () => sessionTopics.filter((t) => !presetTopics.has(t)),
+    [sessionTopics, presetTopics],
+  );
 
   const filteredVenues = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -153,8 +159,25 @@ export default function HereScreen() {
     setSessionTopics(
       sessionTopics.includes(topic)
         ? sessionTopics.filter((t) => t !== topic)
-        : [...sessionTopics, topic].slice(0, 4),
+        : [...sessionTopics, topic],
     );
+  };
+
+  const addCustomTopic = () => {
+    const next = customDraft.trim().replace(/\s+/g, ' ');
+    if (!next) return;
+    const capped = next.slice(0, 40);
+    const presetHit = WILLING_TOPIC_CHIPS.find(
+      (t) => t.toLowerCase() === capped.toLowerCase(),
+    );
+    if (presetHit) {
+      if (!sessionTopics.includes(presetHit)) {
+        setSessionTopics([...sessionTopics, presetHit]);
+      }
+    } else if (!sessionTopics.some((t) => t.toLowerCase() === capped.toLowerCase())) {
+      setSessionTopics([...sessionTopics, capped]);
+    }
+    setCustomDraft('');
   };
 
   const confirmVenue = (venueId: string) => {
@@ -206,9 +229,9 @@ export default function HereScreen() {
           ))}
         </View>
 
-        <Text style={styles.stepLabel}>愿意聊 · pick ≥1 topic</Text>
+        <Text style={styles.stepLabel}>愿意聊 · pick any topics (≥1)</Text>
         <View style={styles.topicWrap}>
-          {WILLING_TOPIC_CHIPS.map((topic) => {
+          {[...WILLING_TOPIC_CHIPS, ...customTopicChips].map((topic) => {
             const on = sessionTopics.includes(topic);
             return (
               <Pressable
@@ -219,6 +242,24 @@ export default function HereScreen() {
               </Pressable>
             );
           })}
+        </View>
+        <View style={styles.customRow}>
+          <TextInput
+            value={customDraft}
+            onChangeText={setCustomDraft}
+            placeholder="Add your own topic"
+            placeholderTextColor={palette.inkMuted}
+            style={styles.customInput}
+            maxLength={40}
+            returnKeyType="done"
+            onSubmitEditing={addCustomTopic}
+          />
+          <Pressable
+            onPress={addCustomTopic}
+            disabled={!customDraft.trim()}
+            style={[styles.customAdd, !customDraft.trim() && styles.customAddDisabled]}>
+            <Text style={styles.customAddText}>Add</Text>
+          </Pressable>
         </View>
         {!canBrowse ? (
           <Text style={styles.topicHint}>Nearby adults appear after you pick a topic.</Text>
@@ -440,6 +481,38 @@ const styles = StyleSheet.create({
     fontSize: 13,
     color: palette.inkMuted,
     marginBottom: spacing.sm,
+  },
+  customRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    marginBottom: spacing.sm,
+  },
+  customInput: {
+    flex: 1,
+    backgroundColor: palette.white,
+    borderRadius: 10,
+    borderWidth: 1,
+    borderColor: palette.border,
+    paddingHorizontal: spacing.md,
+    paddingVertical: 10,
+    fontFamily: fonts.body,
+    fontSize: 15,
+    color: palette.ink,
+  },
+  customAdd: {
+    borderRadius: 10,
+    backgroundColor: palette.leaf,
+    paddingHorizontal: 14,
+    paddingVertical: 11,
+  },
+  customAddDisabled: {
+    opacity: 0.4,
+  },
+  customAddText: {
+    fontFamily: fonts.bodyBold,
+    fontSize: 14,
+    color: palette.white,
   },
   optionalToggle: {
     fontFamily: fonts.bodySemi,
