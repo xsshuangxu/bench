@@ -99,4 +99,8 @@ After a meet, the only required choice is **Keep in touch?** with a short hint t
 
 ## 2026-09-15 — Tap peer topics to tip them (multi)
 
-On Layer-2 cards and invite, tap a peer’s **愿意聊** chips and/or **可以分享** line (multi-select). The peer receives the same tip so the talk is already pointed before invite/meet. Invite requires ≥1 tip; tips travel on the connection into Connections and Meet.
+On **Invite**, tap a peer’s **愿意聊** chips and/or **可以分享** line (multi-select). The peer receives the same tip so the talk is already pointed before meet. Invite requires ≥1 tip; tips travel on the connection into Connections and Meet.
+
+## 2026-09-15 — Here is browse-only; tip only on Invite
+
+Venue list cards show 愿意聊 / 可以分享 as **read-only** scan text. Topic tip multi-select lives only on the Invite confirmation screen — one place to point the talk, no duplicate taps on Here. Goodten steps should only create efficient, high-value chat; drop redundant ops.
