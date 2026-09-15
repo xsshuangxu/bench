@@ -48,11 +48,11 @@ If you still see `404: NOT_FOUND` after a while, hard-refresh or reopen the Doma
 
 ---
 
-## Stage B — TestFlight (Good Ten)
+## Stage B — TestFlight (GoodTen)
 
 **Full checklist + tester walk:** [`docs/TESTFLIGHT.md`](./TESTFLIGHT.md)
 
-Listing display name: **Good Ten**. Bundle ID draft: `app.goodten.ios`. Repo/EAS slug stays `bench`.
+Listing display name: **GoodTen**. Bundle ID draft: `app.goodten.ios`. Repo/EAS slug stays `bench`.
 
 Blocked only on accounts we cannot create for you:
 
@@ -60,7 +60,7 @@ Blocked only on accounts we cannot create for you:
 |------|-----|
 | Apple Developer Program | Sign iOS + TestFlight |
 | Expo account (`eas login` or `EXPO_TOKEN`) | EAS Build / Submit |
-| App Store Connect app **Good Ten** | Receive the binary |
+| App Store Connect app **GoodTen** | Receive the binary |
 
 ### Commands once ready
 

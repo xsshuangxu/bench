@@ -1,14 +1,14 @@
 const baseUrl = process.env.WEB_BASE_URL || '';
 
 /**
- * Store listing display name: Good Ten (provisional).
+ * Store listing display name: GoodTen (provisional).
  * Repo / EAS slug stays `bench` until a deliberate rename.
  * Bundle ID draft: app.goodten.ios — confirm once in App Store Connect.
  *
  * @type {import('expo/config').ExpoConfig}
  */
 const config = {
-  name: 'Good Ten',
+  name: 'GoodTen',
   slug: 'bench',
   version: '0.1.0',
   orientation: 'portrait',
@@ -21,11 +21,11 @@ const config = {
     bundleIdentifier: process.env.IOS_BUNDLE_ID || 'app.goodten.ios',
     buildNumber: process.env.IOS_BUILD_NUMBER || '1',
     infoPlist: {
-      CFBundleDisplayName: 'Good Ten',
-      CFBundleName: 'Good Ten',
+      CFBundleDisplayName: 'GoodTen',
+      CFBundleName: 'GoodTen',
       ITSAppUsesNonExemptEncryption: false,
       NSLocationWhenInUseUsageDescription:
-        'Good Ten uses your location only to find the play venue you are at. We never share exact coordinates with other adults.',
+        'GoodTen uses your location only to find the play venue you are at. We never share exact coordinates with other adults.',
     },
     config: {
       usesNonExemptEncryption: false,

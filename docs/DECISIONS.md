@@ -73,7 +73,7 @@ Venue pick cards get stronger hierarchy (type label, display name, action strip,
 
 ## 2026-09-14 — Listing name + intent-first matching (next iteration)
 
-**Bench** stays the working/repo name for now. **Provisional App Store display name: Good Ten** — names the ~10-minute useful face-to-face outcome; ZH subtitle draft「场边十分钟正事」. Full shortlist and rationale: `docs/NAMING-AND-MATCHING.md`. Trademark / store collision check still required before App Store Connect.
+**Bench** stays the working/repo name for now. **Provisional App Store display name: GoodTen** — names the ~10-minute useful face-to-face outcome; ZH subtitle draft「场边十分钟正事」. Full shortlist and rationale: `docs/NAMING-AND-MATCHING.md`. Trademark / store collision check still required before App Store Connect.
 
 Matching for V-next: **present-tense session intents over CV**. Browse shows open window + topic chips + optional soft line; company/title/pedigree stay off the card and unlock only after mutual consent. Sort by intent overlap, never prestige. Goal: useful 10-minute talks without class theater.
 
@@ -105,6 +105,10 @@ On **Invite**, tap a peer’s **愿意聊** chips and/or **可以分享** line (
 
 Venue list cards show 愿意聊 / 可以分享 as **read-only** scan text. Topic tip multi-select lives only on the Invite confirmation screen — one place to point the talk, no duplicate taps on Here. Goodten steps should only create efficient, high-value chat; drop redundant ops.
 
-## 2026-09-15 — TestFlight prep for Good Ten
+## 2026-09-15 — TestFlight prep for GoodTen
 
-Prepare iOS store path before credentials arrive: display name **Good Ten**, draft bundle `app.goodten.ios`, export-compliance flag, privacy manifest stub, EAS `preview`/`production` scripts. Repo/EAS slug remains `bench`. Actual `eas build` / TestFlight upload still waits on Apple Developer + Expo/`EXPO_TOKEN` + ASC app — see `docs/TESTFLIGHT.md`.
+Prepare iOS store path before credentials arrive: display name **GoodTen** (one word for App Store), draft bundle `app.goodten.ios`, export-compliance flag, privacy manifest stub, EAS `preview`/`production` scripts. Repo/EAS slug remains `bench`. Actual `eas build` / TestFlight upload still waits on Apple Developer + Expo/`EXPO_TOKEN` + ASC app — see `docs/TESTFLIGHT.md`.
+
+## 2026-09-15 — Listing display name is GoodTen (one word)
+
+App Store / home-screen name locked as **GoodTen** (no space) — reads more like other store brands. Technical IDs stay `goodten` / `app.goodten.ios`. Spoken sense remains “good ten” (~10-minute talk).

@@ -1,11 +1,11 @@
-# TestFlight prep — Good Ten (repo: Bench)
+# TestFlight prep — GoodTen (repo: Bench)
 
 **Status:** Code + EAS profiles ready. Binary build waits on Apple / Expo credentials.  
-**Listing name:** Good Ten  
+**Listing name:** GoodTen  
 **Bundle ID (draft):** `app.goodten.ios`  
 **Version:** `0.1.0` (build auto-increments on `production`; `preview` starts at build `1`)
 
-Good Ten is thinner than MisD: mock venue → tip topics → 10-minute meet → mutual keep-in-touch. That should make App Review and TestFlight loops faster once accounts exist.
+GoodTen is thinner than MisD: mock venue → tip topics → 10-minute meet → mutual keep-in-touch. That should make App Review and TestFlight loops faster once accounts exist.
 
 ---
 
@@ -15,7 +15,7 @@ Good Ten is thinner than MisD: mock venue → tip topics → 10-minute meet → 
 |-------|--------|
 | `eas.json` `preview` → store distribution (TestFlight path) | Ready |
 | `eas.json` `production` + submit stubs | Ready |
-| Display name **Good Ten** in `app.config.js` | Ready |
+| Display name **GoodTen** in `app.config.js` | Ready |
 | Bundle ID `app.goodten.ios` | Ready (override with `IOS_BUNDLE_ID` if needed) |
 | Export compliance `ITSAppUsesNonExemptEncryption: false` | Ready |
 | Privacy Manifest (UserDefaults CA92.1) | Ready |
@@ -27,7 +27,7 @@ Good Ten is thinner than MisD: mock venue → tip topics → 10-minute meet → 
 ## Blockers only you can unlock
 
 1. **Apple Developer Program** ($99/yr) — team membership  
-2. **App Store Connect** — create app **Good Ten**, bundle `app.goodten.ios`  
+2. **App Store Connect** — create app **GoodTen**, bundle `app.goodten.ios`  
 3. **Expo account** — `eas login` or `EXPO_TOKEN`  
 4. **First `eas init`** — writes `extra.eas.projectId` (or set `EAS_PROJECT_ID`)
 
@@ -51,7 +51,7 @@ eas init                    # link / create EAS project for slug `bench`
 
 ### App Store Connect checklist
 
-- [ ] New app: **Good Ten**  
+- [ ] New app: **GoodTen**  
 - [ ] Bundle ID: `app.goodten.ios`  
 - [ ] Primary language: English (or Chinese + EN localization later)  
 - [ ] Category: Social Networking or Lifestyle  
@@ -111,7 +111,7 @@ No MisD shared infra. Demo entitlements stay unlimited while `demo_unlimited_ent
 
 ## After first TF build
 
-1. Trademark / App Store name collision check for **Good Ten**  
+1. Trademark / App Store name collision check for **GoodTen**  
 2. Turn off demo unlimited entitlements for a “real” free-tier pilot if desired  
 3. Wire Supabase + Apple Sign In when you leave the mock shell  
 4. Add real privacy policy + support URL before external Testers

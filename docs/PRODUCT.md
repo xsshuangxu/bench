@@ -3,7 +3,7 @@
 **Version:** 0.1  
 **Status:** Source of truth for Bench development  
 **Working / repo name:** Bench  
-**Provisional listing name:** Good Ten（暂定上架名 — 见 `docs/NAMING-AND-MATCHING.md`）  
+**Provisional listing name:** GoodTen（暂定上架名 — 见 `docs/NAMING-AND-MATCHING.md`）  
 **Tagline:** While they play, you connect. / 他们玩的时候，你连接。  
 **Platform:** iOS first, Android-ready  
 **Relation to MisD:** NONE. Completely separate product, repo, infra, brand, data, and agents.
@@ -137,7 +137,7 @@ export interface EntitlementService {
 ### Identifiers
 
 - GitHub: `xsshuangxu/bench`
-- Listing name: **Good Ten**
+- Listing name: **GoodTen**
 - Bundle ID (draft): `app.goodten.ios`
 - EAS slug: `bench` (repo name; rename later if desired)
 - Scheme: `bench`
