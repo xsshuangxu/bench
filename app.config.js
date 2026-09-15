@@ -1,21 +1,42 @@
 const baseUrl = process.env.WEB_BASE_URL || '';
 
-/** @type {import('expo/config').ExpoConfig} */
+/**
+ * Store listing display name: Good Ten (provisional).
+ * Repo / EAS slug stays `bench` until a deliberate rename.
+ * Bundle ID draft: app.goodten.ios — confirm once in App Store Connect.
+ *
+ * @type {import('expo/config').ExpoConfig}
+ */
 const config = {
-  name: 'Bench',
+  name: 'Good Ten',
   slug: 'bench',
   version: '0.1.0',
   orientation: 'portrait',
   icon: './assets/images/icon.png',
   scheme: 'bench',
   userInterfaceStyle: 'light',
+  primaryColor: '#1F5C45',
   ios: {
     supportsTablet: true,
-    bundleIdentifier: 'app.bench.ios',
-    buildNumber: '1',
+    bundleIdentifier: process.env.IOS_BUNDLE_ID || 'app.goodten.ios',
+    buildNumber: process.env.IOS_BUILD_NUMBER || '1',
     infoPlist: {
-      CFBundleDisplayName: 'Bench',
+      CFBundleDisplayName: 'Good Ten',
+      CFBundleName: 'Good Ten',
       ITSAppUsesNonExemptEncryption: false,
+      NSLocationWhenInUseUsageDescription:
+        'Good Ten uses your location only to find the play venue you are at. We never share exact coordinates with other adults.',
+    },
+    config: {
+      usesNonExemptEncryption: false,
+    },
+    privacyManifests: {
+      NSPrivacyAccessedAPITypes: [
+        {
+          NSPrivacyAccessedAPIType: 'NSPrivacyAccessedAPICategoryUserDefaults',
+          NSPrivacyAccessedAPITypeReasons: ['CA92.1'],
+        },
+      ],
     },
   },
   android: {
@@ -26,7 +47,7 @@ const config = {
       monochromeImage: './assets/images/android-icon-monochrome.png',
     },
     predictiveBackGestureEnabled: false,
-    package: 'app.bench.android',
+    package: process.env.ANDROID_PACKAGE || 'app.goodten.android',
   },
   web: {
     bundler: 'metro',
@@ -48,11 +69,17 @@ const config = {
     typedRoutes: true,
     ...(baseUrl ? { baseUrl } : {}),
   },
+  runtimeVersion: {
+    policy: 'appVersion',
+  },
+  updates: {
+    url: process.env.EAS_UPDATE_URL || undefined,
+  },
   extra: {
     eas: {
-      // Fill after `eas init` / first EAS project create
       projectId: process.env.EAS_PROJECT_ID || undefined,
     },
+    appEnv: process.env.EXPO_PUBLIC_APP_ENV || 'development',
   },
   owner: process.env.EXPO_OWNER || undefined,
 };

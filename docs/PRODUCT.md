@@ -137,9 +137,11 @@ export interface EntitlementService {
 ### Identifiers
 
 - GitHub: `xsshuangxu/bench`
-- Bundle ID (proposed): `app.bench.ios`
-- EAS slug: `bench`
+- Listing name: **Good Ten**
+- Bundle ID (draft): `app.goodten.ios`
+- EAS slug: `bench` (repo name; rename later if desired)
 - Scheme: `bench`
+- TestFlight prep: `docs/TESTFLIGHT.md`
 
 ### Milestones
 

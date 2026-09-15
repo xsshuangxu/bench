@@ -104,3 +104,7 @@ On **Invite**, tap a peer’s **愿意聊** chips and/or **可以分享** line (
 ## 2026-09-15 — Here is browse-only; tip only on Invite
 
 Venue list cards show 愿意聊 / 可以分享 as **read-only** scan text. Topic tip multi-select lives only on the Invite confirmation screen — one place to point the talk, no duplicate taps on Here. Goodten steps should only create efficient, high-value chat; drop redundant ops.
+
+## 2026-09-15 — TestFlight prep for Good Ten
+
+Prepare iOS store path before credentials arrive: display name **Good Ten**, draft bundle `app.goodten.ios`, export-compliance flag, privacy manifest stub, EAS `preview`/`production` scripts. Repo/EAS slug remains `bench`. Actual `eas build` / TestFlight upload still waits on Apple Developer + Expo/`EXPO_TOKEN` + ASC app — see `docs/TESTFLIGHT.md`.
