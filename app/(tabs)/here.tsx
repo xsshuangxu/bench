@@ -11,13 +11,8 @@ import { fonts, palette, spacing } from '@/constants/Theme';
 import { useApp } from '@/context/AppContext';
 import { isDemoUnlimited } from '@/lib/entitlements';
 import { overlapTopics } from '@/lib/mockData';
-import type { AdultProfile, PresenceMinutes, TopicSignal, Venue } from '@/types/bench';
-import {
-  formatTopicSignal,
-  topicSignalKey,
-  VENUE_TYPE_LABEL,
-  WILLING_TOPIC_CHIPS,
-} from '@/types/bench';
+import type { AdultProfile, PresenceMinutes, Venue } from '@/types/bench';
+import { VENUE_TYPE_LABEL, WILLING_TOPIC_CHIPS } from '@/types/bench';
 
 const PRESENCE_OPTIONS: PresenceMinutes[] = [15, 30, 60];
 
@@ -29,71 +24,39 @@ function remainingLabel(availableUntil: string | null, presenceMinutes: number) 
   return `Available ${mins} min`;
 }
 
+/** Here list is browse-only — tip selection lives on Invite to avoid double work. */
 function Layer2Card({
   adult,
   myTopics,
-  selectedSignals,
-  onToggleSignal,
   index,
 }: {
   adult: AdultProfile;
   myTopics: string[];
-  selectedSignals: TopicSignal[];
-  onToggleSignal: (signal: TopicSignal) => void;
   index: number;
 }) {
   const overlap = overlapTopics(myTopics, adult.willingTopics);
-  const selectedKeys = new Set(selectedSignals.map(topicSignalKey));
 
   return (
     <Animated.View entering={FadeInDown.delay(80 * index).duration(350)}>
-      <View style={styles.person}>
+      <Pressable
+        style={({ pressed }) => [styles.person, pressed && styles.personPressed]}
+        onPress={() => router.push(`/invite/${adult.id}`)}
+        accessibilityRole="button"
+        accessibilityLabel={`Invite ${adult.handle}`}>
         <View style={styles.personBody}>
           <Text style={styles.personMeta}>
             {adult.handle} · 还有{adult.availabilityMinutes}分钟 · {adult.languages.join('/')}
           </Text>
-
-          <Text style={styles.personLabel}>愿意聊 · tap to tip them</Text>
-          <View style={styles.signalWrap}>
-            {adult.willingTopics.map((label) => {
-              const signal: TopicSignal = { kind: 'willing', label };
-              const on = selectedKeys.has(topicSignalKey(signal));
-              return (
-                <Pressable
-                  key={`w-${label}`}
-                  onPress={() => onToggleSignal(signal)}
-                  style={[styles.signalChip, on && styles.signalChipOn]}>
-                  <Text style={[styles.signalChipText, on && styles.signalChipTextOn]}>
-                    {label}
-                  </Text>
-                </Pressable>
-              );
-            })}
-          </View>
-
+          <Text style={styles.personLine}>
+            <Text style={styles.personLabel}>愿意聊：</Text>
+            {adult.willingTopics.join('、')}
+          </Text>
           {adult.canShare ? (
-            <>
-              <Text style={[styles.personLabel, styles.signalLabelSpaced]}>
-                可以分享 · tap to tip them
-              </Text>
-              <View style={styles.signalWrap}>
-                {(() => {
-                  const signal: TopicSignal = { kind: 'canShare', label: adult.canShare! };
-                  const on = selectedKeys.has(topicSignalKey(signal));
-                  return (
-                    <Pressable
-                      onPress={() => onToggleSignal(signal)}
-                      style={[styles.signalChip, on && styles.signalChipOn]}>
-                      <Text style={[styles.signalChipText, on && styles.signalChipTextOn]}>
-                        {adult.canShare}
-                      </Text>
-                    </Pressable>
-                  );
-                })()}
-              </View>
-            </>
+            <Text style={styles.personLine}>
+              <Text style={styles.personLabel}>可以分享：</Text>
+              {adult.canShare}
+            </Text>
           ) : null}
-
           {adult.wantToHear ? (
             <Text style={styles.personLine}>
               <Text style={styles.personLabel}>想听听：</Text>
@@ -103,23 +66,12 @@ function Layer2Card({
           {overlap.length > 0 ? (
             <Text style={styles.overlap}>Overlap · {overlap.join(' · ')}</Text>
           ) : null}
-          {selectedSignals.length > 0 ? (
-            <Text style={styles.tipped}>
-              Tipped · {selectedSignals.map(formatTopicSignal).join(' · ')}
-            </Text>
-          ) : null}
           {adult.identityChecked ? (
             <Text style={styles.checked}>✓ Identity checked</Text>
           ) : null}
         </View>
-        <Pressable
-          onPress={() => router.push(`/invite/${adult.id}`)}
-          style={styles.inviteBtn}
-          accessibilityRole="button"
-          accessibilityLabel={`Invite ${adult.handle}`}>
-          <Text style={styles.chev}>Invite</Text>
-        </Pressable>
-      </View>
+        <Text style={styles.chev}>Invite</Text>
+      </Pressable>
     </Animated.View>
   );
 }
@@ -177,14 +129,10 @@ export default function HereScreen() {
     sessionTopics,
     sessionCanShare,
     sessionWantToHear,
-    topicSignalsByPeer,
-    signalNotice,
     setPresenceMinutes,
     setSessionTopics,
     setSessionCanShare,
     setSessionWantToHear,
-    toggleTopicSignal,
-    clearSignalNotice,
     openHere,
     closeHere,
   } = useApp();
@@ -362,13 +310,6 @@ export default function HereScreen() {
           </Pressable>
         </View>
 
-        {signalNotice ? (
-          <Pressable style={styles.notice} onPress={clearSignalNotice}>
-            <Text style={styles.noticeText}>{signalNotice}</Text>
-            <Text style={styles.noticeDismiss}>Tap to dismiss</Text>
-          </Pressable>
-        ) : null}
-
         {!canBrowse ? (
           <View style={styles.emptyCard}>
             <StatusBadge label="Almost open" tone="pending" />
@@ -388,16 +329,14 @@ export default function HereScreen() {
           </View>
         ) : (
           <View style={styles.list}>
-            <Text style={styles.tipHint}>
-              Tap their 愿意聊 / 可以分享 (multi-ok) — they get a tip before you invite.
+            <Text style={styles.browseHint}>
+              Topics are for scanning — tip them on the Invite screen so the talk is pointed once.
             </Text>
             {adultsHere.map((adult, index) => (
               <Layer2Card
                 key={adult.id}
                 adult={adult}
                 myTopics={sessionTopics}
-                selectedSignals={topicSignalsByPeer[adult.id] ?? []}
-                onToggleSignal={(signal) => toggleTopicSignal(adult, signal)}
                 index={index}
               />
             ))}
@@ -761,6 +700,10 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: palette.border,
   },
+  personPressed: {
+    backgroundColor: palette.mist,
+    borderColor: palette.leaf,
+  },
   personBody: {
     flex: 1,
     gap: 4,
@@ -769,79 +712,22 @@ const styles = StyleSheet.create({
     fontFamily: fonts.bodyBold,
     fontSize: 15,
     color: palette.ink,
-    marginBottom: 4,
   },
   personLine: {
     fontFamily: fonts.body,
     fontSize: 13,
     lineHeight: 19,
     color: palette.ink,
-    marginTop: 4,
   },
   personLabel: {
     fontFamily: fonts.bodySemi,
-    fontSize: 12,
     color: palette.inkMuted,
   },
-  signalLabelSpaced: {
-    marginTop: 8,
-  },
-  signalWrap: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: 6,
-    marginTop: 4,
-  },
-  signalChip: {
-    borderRadius: 10,
-    borderWidth: 1,
-    borderColor: palette.border,
-    backgroundColor: palette.mist,
-    paddingHorizontal: 10,
-    paddingVertical: 7,
-  },
-  signalChipOn: {
-    backgroundColor: palette.leaf,
-    borderColor: palette.leaf,
-  },
-  signalChipText: {
-    fontFamily: fonts.bodySemi,
-    fontSize: 13,
-    color: palette.ink,
-  },
-  signalChipTextOn: {
-    color: palette.white,
-  },
-  tipHint: {
+  browseHint: {
     fontFamily: fonts.body,
     fontSize: 13,
     color: palette.inkMuted,
     marginBottom: 4,
-  },
-  tipped: {
-    marginTop: 4,
-    fontFamily: fonts.bodySemi,
-    fontSize: 12,
-    color: palette.leafDeep,
-  },
-  notice: {
-    backgroundColor: palette.mistDeep,
-    borderRadius: 12,
-    borderWidth: 1,
-    borderColor: palette.leaf,
-    padding: spacing.md,
-    marginBottom: spacing.md,
-    gap: 4,
-  },
-  noticeText: {
-    fontFamily: fonts.bodySemi,
-    fontSize: 14,
-    color: palette.leafDeep,
-  },
-  noticeDismiss: {
-    fontFamily: fonts.body,
-    fontSize: 12,
-    color: palette.inkMuted,
   },
   overlap: {
     marginTop: 2,
@@ -855,12 +741,10 @@ const styles = StyleSheet.create({
     fontSize: 12,
     color: palette.moss,
   },
-  inviteBtn: {
-    paddingTop: 2,
-  },
   chev: {
     fontFamily: fonts.bodyBold,
     color: palette.leaf,
     fontSize: 13,
+    marginTop: 2,
   },
 });
