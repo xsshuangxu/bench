@@ -71,30 +71,29 @@ eas init                    # link / create EAS project for slug `bench`
 
 ---
 
-## Build & ship to TestFlight
+## First iOS credentials (one interactive step on your Mac)
+
+EAS project is already created as **`@rouroubao/bench`** (separate from MisD).  
+Cloud agents cannot click through Apple’s certificate prompts, so run **once** on your Mac:
 
 ```bash
-# Internal / external TestFlight binary
-npm run eas:build:ios
-# → eas build -p ios --profile preview
-
-# After build succeeds
-npm run eas:submit:ios
-# → eas submit -p ios --profile preview --latest
+cd /path/to/bench
+git checkout cursor/testflight-prep-860f   # or main after #15 merges
+npm install
+npx eas-cli login   # or: export EXPO_TOKEN=… (GoodTen-token)
+npx eas-cli build -p ios --profile preview
 ```
 
-Or with env:
+When asked about credentials, choose **Let Expo handle / Generate new** for Distribution Certificate + Provisioning Profile for `app.goodten.ios`.  
+Do **not** select MisD bundle IDs or MisD projects.
+
+After that first interactive build succeeds:
 
 ```bash
-export EXPO_TOKEN=…
-export EAS_PROJECT_ID=…
-export APPLE_TEAM_ID=…
-export ASC_APP_ID=…
-# plus ASC API key env vars if non-interactive submit
-npm run eas:build:ios && npm run eas:submit:ios
+npx eas-cli submit -p ios --profile preview --latest
 ```
 
-Then in App Store Connect → TestFlight → add internal testers (same team) or external group (needs Beta App Review — usually lighter than full review).
+Or tell us the build finished and we can submit from here with the Expo token.
 
 ---
 
