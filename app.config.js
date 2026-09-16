@@ -77,11 +77,11 @@ const config = {
   },
   extra: {
     eas: {
-      projectId: process.env.EAS_PROJECT_ID || undefined,
+      projectId: process.env.EAS_PROJECT_ID || '4d3a6533-c82f-4567-b82a-fcfe7be64e5d',
     },
     appEnv: process.env.EXPO_PUBLIC_APP_ENV || 'development',
   },
-  owner: process.env.EXPO_OWNER || undefined,
+  owner: process.env.EXPO_OWNER || 'rouroubao',
 };
 
 module.exports = config;
