@@ -29,17 +29,14 @@ GoodTen is thinner than MisD: mock venue → tip topics → 10-minute meet → m
 
 ## Blockers only you can unlock
 
-1. **Apple Developer Program** ($99/yr) — team membership  
-2. **App Store Connect** — create app **GoodTen**, bundle `app.goodten.ios`  
-3. **Expo account** — `eas login` or `EXPO_TOKEN`  
-4. **First `eas init`** — writes `extra.eas.projectId` (or set `EAS_PROJECT_ID`)
+Apple side is done for GoodTen (Team `FFH3LVT64M`, ASC App `6812895347`, bundle `app.goodten.ios`). Still need:
 
-Optional but smoother submit:
+1. **Expo account** — `eas login` or hand us `EXPO_TOKEN`  
+2. **First `eas init`** — writes `extra.eas.projectId` (or set `EAS_PROJECT_ID`)
 
-- App Store Connect API key (`.p8` + Key ID + Issuer ID)  
-- `APPLE_TEAM_ID`, `ASC_APP_ID`
+Optional but smoother submit: App Store Connect API key (`.p8` + Key ID + Issuer ID).
 
-Hand those to the agent / CI and we can run build + submit without interactive login.
+Do **not** use MisD identifiers, projects, or credentials.
 
 ---
 

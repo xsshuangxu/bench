@@ -37,14 +37,14 @@
   "submit": {
     "preview": {
       "ios": {
-        "ascAppId": "${ASC_APP_ID}",
-        "appleTeamId": "${APPLE_TEAM_ID}"
+        "ascAppId": "6812895347",
+        "appleTeamId": "FFH3LVT64M"
       }
     },
     "production": {
       "ios": {
-        "ascAppId": "${ASC_APP_ID}",
-        "appleTeamId": "${APPLE_TEAM_ID}"
+        "ascAppId": "6812895347",
+        "appleTeamId": "FFH3LVT64M"
       }
     }
   }
