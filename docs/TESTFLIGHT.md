@@ -2,7 +2,10 @@
 
 **Status:** Code + EAS profiles ready. Binary build waits on Apple / Expo credentials.  
 **Listing name:** GoodTen  
-**Bundle ID (draft):** `app.goodten.ios`  
+**Bundle ID:** `app.goodten.ios`  
+**Apple Team ID:** `FFH3LVT64M`  
+**ASC App ID (Apple ID):** `6812895347`  
+**SKU:** `goodten-ios`  
 **Version:** `0.1.0` (build auto-increments on `production`; `preview` starts at build `1`)
 
 GoodTen is thinner than MisD: mock venue → tip topics → 10-minute meet → mutual keep-in-touch. That should make App Review and TestFlight loops faster once accounts exist.
