@@ -174,7 +174,7 @@ export default function ProfileSetupScreen() {
       ) : null}
 
       <Button
-        label="Enter Bench"
+        label="Enter GoodTen"
         disabled={!canContinue}
         onPress={() => {
           saveProfile({
