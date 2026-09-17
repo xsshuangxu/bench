@@ -13,6 +13,7 @@
     },
     "preview": {
       "distribution": "store",
+      "autoIncrement": true,
       "ios": {
         "resourceClass": "m-medium",
         "image": "latest"
