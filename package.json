@@ -16,7 +16,8 @@
     "eas:build:ios": "eas build -p ios --profile preview",
     "eas:submit:ios": "eas submit -p ios --profile preview --latest",
     "eas:build:ios:prod": "eas build -p ios --profile production",
-    "eas:submit:ios:prod": "eas submit -p ios --profile production --latest"
+    "eas:submit:ios:prod": "eas submit -p ios --profile production --latest",
+    "venues:fetch:ie-west": "python3 scripts/fetch-osm-venues.py"
   },
   "dependencies": {
     "@expo-google-fonts/fraunces": "^0.4.1",

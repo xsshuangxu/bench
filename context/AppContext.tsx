@@ -25,7 +25,7 @@ import type {
 } from '@/types/bench';
 import { formatTopicSignal, topicSignalKey } from '@/types/bench';
 
-const STORAGE_KEY = 'bench.demo.v4';
+const STORAGE_KEY = 'bench.demo.v5';
 
 type AppState = {
   onboardingStep: OnboardingStep;

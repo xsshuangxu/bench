@@ -19,7 +19,7 @@ iOS-first Expo app for short face-to-face business conversations between adults 
 
 Welcome → 18+ → Login (demo) → Rules → Profile → Here (15/30/60 + end time) → Invite (10 min) → Meet → Feedback (meet / useful / keep in touch)
 
-Try **Willow Path Play Spot** for an honest empty venue.
+Try **American Heroes Park** (Eastvale) for demo peers nearby, or any quiet/`City Playground` row for an honest empty venue.
 
 ## Try it
 
