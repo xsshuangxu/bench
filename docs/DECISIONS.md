@@ -120,3 +120,7 @@ Shipping TestFlight/App Store builds still use **mock curated venues** + user ta
 ## 2026-09-17 — First venue market: Eastvale · Ontario · Norco
 
 Start real coverage in LA metro / Inland Empire West: **Eastvale, Ontario, Norco**. Seed from OSM playgrounds (+ park-name enrichment), client JSON without coordinates, server JSON/SQL with PostGIS points. Demo peers attach to a few named hubs only; most sites honest-empty. Docs: `docs/VENUES-IE-WEST.md`. Next: Supabase nearby API + `expo-location` ranking.
+
+## 2026-09-17 — Venues load from Supabase at runtime
+
+App fetches `venues_directory` when `EXPO_PUBLIC_SUPABASE_*` is set; otherwise falls back to bundled IE-West seed. Inventory changes = SQL seed, not EAS rebuild. Native build still required once to ship the fetch client (and for true OTA later via expo-updates). Docs: `docs/SUPABASE-VENUES.md`.

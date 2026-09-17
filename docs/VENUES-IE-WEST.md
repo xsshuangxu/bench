@@ -40,10 +40,10 @@ python3 scripts/fetch-osm-venues.py
 
 ## Next engineering (after this seed)
 
-1. Supabase project + apply migration + run `ie_west_venues.sql`  
-2. API: `GET /venues/nearby?lat=&lon=`  
-3. App: `expo-location` + replace full list with nearby + search fallback  
-4. Expand bbox / cities (Chino, Corona, Rancho Cucamonga, …) with the same script  
+1. Create Supabase project → run migrations + `ie_west_venues.sql` (see `docs/SUPABASE-VENUES.md`)  
+2. Set `EXPO_PUBLIC_SUPABASE_*` and ship **one** build that fetches venues at runtime  
+3. API: `nearby` RPC using `venues.location` + `expo-location` ranking  
+4. Expand bbox / cities with `npm run venues:fetch:ie-west` then re-seed SQL — **no app rebuild** once runtime fetch is live  
 
 ## Attribution
 
