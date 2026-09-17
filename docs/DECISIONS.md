@@ -116,3 +116,7 @@ App Store / home-screen name locked as **GoodTen** (no space) — reads more lik
 ## 2026-09-17 — Store honesty: venues are confirm-by-tap (no GPS yet)
 
 Shipping TestFlight/App Store builds still use **mock curated venues** + user tap **I’m here**. There is no `expo-location` / PostGIS ranking in the binary. Product direction remains open-data venue seeds + coarse confirm (+ later nearby ranking); never peer GPS pins. Launch checklist and Review notes: `docs/APP_STORE.md`. Removed unused `NSLocationWhenInUseUsageDescription` until location is actually wired.
+
+## 2026-09-17 — First venue market: Eastvale · Ontario · Norco
+
+Start real coverage in LA metro / Inland Empire West: **Eastvale, Ontario, Norco**. Seed from OSM playgrounds (+ park-name enrichment), client JSON without coordinates, server JSON/SQL with PostGIS points. Demo peers attach to a few named hubs only; most sites honest-empty. Docs: `docs/VENUES-IE-WEST.md`. Next: Supabase nearby API + `expo-location` ranking.

@@ -76,7 +76,7 @@ GoodTen is an early demo for parents already at a play venue.
 Demo login: use the onboarding “Continue with email” mock path (no password).
 Venues: curated mock list — user taps “I’m here” to confirm. No automatic GPS venue detection.
 Flow: Welcome → 18+ → Login → Rules → Profile → Here (pick venue) → duration + topic → Invite → Meet → Feedback.
-Empty venue: try “Willow Path Play Spot” (honest empty).
+Empty venue: open Here and pick any site with “Quiet right now” (most OSM seeds start empty; demo peers live on a few named hubs like American Heroes Park).
 No child profiles. No peer map pins. No real payments.
 ```
 

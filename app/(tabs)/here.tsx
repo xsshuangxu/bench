@@ -350,7 +350,7 @@ export default function HereScreen() {
     <Screen scroll contentStyle={styles.tabPad}>
       <HeroCopy
         title="Confirm your playground"
-        subtitle="Tap a venue card to confirm you’re there. Next: how long you’re open, one topic, then people nearby."
+        subtitle="Tap a venue card to confirm you’re there (Eastvale · Ontario · Norco seeds). Next: how long you’re open, one topic, then people nearby."
       />
 
       <Text style={styles.stepLabel}>Which venue are you at?</Text>
