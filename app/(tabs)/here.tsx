@@ -323,7 +323,7 @@ export default function HereScreen() {
             <StatusBadge label="Honest empty" tone="quiet" />
             <Text style={styles.emptyTitle}>Nobody else is open here right now</Text>
             <Text style={styles.emptyBody}>
-              Bench never invents activity. Stay present if you like — you’ll see adults only when
+              GoodTen never invents activity. Stay present if you like — you’ll see adults only when
               they also open Here.
             </Text>
           </View>

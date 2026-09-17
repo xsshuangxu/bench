@@ -20,7 +20,7 @@ export default function LoginScreen() {
         />
         <View style={styles.card}>
           <Text style={styles.label}>Demo account</Text>
-          <Text style={styles.email}>you@bench.demo</Text>
+          <Text style={styles.email}>you@goodten.demo</Text>
           <Text style={styles.hint}>No password · no network required</Text>
         </View>
       </Animated.View>

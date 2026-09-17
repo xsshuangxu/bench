@@ -140,7 +140,7 @@ export default function MeScreen() {
 
       <Text style={styles.hint}>
         Demo entitlements are unlimited while developing. NoOp AI stays on; referral tabs and public
-        activity feeds stay out of Bench. Use Reset demo to clear local mock state.
+        activity feeds stay out of GoodTen. Use Reset demo to clear local mock state.
       </Text>
 
       <Button

@@ -8,7 +8,7 @@ import { fonts, palette, spacing } from '@/constants/Theme';
 import { useApp } from '@/context/AppContext';
 
 const RULES = [
-  'You must already be at the venue — Bench is not a meetup scheduler.',
+  'You must already be at the venue — GoodTen is not a meetup scheduler.',
   'Keep talks short (~10 minutes) and face-to-face.',
   'Never share children’s names, photos, or school details.',
   'Only coarse venue areas are shown — no precise GPS pins.',
@@ -21,7 +21,7 @@ export default function RulesScreen() {
   return (
     <Screen scroll contentStyle={styles.content}>
       <HeroCopy
-        title="Park bench rules"
+        title="GoodTen rules"
         subtitle="A few norms so short business chats stay respectful around families."
       />
 
