@@ -15,18 +15,28 @@
       -117.48
     ]
   },
-  "fetchedAt": "2026-09-17",
+  "fetchedAt": "2026-09-18",
   "attribution": "\u00a9 OpenStreetMap contributors (ODbL)",
   "notes": [
-    "Playgrounds from OSM leisure=playground; display names enriched from nearest named leisure=park when OSM name missing.",
-    "Coordinates are for server nearby/check-in only \u2014 never shown as peer pins.",
-    "McDonald's PlayPlace and private/indoor tagged sites excluded."
+    "Playgrounds from OSM leisure=playground; OSM/park names kept when present.",
+    "Unnamed sites labeled from Nominatim nearest road / neighbourhood (still the same OSM node).",
+    "Coordinates are server-only for nearby/check-in \u2014 never peer pins.",
+    "McDonald's PlayPlace / private / indoor tagged sites excluded."
   ],
   "venues": [
     {
       "id": "osm-13909d1b6a52",
       "name": "American Heroes Park Playground",
       "areaLabel": "Eastvale",
+      "venueType": "public_playground",
+      "openUntil": "18:00",
+      "adultsPresent": 0,
+      "city": "Eastvale"
+    },
+    {
+      "id": "osm-e9f49d735a06",
+      "name": "Ave del Ranchos Playground",
+      "areaLabel": "Eastvale \u00b7 Ave del Ranchos",
       "venueType": "public_playground",
       "openUntil": "18:00",
       "adultsPresent": 0,
@@ -51,9 +61,27 @@
       "city": "Eastvale"
     },
     {
+      "id": "osm-f64ea9db5891",
+      "name": "Buffalo Road Playground",
+      "areaLabel": "Eastvale \u00b7 Buffalo Road",
+      "venueType": "public_playground",
+      "openUntil": "18:00",
+      "adultsPresent": 0,
+      "city": "Eastvale"
+    },
+    {
       "id": "osm-dbf0f29833ff",
       "name": "Butterfield Park Playground",
       "areaLabel": "Eastvale",
+      "venueType": "public_playground",
+      "openUntil": "18:00",
+      "adultsPresent": 0,
+      "city": "Eastvale"
+    },
+    {
+      "id": "osm-958266a5a066",
+      "name": "Cantu-Galleano Ranch Road Playground",
+      "areaLabel": "Eastvale \u00b7 Cantu-Galleano Ranch Road",
       "venueType": "public_playground",
       "openUntil": "18:00",
       "adultsPresent": 0,
@@ -69,198 +97,9 @@
       "city": "Eastvale"
     },
     {
-      "id": "osm-97a180f9cb4d",
-      "name": "Eastvale Playground (1)",
-      "areaLabel": "Eastvale",
-      "venueType": "public_playground",
-      "openUntil": "18:00",
-      "adultsPresent": 0,
-      "city": "Eastvale"
-    },
-    {
-      "id": "osm-60b150ab1ae5",
-      "name": "Eastvale Playground (2)",
-      "areaLabel": "Eastvale",
-      "venueType": "public_playground",
-      "openUntil": "18:00",
-      "adultsPresent": 0,
-      "city": "Eastvale"
-    },
-    {
-      "id": "osm-909293699c85",
-      "name": "Eastvale Playground (3)",
-      "areaLabel": "Eastvale",
-      "venueType": "public_playground",
-      "openUntil": "18:00",
-      "adultsPresent": 0,
-      "city": "Eastvale"
-    },
-    {
-      "id": "osm-513fb2e48705",
-      "name": "Eastvale Playground (4)",
-      "areaLabel": "Eastvale",
-      "venueType": "public_playground",
-      "openUntil": "18:00",
-      "adultsPresent": 0,
-      "city": "Eastvale"
-    },
-    {
-      "id": "osm-915a5c4f4665",
-      "name": "Eastvale Playground (5)",
-      "areaLabel": "Eastvale",
-      "venueType": "public_playground",
-      "openUntil": "18:00",
-      "adultsPresent": 0,
-      "city": "Eastvale"
-    },
-    {
-      "id": "osm-394030a61c5e",
-      "name": "Eastvale Playground (6)",
-      "areaLabel": "Eastvale",
-      "venueType": "public_playground",
-      "openUntil": "18:00",
-      "adultsPresent": 0,
-      "city": "Eastvale"
-    },
-    {
-      "id": "osm-8ad77c30db27",
-      "name": "Eastvale Playground (7)",
-      "areaLabel": "Eastvale",
-      "venueType": "public_playground",
-      "openUntil": "18:00",
-      "adultsPresent": 0,
-      "city": "Eastvale"
-    },
-    {
-      "id": "osm-42d1e3af46c3",
-      "name": "Eastvale Playground (8)",
-      "areaLabel": "Eastvale",
-      "venueType": "public_playground",
-      "openUntil": "18:00",
-      "adultsPresent": 0,
-      "city": "Eastvale"
-    },
-    {
-      "id": "osm-3e665535170d",
-      "name": "Eastvale Playground (9)",
-      "areaLabel": "Eastvale",
-      "venueType": "public_playground",
-      "openUntil": "18:00",
-      "adultsPresent": 0,
-      "city": "Eastvale"
-    },
-    {
-      "id": "osm-7b220c8fef65",
-      "name": "Eastvale Playground (10)",
-      "areaLabel": "Eastvale",
-      "venueType": "public_playground",
-      "openUntil": "18:00",
-      "adultsPresent": 0,
-      "city": "Eastvale"
-    },
-    {
-      "id": "osm-72a61556a204",
-      "name": "Eastvale Playground (11)",
-      "areaLabel": "Eastvale",
-      "venueType": "public_playground",
-      "openUntil": "18:00",
-      "adultsPresent": 0,
-      "city": "Eastvale"
-    },
-    {
-      "id": "osm-ec69754cebef",
-      "name": "Eastvale Playground (12)",
-      "areaLabel": "Eastvale",
-      "venueType": "public_playground",
-      "openUntil": "18:00",
-      "adultsPresent": 0,
-      "city": "Eastvale"
-    },
-    {
-      "id": "osm-b62c7747cc38",
-      "name": "Eastvale Playground (13)",
-      "areaLabel": "Eastvale",
-      "venueType": "public_playground",
-      "openUntil": "18:00",
-      "adultsPresent": 0,
-      "city": "Eastvale"
-    },
-    {
-      "id": "osm-90a53e0a0057",
-      "name": "Eastvale Playground (14)",
-      "areaLabel": "Eastvale",
-      "venueType": "public_playground",
-      "openUntil": "18:00",
-      "adultsPresent": 0,
-      "city": "Eastvale"
-    },
-    {
-      "id": "osm-321499c9405a",
-      "name": "Eastvale Playground (15)",
-      "areaLabel": "Eastvale",
-      "venueType": "public_playground",
-      "openUntil": "18:00",
-      "adultsPresent": 0,
-      "city": "Eastvale"
-    },
-    {
-      "id": "osm-e9f49d735a06",
-      "name": "Eastvale Playground (16)",
-      "areaLabel": "Eastvale",
-      "venueType": "public_playground",
-      "openUntil": "18:00",
-      "adultsPresent": 0,
-      "city": "Eastvale"
-    },
-    {
-      "id": "osm-86ddef7b1ef2",
-      "name": "Eastvale Playground (17)",
-      "areaLabel": "Eastvale",
-      "venueType": "public_playground",
-      "openUntil": "18:00",
-      "adultsPresent": 0,
-      "city": "Eastvale"
-    },
-    {
-      "id": "osm-01747a062999",
-      "name": "Eastvale Playground (18)",
-      "areaLabel": "Eastvale",
-      "venueType": "public_playground",
-      "openUntil": "18:00",
-      "adultsPresent": 0,
-      "city": "Eastvale"
-    },
-    {
-      "id": "osm-958266a5a066",
-      "name": "Eastvale Playground (19)",
-      "areaLabel": "Eastvale",
-      "venueType": "public_playground",
-      "openUntil": "18:00",
-      "adultsPresent": 0,
-      "city": "Eastvale"
-    },
-    {
-      "id": "osm-cbb7f29f8020",
-      "name": "Eastvale Playground (20)",
-      "areaLabel": "Eastvale",
-      "venueType": "public_playground",
-      "openUntil": "18:00",
-      "adultsPresent": 0,
-      "city": "Eastvale"
-    },
-    {
-      "id": "osm-dcda48362fce",
-      "name": "Eastvale Playground (21)",
-      "areaLabel": "Eastvale",
-      "venueType": "public_playground",
-      "openUntil": "18:00",
-      "adultsPresent": 0,
-      "city": "Eastvale"
-    },
-    {
-      "id": "osm-ce468cda510c",
-      "name": "Eastvale Playground (22)",
-      "areaLabel": "Eastvale",
+      "id": "osm-1cfcc9c33dec",
+      "name": "Chaparral Avenue Playground",
+      "areaLabel": "Eastvale \u00b7 Southridge Village \u00b7 Chaparral Avenue",
       "venueType": "public_playground",
       "openUntil": "18:00",
       "adultsPresent": 0,
@@ -268,8 +107,62 @@
     },
     {
       "id": "osm-7622a6a15fcc",
-      "name": "Eastvale Playground (23)",
-      "areaLabel": "Eastvale",
+      "name": "Colonial Avenue Playground",
+      "areaLabel": "Eastvale \u00b7 Ontario Ranch \u00b7 Colonial Avenue",
+      "venueType": "public_playground",
+      "openUntil": "18:00",
+      "adultsPresent": 0,
+      "city": "Eastvale"
+    },
+    {
+      "id": "osm-8ad77c30db27",
+      "name": "Confluence Drive Playground",
+      "areaLabel": "Eastvale \u00b7 Mira Loma \u00b7 Confluence Drive",
+      "venueType": "public_playground",
+      "openUntil": "18:00",
+      "adultsPresent": 0,
+      "city": "Eastvale"
+    },
+    {
+      "id": "osm-909293699c85",
+      "name": "Desert Holly Street Playground",
+      "areaLabel": "Eastvale \u00b7 The Preserve \u00b7 Desert Holly Street",
+      "venueType": "public_playground",
+      "openUntil": "18:00",
+      "adultsPresent": 0,
+      "city": "Eastvale"
+    },
+    {
+      "id": "osm-dcda48362fce",
+      "name": "Dolomite Street Playground",
+      "areaLabel": "Eastvale \u00b7 Ontario Ranch \u00b7 Dolomite Street",
+      "venueType": "public_playground",
+      "openUntil": "18:00",
+      "adultsPresent": 0,
+      "city": "Eastvale"
+    },
+    {
+      "id": "osm-01747a062999",
+      "name": "East Lantern Paseo Playground",
+      "areaLabel": "Eastvale \u00b7 Ontario Ranch \u00b7 East Lantern Paseo",
+      "venueType": "public_playground",
+      "openUntil": "18:00",
+      "adultsPresent": 0,
+      "city": "Eastvale"
+    },
+    {
+      "id": "osm-ce468cda510c",
+      "name": "East Riverside Drive Playground",
+      "areaLabel": "Eastvale \u00b7 Creekside \u00b7 East Riverside Drive",
+      "venueType": "public_playground",
+      "openUntil": "18:00",
+      "adultsPresent": 0,
+      "city": "Eastvale"
+    },
+    {
+      "id": "osm-b62c7747cc38",
+      "name": "East Stark Lane Playground",
+      "areaLabel": "Eastvale \u00b7 Ontario Ranch \u00b7 East Stark Lane",
       "venueType": "public_playground",
       "openUntil": "18:00",
       "adultsPresent": 0,
@@ -277,44 +170,17 @@
     },
     {
       "id": "osm-541bb7a54dce",
-      "name": "Eastvale Playground (24)",
-      "areaLabel": "Eastvale",
+      "name": "East Walnut Street Playground",
+      "areaLabel": "Eastvale \u00b7 Creekside \u00b7 East Walnut Street",
       "venueType": "public_playground",
       "openUntil": "18:00",
       "adultsPresent": 0,
       "city": "Eastvale"
     },
     {
-      "id": "osm-f64ea9db5891",
-      "name": "Eastvale Playground (25)",
-      "areaLabel": "Eastvale",
-      "venueType": "public_playground",
-      "openUntil": "18:00",
-      "adultsPresent": 0,
-      "city": "Eastvale"
-    },
-    {
-      "id": "osm-a2c8a526baa2",
-      "name": "Eastvale Playground (26)",
-      "areaLabel": "Eastvale",
-      "venueType": "public_playground",
-      "openUntil": "18:00",
-      "adultsPresent": 0,
-      "city": "Eastvale"
-    },
-    {
-      "id": "osm-d7c58e26f2d7",
-      "name": "Eastvale Playground (27)",
-      "areaLabel": "Eastvale",
-      "venueType": "public_playground",
-      "openUntil": "18:00",
-      "adultsPresent": 0,
-      "city": "Eastvale"
-    },
-    {
-      "id": "osm-1cfcc9c33dec",
-      "name": "Eastvale Playground (28)",
-      "areaLabel": "Eastvale",
+      "id": "osm-86ddef7b1ef2",
+      "name": "Edison Avenue Playground",
+      "areaLabel": "Eastvale \u00b7 Ontario Ranch \u00b7 Edison Avenue",
       "venueType": "public_playground",
       "openUntil": "18:00",
       "adultsPresent": 0,
@@ -375,9 +241,63 @@
       "city": "Eastvale"
     },
     {
+      "id": "osm-cbb7f29f8020",
+      "name": "Grower Avenue Playground",
+      "areaLabel": "Eastvale \u00b7 Ontario Ranch \u00b7 Grower Avenue",
+      "venueType": "public_playground",
+      "openUntil": "18:00",
+      "adultsPresent": 0,
+      "city": "Eastvale"
+    },
+    {
       "id": "osm-a0629281214f",
       "name": "Harada Heritage Park Playground",
       "areaLabel": "Eastvale",
+      "venueType": "public_playground",
+      "openUntil": "18:00",
+      "adultsPresent": 0,
+      "city": "Eastvale"
+    },
+    {
+      "id": "osm-7b220c8fef65",
+      "name": "Homecoming Circle Playground",
+      "areaLabel": "Eastvale \u00b7 Homecoming Circle",
+      "venueType": "public_playground",
+      "openUntil": "18:00",
+      "adultsPresent": 0,
+      "city": "Eastvale"
+    },
+    {
+      "id": "osm-513fb2e48705",
+      "name": "Homecoming Drive Playground",
+      "areaLabel": "Eastvale \u00b7 The Preserve \u00b7 Homecoming Drive",
+      "venueType": "public_playground",
+      "openUntil": "18:00",
+      "adultsPresent": 0,
+      "city": "Eastvale"
+    },
+    {
+      "id": "osm-97a180f9cb4d",
+      "name": "Innovation Street Playground",
+      "areaLabel": "Eastvale \u00b7 The Preserve \u00b7 Innovation Street",
+      "venueType": "public_playground",
+      "openUntil": "18:00",
+      "adultsPresent": 0,
+      "city": "Eastvale"
+    },
+    {
+      "id": "osm-42d1e3af46c3",
+      "name": "Little Dipper Street Playground",
+      "areaLabel": "Eastvale \u00b7 Mira Loma \u00b7 Little Dipper Street",
+      "venueType": "public_playground",
+      "openUntil": "18:00",
+      "adultsPresent": 0,
+      "city": "Eastvale"
+    },
+    {
+      "id": "osm-915a5c4f4665",
+      "name": "Logsdon Drive Playground",
+      "areaLabel": "Eastvale \u00b7 Logsdon Drive",
       "venueType": "public_playground",
       "openUntil": "18:00",
       "adultsPresent": 0,
@@ -402,6 +322,15 @@
       "city": "Eastvale"
     },
     {
+      "id": "osm-60b150ab1ae5",
+      "name": "Monet Drive Playground",
+      "areaLabel": "Eastvale \u00b7 Monet Drive",
+      "venueType": "public_playground",
+      "openUntil": "18:00",
+      "adultsPresent": 0,
+      "city": "Eastvale"
+    },
+    {
       "id": "osm-b979fe2848fc",
       "name": "Nature Retreat Park Playground",
       "areaLabel": "Eastvale",
@@ -414,6 +343,33 @@
       "id": "osm-ea529012f16d",
       "name": "Orchard Park Playground",
       "areaLabel": "Eastvale",
+      "venueType": "public_playground",
+      "openUntil": "18:00",
+      "adultsPresent": 0,
+      "city": "Eastvale"
+    },
+    {
+      "id": "osm-90a53e0a0057",
+      "name": "Pastime Street Playground",
+      "areaLabel": "Eastvale \u00b7 Ontario Ranch \u00b7 Pastime Street",
+      "venueType": "public_playground",
+      "openUntil": "18:00",
+      "adultsPresent": 0,
+      "city": "Eastvale"
+    },
+    {
+      "id": "osm-ec69754cebef",
+      "name": "Peace Court Playground",
+      "areaLabel": "Eastvale \u00b7 Mira Loma \u00b7 Peace Court",
+      "venueType": "public_playground",
+      "openUntil": "18:00",
+      "adultsPresent": 0,
+      "city": "Eastvale"
+    },
+    {
+      "id": "osm-3e665535170d",
+      "name": "Perennial Drive Playground",
+      "areaLabel": "Eastvale \u00b7 Ontario Ranch \u00b7 Perennial Drive",
       "venueType": "public_playground",
       "openUntil": "18:00",
       "adultsPresent": 0,
@@ -456,6 +412,15 @@
       "city": "Eastvale"
     },
     {
+      "id": "osm-72a61556a204",
+      "name": "Rosemary Way Playground",
+      "areaLabel": "Eastvale \u00b7 Ontario Ranch \u00b7 Rosemary Way",
+      "venueType": "public_playground",
+      "openUntil": "18:00",
+      "adultsPresent": 0,
+      "city": "Eastvale"
+    },
+    {
       "id": "osm-784f55af19a1",
       "name": "Secret Garden Park Playground (1)",
       "areaLabel": "Eastvale \u00b7 Secret Garden Park",
@@ -468,6 +433,15 @@
       "id": "osm-eb036eb4f14d",
       "name": "Secret Garden Park Playground (2)",
       "areaLabel": "Eastvale \u00b7 Secret Garden Park",
+      "venueType": "public_playground",
+      "openUntil": "18:00",
+      "adultsPresent": 0,
+      "city": "Eastvale"
+    },
+    {
+      "id": "osm-d7c58e26f2d7",
+      "name": "Shadow Drive Playground",
+      "areaLabel": "Eastvale \u00b7 Southridge Village \u00b7 Shadow Drive",
       "venueType": "public_playground",
       "openUntil": "18:00",
       "adultsPresent": 0,
@@ -501,6 +475,33 @@
       "city": "Eastvale"
     },
     {
+      "id": "osm-394030a61c5e",
+      "name": "Village Drive Playground",
+      "areaLabel": "Eastvale \u00b7 Village Drive",
+      "venueType": "public_playground",
+      "openUntil": "18:00",
+      "adultsPresent": 0,
+      "city": "Eastvale"
+    },
+    {
+      "id": "osm-321499c9405a",
+      "name": "Wineville Avenue Playground",
+      "areaLabel": "Eastvale \u00b7 Mira Loma \u00b7 Wineville Avenue",
+      "venueType": "public_playground",
+      "openUntil": "18:00",
+      "adultsPresent": 0,
+      "city": "Eastvale"
+    },
+    {
+      "id": "osm-a2c8a526baa2",
+      "name": "Wysocki Lane Playground",
+      "areaLabel": "Eastvale \u00b7 Glen Avon \u00b7 Wysocki Lane",
+      "venueType": "public_playground",
+      "openUntil": "18:00",
+      "adultsPresent": 0,
+      "city": "Eastvale"
+    },
+    {
       "id": "osm-cdd1a716597f",
       "name": "Butterfield Park Playground",
       "areaLabel": "Norco",
@@ -513,6 +514,15 @@
       "id": "osm-eccbdf601d76",
       "name": "Community Center Park Playground",
       "areaLabel": "Norco",
+      "venueType": "public_playground",
+      "openUntil": "18:00",
+      "adultsPresent": 0,
+      "city": "Norco"
+    },
+    {
+      "id": "osm-9ce724601a9d",
+      "name": "Cossentine Court Playground",
+      "areaLabel": "Norco \u00b7 La Sierra \u00b7 Cossentine Court",
       "venueType": "public_playground",
       "openUntil": "18:00",
       "adultsPresent": 0,
@@ -546,6 +556,15 @@
       "city": "Norco"
     },
     {
+      "id": "osm-7923e1450e07",
+      "name": "Gardenridge Court Playground",
+      "areaLabel": "Norco \u00b7 La Sierra \u00b7 Gardenridge Court",
+      "venueType": "public_playground",
+      "openUntil": "18:00",
+      "adultsPresent": 0,
+      "city": "Norco"
+    },
+    {
       "id": "osm-42527fbbcb09",
       "name": "Goldeneagle Park Playground (1)",
       "areaLabel": "Norco \u00b7 Goldeneagle Park",
@@ -564,9 +583,36 @@
       "city": "Norco"
     },
     {
+      "id": "osm-78c220f1e30b",
+      "name": "Gramercy Place Playground",
+      "areaLabel": "Norco \u00b7 La Sierra Acres \u00b7 Gramercy Place",
+      "venueType": "public_playground",
+      "openUntil": "18:00",
+      "adultsPresent": 0,
+      "city": "Norco"
+    },
+    {
       "id": "osm-f15ddb57a59b",
       "name": "Half Moon Park Playground",
       "areaLabel": "Norco",
+      "venueType": "public_playground",
+      "openUntil": "18:00",
+      "adultsPresent": 0,
+      "city": "Norco"
+    },
+    {
+      "id": "osm-929e43794aad",
+      "name": "Hamilton Drive Playground",
+      "areaLabel": "Norco \u00b7 Hamilton Drive",
+      "venueType": "public_playground",
+      "openUntil": "18:00",
+      "adultsPresent": 0,
+      "city": "Norco"
+    },
+    {
+      "id": "osm-01b4b53418d7",
+      "name": "Harrington Street Playground",
+      "areaLabel": "Norco \u00b7 Harrington Street",
       "venueType": "public_playground",
       "openUntil": "18:00",
       "adultsPresent": 0,
@@ -582,9 +628,36 @@
       "city": "Norco"
     },
     {
+      "id": "osm-c135d6c86f02",
+      "name": "Jones Avenue Playground",
+      "areaLabel": "Norco \u00b7 La Sierra Acres \u00b7 Jones Avenue",
+      "venueType": "public_playground",
+      "openUntil": "18:00",
+      "adultsPresent": 0,
+      "city": "Norco"
+    },
+    {
       "id": "osm-43e5f080cee4",
       "name": "Kips Korner Park Playground",
       "areaLabel": "Norco",
+      "venueType": "public_playground",
+      "openUntil": "18:00",
+      "adultsPresent": 0,
+      "city": "Norco"
+    },
+    {
+      "id": "osm-8cf0b82a77b7",
+      "name": "Lakepointe Drive Playground",
+      "areaLabel": "Norco \u00b7 La Sierra South \u00b7 Lakepointe Drive",
+      "venueType": "public_playground",
+      "openUntil": "18:00",
+      "adultsPresent": 0,
+      "city": "Norco"
+    },
+    {
+      "id": "osm-512a0e790608",
+      "name": "Mystic Canyon Drive Playground",
+      "areaLabel": "Norco \u00b7 Mystic Canyon Drive",
       "venueType": "public_playground",
       "openUntil": "18:00",
       "adultsPresent": 0,
@@ -609,144 +682,9 @@
       "city": "Norco"
     },
     {
-      "id": "osm-761ad04487b5",
-      "name": "Norco Playground (1)",
-      "areaLabel": "Norco",
-      "venueType": "public_playground",
-      "openUntil": "18:00",
-      "adultsPresent": 0,
-      "city": "Norco"
-    },
-    {
-      "id": "osm-8cf0b82a77b7",
-      "name": "Norco Playground (2)",
-      "areaLabel": "Norco",
-      "venueType": "public_playground",
-      "openUntil": "18:00",
-      "adultsPresent": 0,
-      "city": "Norco"
-    },
-    {
-      "id": "osm-01b4b53418d7",
-      "name": "Norco Playground (3)",
-      "areaLabel": "Norco",
-      "venueType": "public_playground",
-      "openUntil": "18:00",
-      "adultsPresent": 0,
-      "city": "Norco"
-    },
-    {
-      "id": "osm-929e43794aad",
-      "name": "Norco Playground (4)",
-      "areaLabel": "Norco",
-      "venueType": "public_playground",
-      "openUntil": "18:00",
-      "adultsPresent": 0,
-      "city": "Norco"
-    },
-    {
-      "id": "osm-169a25f8ff3d",
-      "name": "Norco Playground (5)",
-      "areaLabel": "Norco",
-      "venueType": "public_playground",
-      "openUntil": "18:00",
-      "adultsPresent": 0,
-      "city": "Norco"
-    },
-    {
-      "id": "osm-cc2c56be7ae4",
-      "name": "Norco Playground (6)",
-      "areaLabel": "Norco",
-      "venueType": "public_playground",
-      "openUntil": "18:00",
-      "adultsPresent": 0,
-      "city": "Norco"
-    },
-    {
-      "id": "osm-a10524995a25",
-      "name": "Norco Playground (7)",
-      "areaLabel": "Norco",
-      "venueType": "public_playground",
-      "openUntil": "18:00",
-      "adultsPresent": 0,
-      "city": "Norco"
-    },
-    {
-      "id": "osm-7923e1450e07",
-      "name": "Norco Playground (8)",
-      "areaLabel": "Norco",
-      "venueType": "public_playground",
-      "openUntil": "18:00",
-      "adultsPresent": 0,
-      "city": "Norco"
-    },
-    {
-      "id": "osm-9ce724601a9d",
-      "name": "Norco Playground (9)",
-      "areaLabel": "Norco",
-      "venueType": "public_playground",
-      "openUntil": "18:00",
-      "adultsPresent": 0,
-      "city": "Norco"
-    },
-    {
-      "id": "osm-6575be112efc",
-      "name": "Norco Playground (10)",
-      "areaLabel": "Norco",
-      "venueType": "public_playground",
-      "openUntil": "18:00",
-      "adultsPresent": 0,
-      "city": "Norco"
-    },
-    {
-      "id": "osm-851610362dee",
-      "name": "Norco Playground (11)",
-      "areaLabel": "Norco",
-      "venueType": "public_playground",
-      "openUntil": "18:00",
-      "adultsPresent": 0,
-      "city": "Norco"
-    },
-    {
-      "id": "osm-3f6432798773",
-      "name": "Norco Playground (12)",
-      "areaLabel": "Norco",
-      "venueType": "public_playground",
-      "openUntil": "18:00",
-      "adultsPresent": 0,
-      "city": "Norco"
-    },
-    {
       "id": "osm-ab3c0c80b7f6",
-      "name": "Norco Playground (13)",
-      "areaLabel": "Norco",
-      "venueType": "public_playground",
-      "openUntil": "18:00",
-      "adultsPresent": 0,
-      "city": "Norco"
-    },
-    {
-      "id": "osm-512a0e790608",
-      "name": "Norco Playground (14)",
-      "areaLabel": "Norco",
-      "venueType": "public_playground",
-      "openUntil": "18:00",
-      "adultsPresent": 0,
-      "city": "Norco"
-    },
-    {
-      "id": "osm-78c220f1e30b",
-      "name": "Norco Playground (15)",
-      "areaLabel": "Norco",
-      "venueType": "public_playground",
-      "openUntil": "18:00",
-      "adultsPresent": 0,
-      "city": "Norco"
-    },
-    {
-      "id": "osm-c135d6c86f02",
-      "name": "Norco Playground (16)",
-      "areaLabel": "Norco",
+      "name": "Norwood Avenue Playground",
+      "areaLabel": "Norco \u00b7 La Sierra Acres \u00b7 Norwood Avenue",
       "venueType": "public_playground",
       "openUntil": "18:00",
       "adultsPresent": 0,
@@ -756,6 +694,24 @@
       "id": "osm-a222a37578c7",
       "name": "Pacer Park Playground",
       "areaLabel": "Norco",
+      "venueType": "public_playground",
+      "openUntil": "18:00",
+      "adultsPresent": 0,
+      "city": "Norco"
+    },
+    {
+      "id": "osm-6575be112efc",
+      "name": "Parkscape Drive Playground",
+      "areaLabel": "Norco \u00b7 La Sierra \u00b7 Parkscape Drive",
+      "venueType": "public_playground",
+      "openUntil": "18:00",
+      "adultsPresent": 0,
+      "city": "Norco"
+    },
+    {
+      "id": "osm-851610362dee",
+      "name": "Pierce Street Playground",
+      "areaLabel": "Norco \u00b7 La Sierra \u00b7 Pierce Street",
       "venueType": "public_playground",
       "openUntil": "18:00",
       "adultsPresent": 0,
@@ -774,6 +730,15 @@
       "id": "osm-655a9bf1753a",
       "name": "Promenade Community Park Playground",
       "areaLabel": "Norco",
+      "venueType": "public_playground",
+      "openUntil": "18:00",
+      "adultsPresent": 0,
+      "city": "Norco"
+    },
+    {
+      "id": "osm-cc2c56be7ae4",
+      "name": "Rancho Loma Drive Playground",
+      "areaLabel": "Norco \u00b7 La Sierra \u00b7 Rancho Loma Drive",
       "venueType": "public_playground",
       "openUntil": "18:00",
       "adultsPresent": 0,
@@ -807,6 +772,24 @@
       "city": "Norco"
     },
     {
+      "id": "osm-a10524995a25",
+      "name": "Riverwalk Parkway Playground",
+      "areaLabel": "Norco \u00b7 La Sierra \u00b7 Riverwalk Parkway",
+      "venueType": "public_playground",
+      "openUntil": "18:00",
+      "adultsPresent": 0,
+      "city": "Norco"
+    },
+    {
+      "id": "osm-761ad04487b5",
+      "name": "Snowdrift Drive Playground",
+      "areaLabel": "Norco \u00b7 Snowdrift Drive",
+      "venueType": "public_playground",
+      "openUntil": "18:00",
+      "adultsPresent": 0,
+      "city": "Norco"
+    },
+    {
       "id": "osm-b9c2e58704a0",
       "name": "Stagecoach Park Playground",
       "areaLabel": "Norco",
@@ -834,6 +817,15 @@
       "city": "Norco"
     },
     {
+      "id": "osm-3f6432798773",
+      "name": "Tilden Place Playground",
+      "areaLabel": "Norco \u00b7 La Sierra \u00b7 Tilden Place",
+      "venueType": "public_playground",
+      "openUntil": "18:00",
+      "adultsPresent": 0,
+      "city": "Norco"
+    },
+    {
       "id": "osm-af01c0e90275",
       "name": "Village Park Playground",
       "areaLabel": "Norco",
@@ -843,9 +835,36 @@
       "city": "Norco"
     },
     {
+      "id": "osm-169a25f8ff3d",
+      "name": "Willowcreek Drive Playground",
+      "areaLabel": "Norco \u00b7 Willowcreek Drive",
+      "venueType": "public_playground",
+      "openUntil": "18:00",
+      "adultsPresent": 0,
+      "city": "Norco"
+    },
+    {
+      "id": "osm-13010ae50c23",
+      "name": "11th Street Playground",
+      "areaLabel": "Ontario \u00b7 11th Street",
+      "venueType": "public_playground",
+      "openUntil": "18:00",
+      "adultsPresent": 0,
+      "city": "Ontario"
+    },
+    {
       "id": "osm-ea17b60edaa9",
       "name": "Alterra Park Playground",
       "areaLabel": "Ontario",
+      "venueType": "public_playground",
+      "openUntil": "18:00",
+      "adultsPresent": 0,
+      "city": "Ontario"
+    },
+    {
+      "id": "osm-d8f00bb8a99c",
+      "name": "Amberwood Apartments Playground",
+      "areaLabel": "Ontario \u00b7 Amberwood Apartments",
       "venueType": "public_playground",
       "openUntil": "18:00",
       "adultsPresent": 0,
@@ -861,9 +880,27 @@
       "city": "Ontario"
     },
     {
+      "id": "osm-19a1f8affa20",
+      "name": "Arbor Lane Playground",
+      "areaLabel": "Ontario \u00b7 Central North \u00b7 Arbor Lane",
+      "venueType": "public_playground",
+      "openUntil": "18:00",
+      "adultsPresent": 0,
+      "city": "Ontario"
+    },
+    {
       "id": "osm-57e774b93794",
       "name": "Baldy View Park Playground",
       "areaLabel": "Ontario",
+      "venueType": "public_playground",
+      "openUntil": "18:00",
+      "adultsPresent": 0,
+      "city": "Ontario"
+    },
+    {
+      "id": "osm-fbc385bda370",
+      "name": "Bandera Street Playground",
+      "areaLabel": "Ontario \u00b7 Sunsweet \u00b7 Bandera Street",
       "venueType": "public_playground",
       "openUntil": "18:00",
       "adultsPresent": 0,
@@ -888,6 +925,15 @@
       "city": "Ontario"
     },
     {
+      "id": "osm-0155b5548e28",
+      "name": "Bon View Avenue Playground",
+      "areaLabel": "Ontario \u00b7 Ontario Ranch \u00b7 Bon View Avenue",
+      "venueType": "public_playground",
+      "openUntil": "18:00",
+      "adultsPresent": 0,
+      "city": "Ontario"
+    },
+    {
       "id": "osm-77b45ac221b3",
       "name": "Cabrillo Park Playground",
       "areaLabel": "Ontario",
@@ -897,9 +943,63 @@
       "city": "Ontario"
     },
     {
+      "id": "osm-6ade84411ba0",
+      "name": "Carissa Avenue Playground",
+      "areaLabel": "Ontario \u00b7 Carissa Avenue",
+      "venueType": "public_playground",
+      "openUntil": "18:00",
+      "adultsPresent": 0,
+      "city": "Ontario"
+    },
+    {
+      "id": "osm-0f35a956c591",
+      "name": "Chino Avenue Playground (1)",
+      "areaLabel": "Ontario \u00b7 Chino Avenue",
+      "venueType": "public_playground",
+      "openUntil": "18:00",
+      "adultsPresent": 0,
+      "city": "Ontario"
+    },
+    {
+      "id": "osm-d35458fc50c4",
+      "name": "Chino Avenue Playground (2)",
+      "areaLabel": "Ontario \u00b7 Chino Avenue",
+      "venueType": "public_playground",
+      "openUntil": "18:00",
+      "adultsPresent": 0,
+      "city": "Ontario"
+    },
+    {
+      "id": "osm-78cfe20db5c8",
+      "name": "Chino Avenue Playground (3)",
+      "areaLabel": "Ontario \u00b7 Chino Avenue",
+      "venueType": "public_playground",
+      "openUntil": "18:00",
+      "adultsPresent": 0,
+      "city": "Ontario"
+    },
+    {
+      "id": "osm-12240ce84879",
+      "name": "Chino Avenue Playground (4)",
+      "areaLabel": "Ontario \u00b7 Chino Avenue",
+      "venueType": "public_playground",
+      "openUntil": "18:00",
+      "adultsPresent": 0,
+      "city": "Ontario"
+    },
+    {
       "id": "osm-c9ffecc7b43c",
       "name": "Church Street Park Playground",
       "areaLabel": "Ontario",
+      "venueType": "public_playground",
+      "openUntil": "18:00",
+      "adultsPresent": 0,
+      "city": "Ontario"
+    },
+    {
+      "id": "osm-4453aa3e9369",
+      "name": "Church Street Playground",
+      "areaLabel": "Ontario \u00b7 Cucamonga \u00b7 Church Street",
       "venueType": "public_playground",
       "openUntil": "18:00",
       "adultsPresent": 0,
@@ -942,6 +1042,15 @@
       "city": "Ontario"
     },
     {
+      "id": "osm-054253b13b08",
+      "name": "Cornwall Court Playground",
+      "areaLabel": "Ontario \u00b7 Eastside \u00b7 Cornwall Court",
+      "venueType": "public_playground",
+      "openUntil": "18:00",
+      "adultsPresent": 0,
+      "city": "Ontario"
+    },
+    {
       "id": "osm-75170caaf8af",
       "name": "Coyote Canyon Park Playground",
       "areaLabel": "Ontario",
@@ -969,6 +1078,42 @@
       "city": "Ontario"
     },
     {
+      "id": "osm-3b9526d7da00",
+      "name": "East Banyan Street Playground",
+      "areaLabel": "Ontario \u00b7 East Banyan Street",
+      "venueType": "public_playground",
+      "openUntil": "18:00",
+      "adultsPresent": 0,
+      "city": "Ontario"
+    },
+    {
+      "id": "osm-44a1461ffdad",
+      "name": "East Merion Street Playground",
+      "areaLabel": "Ontario \u00b7 East Merion Street",
+      "venueType": "public_playground",
+      "openUntil": "18:00",
+      "adultsPresent": 0,
+      "city": "Ontario"
+    },
+    {
+      "id": "osm-e89ab6d2189b",
+      "name": "East Riverside Drive Playground",
+      "areaLabel": "Ontario \u00b7 Ontario Ranch \u00b7 East Riverside Drive",
+      "venueType": "public_playground",
+      "openUntil": "18:00",
+      "adultsPresent": 0,
+      "city": "Ontario"
+    },
+    {
+      "id": "osm-d3fc5ba5f8bc",
+      "name": "Edison Avenue Playground",
+      "areaLabel": "Ontario \u00b7 Edison Avenue",
+      "venueType": "public_playground",
+      "openUntil": "18:00",
+      "adultsPresent": 0,
+      "city": "Ontario"
+    },
+    {
       "id": "osm-d99c2dd45e94",
       "name": "Energy Park Playground",
       "areaLabel": "Ontario",
@@ -981,6 +1126,33 @@
       "id": "osm-3fe237d3096a",
       "name": "Fern Reservoir Park Playground",
       "areaLabel": "Ontario",
+      "venueType": "public_playground",
+      "openUntil": "18:00",
+      "adultsPresent": 0,
+      "city": "Ontario"
+    },
+    {
+      "id": "osm-d7f1fe93ee79",
+      "name": "Garcia Drive Playground (1)",
+      "areaLabel": "Ontario \u00b7 Eastside \u00b7 Garcia Drive",
+      "venueType": "public_playground",
+      "openUntil": "18:00",
+      "adultsPresent": 0,
+      "city": "Ontario"
+    },
+    {
+      "id": "osm-ce441647d507",
+      "name": "Garcia Drive Playground (2)",
+      "areaLabel": "Ontario \u00b7 Eastside \u00b7 Garcia Drive",
+      "venueType": "public_playground",
+      "openUntil": "18:00",
+      "adultsPresent": 0,
+      "city": "Ontario"
+    },
+    {
+      "id": "osm-af1d64f23539",
+      "name": "Garcia Drive Playground (3)",
+      "areaLabel": "Ontario \u00b7 Eastside \u00b7 Garcia Drive",
       "venueType": "public_playground",
       "openUntil": "18:00",
       "adultsPresent": 0,
@@ -1014,9 +1186,45 @@
       "city": "Ontario"
     },
     {
+      "id": "osm-8ca5ed648302",
+      "name": "Hess Place Playground",
+      "areaLabel": "Ontario \u00b7 Central North \u00b7 Hess Place",
+      "venueType": "public_playground",
+      "openUntil": "18:00",
+      "adultsPresent": 0,
+      "city": "Ontario"
+    },
+    {
+      "id": "osm-e6351ef80959",
+      "name": "Hickory Avenue Playground",
+      "areaLabel": "Ontario \u00b7 Kaiser \u00b7 Hickory Avenue",
+      "venueType": "public_playground",
+      "openUntil": "18:00",
+      "adultsPresent": 0,
+      "city": "Ontario"
+    },
+    {
+      "id": "osm-0e68ce009e0d",
+      "name": "Holt Boulevard Playground",
+      "areaLabel": "Ontario \u00b7 Holt Boulevard",
+      "venueType": "public_playground",
+      "openUntil": "18:00",
+      "adultsPresent": 0,
+      "city": "Ontario"
+    },
+    {
       "id": "osm-8be09b07046e",
       "name": "Interpretive Playground",
       "areaLabel": "Ontario",
+      "venueType": "public_playground",
+      "openUntil": "18:00",
+      "adultsPresent": 0,
+      "city": "Ontario"
+    },
+    {
+      "id": "osm-ff7c2ea5d160",
+      "name": "Jamestown Circle Playground",
+      "areaLabel": "Ontario \u00b7 Village of Heritage \u00b7 Jamestown Circle",
       "venueType": "public_playground",
       "openUntil": "18:00",
       "adultsPresent": 0,
@@ -1104,6 +1312,15 @@
       "city": "Ontario"
     },
     {
+      "id": "osm-05157e67714f",
+      "name": "Margaux Place Playground",
+      "areaLabel": "Ontario \u00b7 Eastside \u00b7 Margaux Place",
+      "venueType": "public_playground",
+      "openUntil": "18:00",
+      "adultsPresent": 0,
+      "city": "Ontario"
+    },
+    {
       "id": "osm-2c646b6d38c8",
       "name": "Memorial Park Playground (1)",
       "areaLabel": "Ontario \u00b7 Memorial Park",
@@ -1125,6 +1342,15 @@
       "id": "osm-9200edba11d3",
       "name": "Memorial Park Playground (3)",
       "areaLabel": "Ontario \u00b7 Memorial Park",
+      "venueType": "public_playground",
+      "openUntil": "18:00",
+      "adultsPresent": 0,
+      "city": "Ontario"
+    },
+    {
+      "id": "osm-4e11360be9b6",
+      "name": "Miller Avenue Playground",
+      "areaLabel": "Ontario \u00b7 Eastside \u00b7 Miller Avenue",
       "venueType": "public_playground",
       "openUntil": "18:00",
       "adultsPresent": 0,
@@ -1176,6 +1402,33 @@
       "city": "Ontario"
     },
     {
+      "id": "osm-a3c2222529fc",
+      "name": "Natural Drive Playground",
+      "areaLabel": "Ontario \u00b7 Central South \u00b7 Natural Drive",
+      "venueType": "public_playground",
+      "openUntil": "18:00",
+      "adultsPresent": 0,
+      "city": "Ontario"
+    },
+    {
+      "id": "osm-5e65a79ce8f5",
+      "name": "North Lemon Avenue Playground",
+      "areaLabel": "Ontario \u00b7 North Lemon Avenue",
+      "venueType": "public_playground",
+      "openUntil": "18:00",
+      "adultsPresent": 0,
+      "city": "Ontario"
+    },
+    {
+      "id": "osm-a6540511fa42",
+      "name": "North San Antonio Avenue Playground",
+      "areaLabel": "Ontario \u00b7 North San Antonio Avenue",
+      "venueType": "public_playground",
+      "openUntil": "18:00",
+      "adultsPresent": 0,
+      "city": "Ontario"
+    },
+    {
       "id": "osm-fe7d788ecc38",
       "name": "Olivedale Park Playground",
       "areaLabel": "Ontario",
@@ -1194,6 +1447,15 @@
       "city": "Ontario"
     },
     {
+      "id": "osm-74fd30978b73",
+      "name": "Ontario Freeway Playground",
+      "areaLabel": "Ontario \u00b7 Eastside \u00b7 Ontario Freeway",
+      "venueType": "public_playground",
+      "openUntil": "18:00",
+      "adultsPresent": 0,
+      "city": "Ontario"
+    },
+    {
       "id": "osm-2c5a0785a61a",
       "name": "Ontario Motor Speedway Park Playground",
       "areaLabel": "Ontario",
@@ -1203,135 +1465,9 @@
       "city": "Ontario"
     },
     {
-      "id": "osm-d3fc5ba5f8bc",
-      "name": "Ontario Playground (1)",
-      "areaLabel": "Ontario",
-      "venueType": "public_playground",
-      "openUntil": "18:00",
-      "adultsPresent": 0,
-      "city": "Ontario"
-    },
-    {
-      "id": "osm-0f35a956c591",
-      "name": "Ontario Playground (2)",
-      "areaLabel": "Ontario",
-      "venueType": "public_playground",
-      "openUntil": "18:00",
-      "adultsPresent": 0,
-      "city": "Ontario"
-    },
-    {
-      "id": "osm-d35458fc50c4",
-      "name": "Ontario Playground (3)",
-      "areaLabel": "Ontario",
-      "venueType": "public_playground",
-      "openUntil": "18:00",
-      "adultsPresent": 0,
-      "city": "Ontario"
-    },
-    {
-      "id": "osm-78cfe20db5c8",
-      "name": "Ontario Playground (4)",
-      "areaLabel": "Ontario",
-      "venueType": "public_playground",
-      "openUntil": "18:00",
-      "adultsPresent": 0,
-      "city": "Ontario"
-    },
-    {
-      "id": "osm-12240ce84879",
-      "name": "Ontario Playground (5)",
-      "areaLabel": "Ontario",
-      "venueType": "public_playground",
-      "openUntil": "18:00",
-      "adultsPresent": 0,
-      "city": "Ontario"
-    },
-    {
       "id": "osm-dca5bb09a169",
-      "name": "Ontario Playground (6)",
-      "areaLabel": "Ontario",
-      "venueType": "public_playground",
-      "openUntil": "18:00",
-      "adultsPresent": 0,
-      "city": "Ontario"
-    },
-    {
-      "id": "osm-13010ae50c23",
-      "name": "Ontario Playground (7)",
-      "areaLabel": "Ontario",
-      "venueType": "public_playground",
-      "openUntil": "18:00",
-      "adultsPresent": 0,
-      "city": "Ontario"
-    },
-    {
-      "id": "osm-d8f00bb8a99c",
-      "name": "Ontario Playground (8)",
-      "areaLabel": "Ontario",
-      "venueType": "public_playground",
-      "openUntil": "18:00",
-      "adultsPresent": 0,
-      "city": "Ontario"
-    },
-    {
-      "id": "osm-e89ab6d2189b",
-      "name": "Ontario Playground (9)",
-      "areaLabel": "Ontario",
-      "venueType": "public_playground",
-      "openUntil": "18:00",
-      "adultsPresent": 0,
-      "city": "Ontario"
-    },
-    {
-      "id": "osm-44a1461ffdad",
-      "name": "Ontario Playground (10)",
-      "areaLabel": "Ontario",
-      "venueType": "public_playground",
-      "openUntil": "18:00",
-      "adultsPresent": 0,
-      "city": "Ontario"
-    },
-    {
-      "id": "osm-0155b5548e28",
-      "name": "Ontario Playground (11)",
-      "areaLabel": "Ontario",
-      "venueType": "public_playground",
-      "openUntil": "18:00",
-      "adultsPresent": 0,
-      "city": "Ontario"
-    },
-    {
-      "id": "osm-6ade84411ba0",
-      "name": "Ontario Playground (12)",
-      "areaLabel": "Ontario",
-      "venueType": "public_playground",
-      "openUntil": "18:00",
-      "adultsPresent": 0,
-      "city": "Ontario"
-    },
-    {
-      "id": "osm-ae51e2d99fbe",
-      "name": "Ontario Playground (13)",
-      "areaLabel": "Ontario",
-      "venueType": "public_playground",
-      "openUntil": "18:00",
-      "adultsPresent": 0,
-      "city": "Ontario"
-    },
-    {
-      "id": "osm-3b9526d7da00",
-      "name": "Ontario Playground (14)",
-      "areaLabel": "Ontario",
-      "venueType": "public_playground",
-      "openUntil": "18:00",
-      "adultsPresent": 0,
-      "city": "Ontario"
-    },
-    {
-      "id": "osm-dda7ab66b27d",
-      "name": "Ontario Playground (15)",
-      "areaLabel": "Ontario",
+      "name": "Park West Apartments Playground",
+      "areaLabel": "Ontario \u00b7 Park West Apartments",
       "venueType": "public_playground",
       "openUntil": "18:00",
       "adultsPresent": 0,
@@ -1339,8 +1475,8 @@
     },
     {
       "id": "osm-eceac422d20a",
-      "name": "Ontario Playground (16)",
-      "areaLabel": "Ontario",
+      "name": "Philadelphia Street Playground",
+      "areaLabel": "Ontario \u00b7 Philadelphia Street",
       "venueType": "public_playground",
       "openUntil": "18:00",
       "adultsPresent": 0,
@@ -1348,251 +1484,17 @@
     },
     {
       "id": "osm-7a6be07f9359",
-      "name": "Ontario Playground (17)",
-      "areaLabel": "Ontario",
+      "name": "Pinehurst Place Playground",
+      "areaLabel": "Ontario \u00b7 Pinehurst Place",
       "venueType": "public_playground",
       "openUntil": "18:00",
       "adultsPresent": 0,
       "city": "Ontario"
     },
     {
-      "id": "osm-73c8be7b8ef5",
-      "name": "Ontario Playground (18)",
-      "areaLabel": "Ontario",
-      "venueType": "public_playground",
-      "openUntil": "18:00",
-      "adultsPresent": 0,
-      "city": "Ontario"
-    },
-    {
-      "id": "osm-2863a3292f2f",
-      "name": "Ontario Playground (19)",
-      "areaLabel": "Ontario",
-      "venueType": "public_playground",
-      "openUntil": "18:00",
-      "adultsPresent": 0,
-      "city": "Ontario"
-    },
-    {
-      "id": "osm-fa823e37e5fc",
-      "name": "Ontario Playground (20)",
-      "areaLabel": "Ontario",
-      "venueType": "public_playground",
-      "openUntil": "18:00",
-      "adultsPresent": 0,
-      "city": "Ontario"
-    },
-    {
-      "id": "osm-28ad6bbb5d78",
-      "name": "Ontario Playground (21)",
-      "areaLabel": "Ontario",
-      "venueType": "public_playground",
-      "openUntil": "18:00",
-      "adultsPresent": 0,
-      "city": "Ontario"
-    },
-    {
-      "id": "osm-173d7a5c697b",
-      "name": "Ontario Playground (22)",
-      "areaLabel": "Ontario",
-      "venueType": "public_playground",
-      "openUntil": "18:00",
-      "adultsPresent": 0,
-      "city": "Ontario"
-    },
-    {
-      "id": "osm-3e2d55205ae3",
-      "name": "Ontario Playground (23)",
-      "areaLabel": "Ontario",
-      "venueType": "public_playground",
-      "openUntil": "18:00",
-      "adultsPresent": 0,
-      "city": "Ontario"
-    },
-    {
-      "id": "osm-0e68ce009e0d",
-      "name": "Ontario Playground (24)",
-      "areaLabel": "Ontario",
-      "venueType": "public_playground",
-      "openUntil": "18:00",
-      "adultsPresent": 0,
-      "city": "Ontario"
-    },
-    {
-      "id": "osm-bf527679355d",
-      "name": "Ontario Playground (25)",
-      "areaLabel": "Ontario",
-      "venueType": "public_playground",
-      "openUntil": "18:00",
-      "adultsPresent": 0,
-      "city": "Ontario"
-    },
-    {
-      "id": "osm-fbc385bda370",
-      "name": "Ontario Playground (26)",
-      "areaLabel": "Ontario",
-      "venueType": "public_playground",
-      "openUntil": "18:00",
-      "adultsPresent": 0,
-      "city": "Ontario"
-    },
-    {
-      "id": "osm-5e65a79ce8f5",
-      "name": "Ontario Playground (27)",
-      "areaLabel": "Ontario",
-      "venueType": "public_playground",
-      "openUntil": "18:00",
-      "adultsPresent": 0,
-      "city": "Ontario"
-    },
-    {
-      "id": "osm-a6540511fa42",
-      "name": "Ontario Playground (28)",
-      "areaLabel": "Ontario",
-      "venueType": "public_playground",
-      "openUntil": "18:00",
-      "adultsPresent": 0,
-      "city": "Ontario"
-    },
-    {
-      "id": "osm-a3c2222529fc",
-      "name": "Ontario Playground (29)",
-      "areaLabel": "Ontario",
-      "venueType": "public_playground",
-      "openUntil": "18:00",
-      "adultsPresent": 0,
-      "city": "Ontario"
-    },
-    {
-      "id": "osm-677b0a9ae6d0",
-      "name": "Ontario Playground (30)",
-      "areaLabel": "Ontario",
-      "venueType": "public_playground",
-      "openUntil": "18:00",
-      "adultsPresent": 0,
-      "city": "Ontario"
-    },
-    {
-      "id": "osm-06e8602d3d22",
-      "name": "Ontario Playground (31)",
-      "areaLabel": "Ontario",
-      "venueType": "public_playground",
-      "openUntil": "18:00",
-      "adultsPresent": 0,
-      "city": "Ontario"
-    },
-    {
-      "id": "osm-e6351ef80959",
-      "name": "Ontario Playground (32)",
-      "areaLabel": "Ontario",
-      "venueType": "public_playground",
-      "openUntil": "18:00",
-      "adultsPresent": 0,
-      "city": "Ontario"
-    },
-    {
-      "id": "osm-054253b13b08",
-      "name": "Ontario Playground (33)",
-      "areaLabel": "Ontario",
-      "venueType": "public_playground",
-      "openUntil": "18:00",
-      "adultsPresent": 0,
-      "city": "Ontario"
-    },
-    {
-      "id": "osm-74fd30978b73",
-      "name": "Ontario Playground (34)",
-      "areaLabel": "Ontario",
-      "venueType": "public_playground",
-      "openUntil": "18:00",
-      "adultsPresent": 0,
-      "city": "Ontario"
-    },
-    {
-      "id": "osm-ff7c2ea5d160",
-      "name": "Ontario Playground (35)",
-      "areaLabel": "Ontario",
-      "venueType": "public_playground",
-      "openUntil": "18:00",
-      "adultsPresent": 0,
-      "city": "Ontario"
-    },
-    {
-      "id": "osm-d7f1fe93ee79",
-      "name": "Ontario Playground (36)",
-      "areaLabel": "Ontario",
-      "venueType": "public_playground",
-      "openUntil": "18:00",
-      "adultsPresent": 0,
-      "city": "Ontario"
-    },
-    {
-      "id": "osm-ce441647d507",
-      "name": "Ontario Playground (37)",
-      "areaLabel": "Ontario",
-      "venueType": "public_playground",
-      "openUntil": "18:00",
-      "adultsPresent": 0,
-      "city": "Ontario"
-    },
-    {
-      "id": "osm-73716c8b7333",
-      "name": "Ontario Playground (38)",
-      "areaLabel": "Ontario",
-      "venueType": "public_playground",
-      "openUntil": "18:00",
-      "adultsPresent": 0,
-      "city": "Ontario"
-    },
-    {
-      "id": "osm-af1d64f23539",
-      "name": "Ontario Playground (39)",
-      "areaLabel": "Ontario",
-      "venueType": "public_playground",
-      "openUntil": "18:00",
-      "adultsPresent": 0,
-      "city": "Ontario"
-    },
-    {
-      "id": "osm-05157e67714f",
-      "name": "Ontario Playground (40)",
-      "areaLabel": "Ontario",
-      "venueType": "public_playground",
-      "openUntil": "18:00",
-      "adultsPresent": 0,
-      "city": "Ontario"
-    },
-    {
-      "id": "osm-4e11360be9b6",
-      "name": "Ontario Playground (41)",
-      "areaLabel": "Ontario",
-      "venueType": "public_playground",
-      "openUntil": "18:00",
-      "adultsPresent": 0,
-      "city": "Ontario"
-    },
-    {
-      "id": "osm-4453aa3e9369",
-      "name": "Ontario Playground (42)",
-      "areaLabel": "Ontario",
-      "venueType": "public_playground",
-      "openUntil": "18:00",
-      "adultsPresent": 0,
-      "city": "Ontario"
-    },
-    {
-      "id": "osm-8ca5ed648302",
-      "name": "Ontario Playground (43)",
-      "areaLabel": "Ontario",
-      "venueType": "public_playground",
-      "openUntil": "18:00",
-      "adultsPresent": 0,
-      "city": "Ontario"
-    },
-    {
-      "id": "osm-19a1f8affa20",
-      "name": "Ontario Playground (44)",
-      "areaLabel": "Ontario",
+      "id": "osm-dda7ab66b27d",
+      "name": "Pomona Freeway Playground",
+      "areaLabel": "Ontario \u00b7 Pomona Freeway",
       "venueType": "public_playground",
       "openUntil": "18:00",
       "adultsPresent": 0,
@@ -1635,9 +1537,72 @@
       "city": "Ontario"
     },
     {
+      "id": "osm-2863a3292f2f",
+      "name": "South Bon View Avenue Playground",
+      "areaLabel": "Ontario \u00b7 South Bon View Avenue",
+      "venueType": "public_playground",
+      "openUntil": "18:00",
+      "adultsPresent": 0,
+      "city": "Ontario"
+    },
+    {
+      "id": "osm-3e2d55205ae3",
+      "name": "South Cherry Avenue Playground",
+      "areaLabel": "Ontario \u00b7 South Cherry Avenue",
+      "venueType": "public_playground",
+      "openUntil": "18:00",
+      "adultsPresent": 0,
+      "city": "Ontario"
+    },
+    {
+      "id": "osm-173d7a5c697b",
+      "name": "South Cypress Avenue Playground",
+      "areaLabel": "Ontario \u00b7 South Cypress Avenue",
+      "venueType": "public_playground",
+      "openUntil": "18:00",
+      "adultsPresent": 0,
+      "city": "Ontario"
+    },
+    {
+      "id": "osm-28ad6bbb5d78",
+      "name": "South Fern Avenue Playground",
+      "areaLabel": "Ontario \u00b7 South Fern Avenue",
+      "venueType": "public_playground",
+      "openUntil": "18:00",
+      "adultsPresent": 0,
+      "city": "Ontario"
+    },
+    {
+      "id": "osm-73c8be7b8ef5",
+      "name": "South Oaks Avenue Playground",
+      "areaLabel": "Ontario \u00b7 South Oaks Avenue",
+      "venueType": "public_playground",
+      "openUntil": "18:00",
+      "adultsPresent": 0,
+      "city": "Ontario"
+    },
+    {
+      "id": "osm-677b0a9ae6d0",
+      "name": "Spring Street Playground",
+      "areaLabel": "Ontario \u00b7 Spring Street",
+      "venueType": "public_playground",
+      "openUntil": "18:00",
+      "adultsPresent": 0,
+      "city": "Ontario"
+    },
+    {
       "id": "osm-5bad8a71eb35",
       "name": "Sunset Park Playground",
       "areaLabel": "Ontario",
+      "venueType": "public_playground",
+      "openUntil": "18:00",
+      "adultsPresent": 0,
+      "city": "Ontario"
+    },
+    {
+      "id": "osm-bf527679355d",
+      "name": "Tudor Avenue Playground",
+      "areaLabel": "Ontario \u00b7 Tudor Avenue",
       "venueType": "public_playground",
       "openUntil": "18:00",
       "adultsPresent": 0,
@@ -1662,6 +1627,15 @@
       "city": "Ontario"
     },
     {
+      "id": "osm-73716c8b7333",
+      "name": "Victoria Gardens Lane Playground",
+      "areaLabel": "Ontario \u00b7 Central North \u00b7 Victoria Gardens Lane",
+      "venueType": "public_playground",
+      "openUntil": "18:00",
+      "adultsPresent": 0,
+      "city": "Ontario"
+    },
+    {
       "id": "osm-0471384d5d2d",
       "name": "Villa Park Playground",
       "areaLabel": "Ontario",
@@ -1680,9 +1654,36 @@
       "city": "Ontario"
     },
     {
+      "id": "osm-ae51e2d99fbe",
+      "name": "Walnut Avenue Playground",
+      "areaLabel": "Ontario \u00b7 Walnut Avenue",
+      "venueType": "public_playground",
+      "openUntil": "18:00",
+      "adultsPresent": 0,
+      "city": "Ontario"
+    },
+    {
       "id": "osm-25e27efbe839",
       "name": "West Greenway Park Playground",
       "areaLabel": "Ontario",
+      "venueType": "public_playground",
+      "openUntil": "18:00",
+      "adultsPresent": 0,
+      "city": "Ontario"
+    },
+    {
+      "id": "osm-fa823e37e5fc",
+      "name": "West la Roda Court Playground",
+      "areaLabel": "Ontario \u00b7 West la Roda Court",
+      "venueType": "public_playground",
+      "openUntil": "18:00",
+      "adultsPresent": 0,
+      "city": "Ontario"
+    },
+    {
+      "id": "osm-06e8602d3d22",
+      "name": "Winslow Drive Playground",
+      "areaLabel": "Ontario \u00b7 Eastside \u00b7 Winslow Drive",
       "venueType": "public_playground",
       "openUntil": "18:00",
       "adultsPresent": 0,

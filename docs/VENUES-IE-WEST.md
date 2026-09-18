@@ -15,10 +15,10 @@
 
 ### Coverage snapshot (this fetch)
 
-- **Source:** OpenStreetMap `leisure=playground` (ODbL), names enriched from nearest named `leisure=park` when OSM playground has no name  
+- **Source:** OpenStreetMap `leisure=playground` (ODbL). Keep OSM `name` or nearest named `leisure=park` when present.  
+- **Unnamed sites stay in the list** (they are real tot-lots). Display name comes from Nominatim nearest **road / neighbourhood** (e.g. `Homecoming Circle Playground`) instead of `Eastvale Playground (10)`.  
 - **Counts (approx):** Eastvale ~53 · Ontario ~94 · Norco ~38  
 - **Excluded:** `access=private/no`, indoor-tagged, McDonald’s PlayPlace  
-- **Gap:** Many OSM playgrounds are unnamed; ~half still show as `City Playground (n)` until OSM/park data improves or we add city open-data overlays  
 
 This is **not** 100% of every HOA tot-lot in the three cities — it is the public OSM layer for the bbox, which is the right first coverage layer without BD.
 
@@ -34,8 +34,10 @@ Schema already has `location geography` + `checkin_radius_m` (`supabase/migratio
 ## Refresh seeds
 
 ```bash
-python3 scripts/fetch-osm-venues.py
-# then regenerate SQL if needed (script can be extended) or re-run the python block in CI later
+python3 scripts/fetch-osm-venues.py              # full Overpass refetch
+python3 scripts/fetch-osm-venues.py --enrich-json  # street labels for unnamed rows; rewrites SQL
+# Then run supabase/seeds/ie_west_venues.sql in the SQL editor (upsert by public_id).
+# Phone: kill/reopen GoodTen — no EAS rebuild.
 ```
 
 ## Next engineering (after this seed)

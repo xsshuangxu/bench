@@ -4,24 +4,35 @@
 Writes:
   data/venues/ie-west.client.json  — UI-safe (no coordinates)
   data/venues/ie-west.server.json  — includes lat/lon for PostGIS seeding
+  supabase/seeds/ie_west_venues.sql — upsert by public_id (runtime, no app rebuild)
 
-Requires network. Uses a public Overpass mirror.
+Requires network. Playgrounds/parks: Overpass. Unnamed sites: Nominatim road.
+
+Usage:
+  python3 scripts/fetch-osm-venues.py              # full Overpass refetch
+  python3 scripts/fetch-osm-venues.py --enrich-json  # rename generic rows in existing JSON
 """
 
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
 import math
 import re
 import subprocess
 import time
+import urllib.error
+import urllib.request
 from collections import Counter, defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT_DIR = ROOT / "data" / "venues"
+SQL_PATH = ROOT / "supabase" / "seeds" / "ie_west_venues.sql"
 OVERPASS = "https://maps.mail.ru/osm/tools/overpass/api/interpreter"
+NOMINATIM = "https://nominatim.openstreetmap.org/reverse"
+USER_AGENT = "GoodTenVenueEnrich/1.0 (https://github.com/xsshuangxu/bench)"
 
 # south, west, north, east — LA metro / IE west start market
 BBOX = (33.88, -117.72, 34.12, -117.48)
@@ -30,6 +41,10 @@ CITIES = {
     "Ontario": (34.0633, -117.6509),
     "Norco": (33.9311, -117.5487),
 }
+GENERIC_NAME_RE = re.compile(
+    r"^(Eastvale|Ontario|Norco) Playground(?: \(\d+\))?$",
+    re.I,
+)
 
 
 def haversine_m(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
@@ -131,7 +146,186 @@ def fetch_parks() -> list[dict]:
     return els
 
 
-def main() -> None:
+def park_display(park_name: str) -> str:
+    if re.search(r"play|tot lot|playground", park_name, re.I):
+        return park_name
+    return f"{park_name} Playground"
+
+
+def reverse_place(lat: float, lon: float) -> dict[str, str]:
+    """Nominatim reverse: road / neighbourhood for unnamed playgrounds."""
+    qs = f"lat={lat}&lon={lon}&format=jsonv2&zoom=18&addressdetails=1"
+    req = urllib.request.Request(
+        f"{NOMINATIM}?{qs}",
+        headers={"User-Agent": USER_AGENT, "Accept": "application/json"},
+    )
+    last_err: Exception | None = None
+    for attempt in range(4):
+        try:
+            time.sleep(1.1 if attempt == 0 else 2.5)
+            with urllib.request.urlopen(req, timeout=30) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+            addr = data.get("address") or {}
+            out: dict[str, str] = {}
+            for key in (
+                "road",
+                "residential",
+                "pedestrian",
+                "neighbourhood",
+                "suburb",
+                "hamlet",
+            ):
+                val = addr.get(key)
+                if isinstance(val, str) and val.strip():
+                    out[key] = val.strip()
+            return out
+        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as err:
+            last_err = err
+            print("nominatim retry", attempt + 1, err)
+    print("nominatim failed", lat, lon, last_err)
+    return {}
+
+
+def label_from_place(place: dict[str, str]) -> tuple[str | None, str | None]:
+    road = place.get("road") or place.get("residential") or place.get("pedestrian")
+    hood = place.get("neighbourhood") or place.get("suburb") or place.get("hamlet")
+    return road, hood
+
+
+def apply_unique_suffixes(venues: list[dict]) -> None:
+    counts: dict[tuple[str, str], int] = defaultdict(int)
+    for v in venues:
+        counts[(v["city"], v["name"].lower())] += 1
+    seen: dict[tuple[str, str], int] = defaultdict(int)
+    for v in venues:
+        key = (v["city"], v["name"].lower())
+        if counts[key] <= 1:
+            continue
+        seen[key] += 1
+        base = re.sub(r" \(\d+\)$", "", v["name"])
+        v["name"] = f"{base} ({seen[key]})"
+
+
+def enrich_generic_rows(venues: list[dict]) -> Counter[str]:
+    """Replace 'Eastvale Playground (n)' with nearest street / neighbourhood."""
+    stats: Counter[str] = Counter()
+    for v in venues:
+        if not GENERIC_NAME_RE.match(v["name"]):
+            stats["kept_named"] += 1
+            continue
+        lat = v.get("lat", v.get("_lat"))
+        lon = v.get("lon", v.get("_lon"))
+        if lat is None or lon is None:
+            stats["nocoords"] += 1
+            continue
+        place = reverse_place(float(lat), float(lon))
+        road, hood = label_from_place(place)
+        city = v["city"]
+        if road:
+            v["name"] = f"{road} Playground"
+            bits = [city]
+            if hood and hood.lower() not in road.lower() and hood != city:
+                bits.append(hood)
+            bits.append(road)
+            v["areaLabel"] = " · ".join(bits)
+            stats["street"] += 1
+        elif hood:
+            v["name"] = f"{hood} Playground"
+            v["areaLabel"] = f"{city} · {hood}"
+            stats["hood"] += 1
+        else:
+            stats["still_generic"] += 1
+    apply_unique_suffixes(venues)
+    return stats
+
+
+def sql_quote(value: str) -> str:
+    return "'" + value.replace("'", "''") + "'"
+
+
+def write_sql(venues: list[dict]) -> None:
+    lines = [
+        "-- Seed: Inland Empire West playgrounds (OSM / ODbL)",
+        "-- Server-only coordinates for PostGIS. Do not expose as peer pins.",
+        "-- Upsert by public_id so display names can refresh without an app rebuild.",
+        "-- Run after 0001_init.sql + 0002_venues_public_read.sql",
+        "begin;",
+    ]
+    for v in venues:
+        lat = v.get("lat", v.get("_lat"))
+        lon = v.get("lon", v.get("_lon"))
+        radius = int(v.get("checkinRadiusM") or v.get("checkin_radius_m") or 250)
+        loc = f"ST_SetSRID(ST_MakePoint({lon}, {lat}), 4326)::geography"
+        lines.append(
+            "insert into public.venues (public_id, name, venue_type, area_label, location, checkin_radius_m) values ("
+            f"{sql_quote(v['id'])}, {sql_quote(v['name'])}, {sql_quote(v.get('venueType', 'public_playground'))}, "
+            f"{sql_quote(v['areaLabel'])}, {loc}, {radius}"
+            ") on conflict (public_id) do update set name=excluded.name, area_label=excluded.area_label, "
+            "location=excluded.location, checkin_radius_m=excluded.checkin_radius_m, is_active=true;"
+        )
+    lines.append("commit;")
+    SQL_PATH.parent.mkdir(parents=True, exist_ok=True)
+    SQL_PATH.write_text("\n".join(lines) + "\n")
+
+
+def write_json(venues: list[dict], extra_notes: list[str] | None = None) -> None:
+    notes = [
+        "Playgrounds from OSM leisure=playground; OSM/park names kept when present.",
+        "Unnamed sites labeled from Nominatim nearest road / neighbourhood (still the same OSM node).",
+        "Coordinates are server-only for nearby/check-in — never peer pins.",
+        "McDonald's PlayPlace / private / indoor tagged sites excluded.",
+    ]
+    if extra_notes:
+        notes.extend(extra_notes)
+    meta = {
+        "market": {
+            "id": "us-ca-ie-west",
+            "label": "Inland Empire West",
+            "cities": ["Eastvale", "Ontario", "Norco"],
+            "region": "Los Angeles metro / Inland Empire, CA",
+            "bbox": list(BBOX),
+        },
+        "fetchedAt": time.strftime("%Y-%m-%d"),
+        "attribution": "© OpenStreetMap contributors (ODbL)",
+        "notes": notes,
+    }
+    client = [
+        {
+            k: v[k]
+            for k in (
+                "id",
+                "name",
+                "areaLabel",
+                "venueType",
+                "openUntil",
+                "adultsPresent",
+                "city",
+            )
+            if k in v
+        }
+        for v in venues
+    ]
+    server = []
+    for v in venues:
+        row = {k: v[k] for k in v if not str(k).startswith("_")}
+        if "lat" not in row and "_lat" in v:
+            row["lat"] = v["_lat"]
+        if "lon" not in row and "_lon" in v:
+            row["lon"] = v["_lon"]
+        server.append(row)
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    (OUT_DIR / "ie-west.client.json").write_text(
+        json.dumps({**meta, "venues": client}, indent=2) + "\n"
+    )
+    (OUT_DIR / "ie-west.server.json").write_text(
+        json.dumps({**meta, "venues": server}, indent=2) + "\n"
+    )
+    write_sql(server)
+    print("wrote", len(client), "venues", dict(Counter(v["city"] for v in venues)))
+    print("sql", SQL_PATH)
+
+
+def fetch_full() -> None:
     play = fetch_playgrounds()
     parks = fetch_parks()
     park_pts: list[tuple[float, float, str]] = []
@@ -188,12 +382,7 @@ def main() -> None:
         if osm_name:
             display = osm_name
         elif park:
-            pname = park[0]
-            display = (
-                pname
-                if re.search(r"play|tot lot|playground", pname, re.I)
-                else f"{pname} Playground"
-            )
+            display = park_display(park[0])
         else:
             display = f"{city} Playground"
 
@@ -213,6 +402,8 @@ def main() -> None:
                 "checkinRadiusM": 250,
                 "_lat": round(lat, 6),
                 "_lon": round(lon, 6),
+                "lat": round(lat, 6),
+                "lon": round(lon, 6),
                 "source": "openstreetmap",
                 "sourceLicense": "ODbL",
                 "openUntil": "18:00",
@@ -234,67 +425,35 @@ def main() -> None:
             continue
         dedup.append(v)
 
-    counts: dict[tuple[str, str], int] = defaultdict(int)
-    for v in dedup:
-        counts[(v["city"], v["name"].lower())] += 1
-    seen: dict[tuple[str, str], int] = defaultdict(int)
-    for v in dedup:
-        key = (v["city"], v["name"].lower())
-        if counts[key] > 1:
-            seen[key] += 1
-            v["name"] = f"{v['name']} ({seen[key]})"
-            park = nearest_park(v["_lat"], v["_lon"])
-            if park:
-                v["areaLabel"] = f"{v['city']} · {park[0]}"
-
-    meta = {
-        "market": {
-            "id": "us-ca-ie-west",
-            "label": "Inland Empire West",
-            "cities": ["Eastvale", "Ontario", "Norco"],
-            "region": "Los Angeles metro / Inland Empire, CA",
-            "bbox": list(BBOX),
-        },
-        "fetchedAt": time.strftime("%Y-%m-%d"),
-        "attribution": "© OpenStreetMap contributors (ODbL)",
-        "notes": [
-            "Playgrounds from OSM leisure=playground; names enriched from nearest named leisure=park.",
-            "Coordinates are server-only for nearby/check-in — never peer pins.",
-            "McDonald's PlayPlace / private / indoor tagged sites excluded.",
-        ],
-    }
-
-    client = [
-        {
-            k: v[k]
-            for k in (
-                "id",
-                "name",
-                "areaLabel",
-                "venueType",
-                "openUntil",
-                "adultsPresent",
-                "city",
-            )
-        }
-        for v in dedup
-    ]
-    server = []
-    for v in dedup:
-        row = {k: v[k] for k in v if not k.startswith("_")}
-        row["lat"] = v["_lat"]
-        row["lon"] = v["_lon"]
-        server.append(row)
-
-    OUT_DIR.mkdir(parents=True, exist_ok=True)
-    (OUT_DIR / "ie-west.client.json").write_text(
-        json.dumps({**meta, "venues": client}, indent=2) + "\n"
-    )
-    (OUT_DIR / "ie-west.server.json").write_text(
-        json.dumps({**meta, "venues": server}, indent=2) + "\n"
-    )
+    apply_unique_suffixes(dedup)
+    stats = enrich_generic_rows(dedup)
     print("skipped", dict(skipped))
-    print("wrote", len(client), "venues", dict(Counter(v["city"] for v in dedup)))
+    print("enrich", dict(stats))
+    write_json(dedup)
+
+
+def enrich_existing_json() -> None:
+    path = OUT_DIR / "ie-west.server.json"
+    payload = json.loads(path.read_text())
+    venues: list[dict] = payload["venues"]
+    stats = enrich_generic_rows(venues)
+    venues.sort(key=lambda v: (v.get("city", ""), v["name"], v.get("lat", 0)))
+    print("enrich", dict(stats))
+    write_json(venues)
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument(
+        "--enrich-json",
+        action="store_true",
+        help="Rename generic City Playground (n) rows in existing JSON via Nominatim",
+    )
+    args = parser.parse_args()
+    if args.enrich_json:
+        enrich_existing_json()
+    else:
+        fetch_full()
 
 
 if __name__ == "__main__":
