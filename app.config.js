@@ -19,7 +19,7 @@ const config = {
   ios: {
     supportsTablet: true,
     bundleIdentifier: process.env.IOS_BUNDLE_ID || 'app.goodten.ios',
-    buildNumber: process.env.IOS_BUILD_NUMBER || '2',
+    buildNumber: process.env.IOS_BUILD_NUMBER || '7',
     infoPlist: {
       CFBundleDisplayName: 'GoodTen',
       CFBundleName: 'GoodTen',

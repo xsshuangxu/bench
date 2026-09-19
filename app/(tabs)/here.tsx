@@ -37,7 +37,7 @@ function Layer2Card({
   const overlap = overlapTopics(myTopics, adult.willingTopics);
 
   return (
-    <Animated.View entering={FadeInDown.delay(80 * index).duration(350)}>
+    <Animated.View entering={FadeInDown.delay(Math.min(index, 6) * 40).duration(280)}>
       <Pressable
         style={({ pressed }) => [styles.person, pressed && styles.personPressed]}
         onPress={() => router.push(`/invite/${adult.id}`)}
@@ -78,17 +78,15 @@ function Layer2Card({
 
 function VenueCard({
   venue,
-  index,
   onConfirm,
 }: {
   venue: Venue;
-  index: number;
   onConfirm: (venueId: string) => void;
 }) {
   const quiet = venue.adultsPresent === 0;
 
   return (
-    <Animated.View entering={FadeInDown.delay(60 * index).duration(320)}>
+    <View>
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={`Confirm ${venue.name}`}
@@ -96,7 +94,9 @@ function VenueCard({
         style={({ pressed }) => [styles.venue, pressed && styles.venuePressed]}>
         <View style={styles.venueAccent} />
         <View style={styles.venueBody}>
-          <Text style={styles.venueType}>{VENUE_TYPE_LABEL[venue.venueType]}</Text>
+          <Text style={styles.venueType}>
+            {VENUE_TYPE_LABEL[venue.venueType] ?? VENUE_TYPE_LABEL.other}
+          </Text>
           <Text style={styles.venueName}>{venue.name}</Text>
           <Text style={styles.venueArea}>{venue.areaLabel}</Text>
 
@@ -113,7 +113,7 @@ function VenueCard({
           </View>
         </View>
       </Pressable>
-    </Animated.View>
+    </View>
   );
 }
 
@@ -372,8 +372,8 @@ export default function HereScreen() {
       {error ? <Text style={styles.error}>{error}</Text> : null}
 
       <View style={styles.list}>
-        {filteredVenues.map((venue, index) => (
-          <VenueCard key={venue.id} venue={venue} index={index} onConfirm={confirmVenue} />
+        {filteredVenues.map((venue) => (
+          <VenueCard key={venue.id} venue={venue} onConfirm={confirmVenue} />
         ))}
       </View>
 

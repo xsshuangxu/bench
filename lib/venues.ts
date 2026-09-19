@@ -1,4 +1,5 @@
 import { adultsAtVenue, MOCK_VENUES } from '@/lib/mockData';
+import { sanitizeVenues } from '@/lib/sanitizeVenues';
 import { getSupabase, isSupabaseConfigured } from '@/lib/supabase';
 import type { Venue, VenueType } from '@/types/bench';
 
@@ -38,12 +39,12 @@ export type VenueLoadResult = {
  */
 export async function loadVenues(): Promise<VenueLoadResult> {
   if (!isSupabaseConfigured()) {
-    return { venues: MOCK_VENUES, source: 'local_seed' };
+    return { venues: sanitizeVenues(MOCK_VENUES), source: 'local_seed' };
   }
 
   const supabase = getSupabase();
   if (!supabase) {
-    return { venues: MOCK_VENUES, source: 'local_seed' };
+    return { venues: sanitizeVenues(MOCK_VENUES), source: 'local_seed' };
   }
 
   // Never select `location` — coordinates stay server-side for nearby RPCs.
@@ -54,16 +55,18 @@ export async function loadVenues(): Promise<VenueLoadResult> {
     .order('name', { ascending: true });
 
   if (error || !data?.length) {
-    return { venues: MOCK_VENUES, source: 'local_seed' };
+    return { venues: sanitizeVenues(MOCK_VENUES), source: 'local_seed' };
   }
 
-  const venues = (data as DirectoryRow[])
-    .map(mapRow)
-    .sort((a, b) => {
-      const r = rankName(a.name) - rankName(b.name);
-      if (r !== 0) return r;
-      return a.name.localeCompare(b.name);
-    });
+  const venues = sanitizeVenues(
+    (data as DirectoryRow[])
+      .map(mapRow)
+      .sort((a, b) => {
+        const r = rankName(a.name) - rankName(b.name);
+        if (r !== 0) return r;
+        return a.name.localeCompare(b.name);
+      }),
+  );
 
   return { venues, source: 'supabase' };
 }
