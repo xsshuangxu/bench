@@ -33,6 +33,31 @@ export type VenueLoadResult = {
   source: 'supabase' | 'local_seed';
 };
 
+type NearbyRow = DirectoryRow & { distance_m?: number };
+
+/**
+ * Rank playgrounds near a one-shot foreground fix. RPC is security definer so
+ * `venues.location` never ships to the client or to peers.
+ */
+export async function loadNearbyVenues(
+  lat: number,
+  lon: number,
+  radiusM = 25000,
+): Promise<Venue[]> {
+  const supabase = getSupabase();
+  if (!supabase) return [];
+
+  const { data, error } = await supabase.rpc('nearby_venues', {
+    lat,
+    lon,
+    radius_m: radiusM,
+  });
+
+  if (error || !data?.length) return [];
+
+  return sanitizeVenues((data as NearbyRow[]).map(mapRow));
+}
+
 /**
  * Load venues at runtime. Prefer Supabase so inventory can change without App Store rebuilds.
  * Falls back to bundled IE-West OSM seed when env is missing or the request fails.

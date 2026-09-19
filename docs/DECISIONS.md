@@ -124,3 +124,7 @@ Start real coverage in LA metro / Inland Empire West: **Eastvale, Ontario, Norco
 ## 2026-09-17 — Venues load from Supabase at runtime
 
 App fetches `venues_directory` when `EXPO_PUBLIC_SUPABASE_*` is set; otherwise falls back to bundled IE-West seed. Inventory changes = SQL seed, not EAS rebuild. Native build still required once to ship the fetch client (and for true OTA later via expo-updates). Docs: `docs/SUPABASE-VENUES.md`.
+
+## 2026-09-19 — Here ranks nearby with one foreground fix
+
+First Here visit may request **When In Use** location once, call `nearby_venues` (no `location` column to the client), and still require **I’m here**. Denied/failed location keeps the searchable full list. `expo-updates` is wired so later JS can OTA on the same `0.1.0` runtime. Not in this binary: Sign in with Apple, push, ZIP-as-home, background location.

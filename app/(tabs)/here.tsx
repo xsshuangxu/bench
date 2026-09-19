@@ -1,5 +1,5 @@
 import { router } from 'expo-router';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import Animated, { FadeIn, FadeInDown } from 'react-native-reanimated';
 
@@ -10,7 +10,10 @@ import { StatusBadge } from '@/components/ui/StatusBadge';
 import { fonts, palette, spacing } from '@/constants/Theme';
 import { useApp } from '@/context/AppContext';
 import { isDemoUnlimited } from '@/lib/entitlements';
+import { getForegroundFix } from '@/lib/foregroundLocation';
+import { listVenuesForHere } from '@/lib/hereVenueList';
 import { overlapTopics } from '@/lib/mockData';
+import { loadNearbyVenues } from '@/lib/venues';
 import type { AdultProfile, PresenceMinutes, Venue } from '@/types/bench';
 import { VENUE_TYPE_LABEL, WILLING_TOPIC_CHIPS } from '@/types/bench';
 
@@ -141,6 +144,9 @@ export default function HereScreen() {
   const [missingNote, setMissingNote] = useState<string | null>(null);
   const [showOptional, setShowOptional] = useState(false);
   const [customDraft, setCustomDraft] = useState('');
+  const [nearby, setNearby] = useState<Venue[] | null>(null);
+  const [showAllVenues, setShowAllVenues] = useState(false);
+  const [locNote, setLocNote] = useState<string | null>(null);
 
   const activeVenue = venues.find((v) => v.id === activeVenueId);
   const canBrowse = sessionTopics.length >= 1;
@@ -150,14 +156,46 @@ export default function HereScreen() {
     [sessionTopics, presetTopics],
   );
 
-  const filteredVenues = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    if (!q) return venues;
-    return venues.filter((v) => {
-      const hay = `${v.name} ${v.areaLabel} ${VENUE_TYPE_LABEL[v.venueType]}`.toLowerCase();
-      return hay.includes(q);
-    });
-  }, [venues, query]);
+  const listedVenues = useMemo(
+    () =>
+      listVenuesForHere({
+        all: venues,
+        nearby,
+        query,
+        showAll: showAllVenues,
+      }),
+    [venues, nearby, query, showAllVenues],
+  );
+
+  useEffect(() => {
+    if (hereOpen) return;
+    let cancelled = false;
+    (async () => {
+      const fix = await getForegroundFix();
+      if (cancelled) return;
+      if (!fix) {
+        setNearby(null);
+        setLocNote('Location is off — search by park name. You still confirm I’m here.');
+        return;
+      }
+      const rows = await loadNearbyVenues(fix.lat, fix.lon);
+      if (cancelled) return;
+      if (rows.length) {
+        setNearby(rows);
+        setLocNote(
+          'Nearby first. Tap I’m here to confirm. Others never see your coordinates.',
+        );
+      } else {
+        setNearby(null);
+        setLocNote(
+          'No playgrounds near this position — showing Eastvale · Ontario · Norco.',
+        );
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [hereOpen]);
 
   const toggleTopic = (topic: string) => {
     setSessionTopics(
@@ -350,7 +388,7 @@ export default function HereScreen() {
     <Screen scroll contentStyle={styles.tabPad}>
       <HeroCopy
         title="Confirm your playground"
-        subtitle="Tap a venue card to confirm you’re there (Eastvale · Ontario · Norco seeds). Next: how long you’re open, one topic, then people nearby."
+        subtitle="We’ll sort nearby parks if you allow location once. You still tap I’m here — coordinates are never shown to other people."
       />
 
       <Text style={styles.stepLabel}>Which venue are you at?</Text>
@@ -370,9 +408,19 @@ export default function HereScreen() {
           : `${remainingHere} free Here opens left today`}
       </Text>
       {error ? <Text style={styles.error}>{error}</Text> : null}
+      {locNote ? <Text style={styles.locNote}>{locNote}</Text> : null}
+      {nearby?.length && !query.trim() ? (
+        <Pressable
+          onPress={() => setShowAllVenues((v) => !v)}
+          accessibilityRole="button">
+          <Text style={styles.missingLink}>
+            {showAllVenues ? 'Show nearby playgrounds' : 'Show all playgrounds'}
+          </Text>
+        </Pressable>
+      ) : null}
 
       <View style={styles.list}>
-        {filteredVenues.map((venue) => (
+        {listedVenues.map((venue) => (
           <VenueCard key={venue.id} venue={venue} onConfirm={confirmVenue} />
         ))}
       </View>
@@ -564,6 +612,13 @@ const styles = StyleSheet.create({
     fontSize: 14,
     color: palette.leafDeep,
     marginBottom: spacing.md,
+  },
+  locNote: {
+    fontFamily: fonts.body,
+    fontSize: 13,
+    lineHeight: 19,
+    color: palette.inkMuted,
+    marginBottom: spacing.sm,
   },
   error: {
     fontFamily: fonts.body,

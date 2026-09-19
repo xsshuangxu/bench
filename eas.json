@@ -13,6 +13,8 @@
     },
     "preview": {
       "distribution": "store",
+      "channel": "preview",
+      "environment": "preview",
       "ios": {
         "resourceClass": "m-medium",
         "image": "latest"
@@ -22,6 +24,8 @@
       }
     },
     "production": {
+      "channel": "production",
+      "environment": "production",
       "ios": {
         "resourceClass": "m-medium",
         "image": "latest"
