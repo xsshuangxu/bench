@@ -15,10 +15,10 @@
 
 ### Coverage snapshot (this fetch)
 
-- **Source:** OpenStreetMap `leisure=playground` (ODbL), names enriched from nearest named `leisure=park` when OSM playground has no name  
-- **Counts (approx):** Eastvale ~53 · Ontario ~94 · Norco ~38  
-- **Excluded:** `access=private/no`, indoor-tagged, McDonald’s PlayPlace  
-- **Gap:** Many OSM playgrounds are unnamed; ~half still show as `City Playground (n)` until OSM/park data improves or we add city open-data overlays  
+- **Source:** OSM `leisure=playground` (ODbL). Official / park names stay as the card title.  
+- Street-only tot-lots use **`Playground · {street}`** (Maps: search the street, not a fake POI).  
+- Indoor / trampoline chains: `supabase/seeds/ie_west_indoor.sql` (Sky Zone, Kids Empire, LOL Kids Club, Get Air, iPlayology). No cafés.  
+- **Counts:** ~185 outdoor + 5 indoor. Eastvale · Ontario · Norco plus nearby RC / Corona.  
 
 This is **not** 100% of every HOA tot-lot in the three cities — it is the public OSM layer for the bbox, which is the right first coverage layer without BD.
 

@@ -128,3 +128,7 @@ App fetches `venues_directory` when `EXPO_PUBLIC_SUPABASE_*` is set; otherwise f
 ## 2026-09-19 — Here ranks nearby with one foreground fix
 
 First Here visit may request **When In Use** location once, call `nearby_venues` (no `location` column to the client), and still require **I’m here**. Denied/failed location keeps the searchable full list. `expo-updates` is wired so later JS can OTA on the same `0.1.0` runtime. Not in this binary: Sign in with Apple, push, ZIP-as-home, background location.
+
+## 2026-09-19 — Honest titles, indoor chains, live presence RPC
+
+Street-inferred cards use `Playground · {street}` (not a fake Maps POI). Official park names unchanged. Indoor/trampoline chains seeded for Ontario / RC / Corona — no cafés. `0004` writes presence after I’m here and lists other open adults at the same venue; mock peers remain if live publish fails. Sign in with Apple is the next native binary; anonymous auth can unlock two-device tests on this runtime.
