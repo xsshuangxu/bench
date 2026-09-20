@@ -14,6 +14,10 @@ export type Venue = {
   adultsPresent: number;
   /** Nearby RPC only — rounded meters from this phone, never a peer pin. */
   distanceM?: number;
+  /** Meters east of this phone. Local sketch only — not WGS84. */
+  eastM?: number;
+  /** Meters north of this phone. Local sketch only — not WGS84. */
+  northM?: number;
 };
 
 export const VENUE_TYPE_LABEL: Record<VenueType, string> = {

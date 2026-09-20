@@ -143,3 +143,13 @@ HOA tot-lots stay in the list. Extra 地物 copy is allowed only when OpenStreet
 - court: `leisure=pitch` + a known `sport`, ≤ 50 m
 
 If OSM has no pool next to Homecoming Circle, the card does not say pool. Nearby ranking still shows rounded `distance_m` from the phone. Re-seed: `ie_west_venues.sql`. JS distance line can OTA; names update from SQL without a rebuild.
+
+## 2026-09-20 — Place clarity is GPS + sketch, not OSM volunteers
+
+Waiting for people to map HOA pools is not a launch path. Here now:
+
+1. Rank by **meters from this phone** (`nearby_venues.distance_m`) and **keep those meters on search hits**.
+2. Draw a **local pad sketch** from `east_m` / `north_m` (relative to the fix). No WGS84 of venues is sent to the client; peers never see the sketch.
+3. Official / street titles stay; OSM amenity text is optional extra when a tag already exists.
+
+User still taps I’m here. GPS error 15–40 m cannot auto-pick two pads on the same block — the sketch + meters + tap is the honest picker. Satellite MapKit is the next **native** binary, not this OTA.

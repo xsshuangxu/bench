@@ -11,8 +11,10 @@ import { fonts, palette, spacing } from '@/constants/Theme';
 import { useApp } from '@/context/AppContext';
 import { isDemoUnlimited } from '@/lib/entitlements';
 import { getForegroundFix } from '@/lib/foregroundLocation';
+import { PadSketch } from '@/components/ui/PadSketch';
 import { listVenuesForHere } from '@/lib/hereVenueList';
 import { formatDistanceM } from '@/lib/venueLocator';
+import { padsForSketch } from '@/lib/venueSketch';
 import { overlapTopics } from '@/lib/mockData';
 import { loadNearbyVenues } from '@/lib/venues';
 import type { AdultProfile, PresenceMinutes, Venue } from '@/types/bench';
@@ -106,7 +108,7 @@ function VenueCard({
 
           <View style={styles.venueMetaRow}>
             {venue.distanceM != null ? (
-              <Text style={styles.venueMeta}>{formatDistanceM(venue.distanceM)}</Text>
+              <Text style={styles.venueDistance}>{formatDistanceM(venue.distanceM)}</Text>
             ) : null}
             <Text style={styles.venueMeta}>Open until {venue.openUntil}</Text>
             <Text style={[styles.venuePresence, quiet && styles.venuePresenceQuiet]}>
@@ -171,6 +173,8 @@ export default function HereScreen() {
     [venues, nearby, query, showAllVenues],
   );
 
+  const sketchPads = useMemo(() => padsForSketch(listedVenues), [listedVenues]);
+
   useEffect(() => {
     if (hereOpen) return;
     let cancelled = false;
@@ -187,7 +191,7 @@ export default function HereScreen() {
       if (rows.length) {
         setNearby(rows);
         setLocNote(
-          'Nearby first. Tap I’m here to confirm. Others never see your coordinates.',
+          'Closest pads first. Meters are from this phone. Others never see your coordinates.',
         );
       } else {
         setNearby(null);
@@ -392,7 +396,7 @@ export default function HereScreen() {
     <Screen scroll contentStyle={styles.tabPad}>
       <HeroCopy
         title="Confirm your playground"
-        subtitle="We’ll sort nearby parks if you allow location once. You still tap I’m here — coordinates are never shown to other people."
+        subtitle="We’ll rank pads by how far they are from this phone. You still tap I’m here — other people never see your coordinates."
       />
 
       <Text style={styles.stepLabel}>Which venue are you at?</Text>
@@ -413,6 +417,7 @@ export default function HereScreen() {
       </Text>
       {error ? <Text style={styles.error}>{error}</Text> : null}
       {locNote ? <Text style={styles.locNote}>{locNote}</Text> : null}
+      {sketchPads.length > 0 ? <PadSketch pads={sketchPads} /> : null}
       {nearby?.length && !query.trim() ? (
         <Pressable
           onPress={() => setShowAllVenues((v) => !v)}
@@ -679,6 +684,11 @@ const styles = StyleSheet.create({
     fontSize: 14,
     color: palette.inkMuted,
     marginBottom: 4,
+  },
+  venueDistance: {
+    fontFamily: fonts.bodyBold,
+    fontSize: 16,
+    color: palette.leafDeep,
   },
   venueMetaRow: {
     gap: 2,

@@ -11,6 +11,22 @@ export function searchVenues(venues: Venue[], query: string): Venue[] {
   });
 }
 
+/** Copy GPS meters / local offsets onto directory rows (search included). */
+export function attachNearbyMetrics(venues: Venue[], nearby: Venue[] | null): Venue[] {
+  if (!nearby?.length) return venues;
+  const byId = new Map(nearby.map((row) => [row.id, row]));
+  return venues.map((venue) => {
+    const hit = byId.get(venue.id);
+    if (!hit) return venue;
+    return {
+      ...venue,
+      distanceM: hit.distanceM,
+      eastM: hit.eastM,
+      northM: hit.northM,
+    };
+  });
+}
+
 /** Nearby-first when the box is empty; search always runs on the full pool. */
 export function listVenuesForHere(opts: {
   all: Venue[];
@@ -18,8 +34,9 @@ export function listVenuesForHere(opts: {
   query: string;
   showAll: boolean;
 }): Venue[] {
+  const all = attachNearbyMetrics(opts.all, opts.nearby);
   const q = opts.query.trim();
-  if (q) return searchVenues(opts.all, q);
-  if (opts.nearby?.length && !opts.showAll) return opts.nearby;
-  return opts.all;
+  if (q) return searchVenues(all, q);
+  if (opts.nearby?.length && !opts.showAll) return attachNearbyMetrics(opts.nearby, opts.nearby);
+  return all;
 }
