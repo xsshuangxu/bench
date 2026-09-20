@@ -1,6 +1,10 @@
 -- Nearby ranking: meters + relative east/north from this phone.
 -- No WGS84 of venues or peers is returned. Reconstructing a local sketch
 -- still requires the device's own fix, which never leaves the phone.
+-- DROP first: 0003 already created nearby_venues without east_m/north_m,
+-- and CREATE OR REPLACE cannot change a function's return type.
+
+drop function if exists public.nearby_venues(double precision, double precision, integer);
 
 create or replace function public.nearby_venues(
   lat double precision,
