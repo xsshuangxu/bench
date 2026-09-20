@@ -140,22 +140,12 @@ describe('satellite pins', () => {
     );
   });
 
-  it('does not treat the phone GPS as a pin and hides the map in a coverage gap', () => {
-    const pin = venue('h', 'Homecoming Circle', { distanceM: 40, lat: 33.95, lon: -117.56 });
+  it('shows listed pins even when the nearest pad is farther than ON_PAD_M', () => {
+    const pin = venue('e', 'Edison Avenue', { distanceM: 592, lat: 33.95, lon: -117.56 });
     assert.equal(
       shouldShowSatelliteMap({
         enabled: true,
         native: true,
-        coverageGap: true,
-        pins: [pin],
-      }),
-      false,
-    );
-    assert.equal(
-      shouldShowSatelliteMap({
-        enabled: true,
-        native: true,
-        coverageGap: false,
         pins: [pin],
       }),
       true,
@@ -164,8 +154,15 @@ describe('satellite pins', () => {
       shouldShowSatelliteMap({
         enabled: true,
         native: false,
-        coverageGap: false,
         pins: [pin],
+      }),
+      false,
+    );
+    assert.equal(
+      shouldShowSatelliteMap({
+        enabled: true,
+        native: true,
+        pins: [],
       }),
       false,
     );

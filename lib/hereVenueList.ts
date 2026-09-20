@@ -68,16 +68,16 @@ export function pinsForSatellite(venues: Venue[], maxM = SATELLITE_PIN_M): Venue
 }
 
 /**
- * Hybrid map is recognition for inventory we already trust.
- * Coverage gap: hide the map so empty grass cannot look like “add here.”
+ * Hybrid map is recognition for listed pads within SATELLITE_PIN_M.
+ * Still shown when the nearest pad is farther than ON_PAD_M — the empty card
+ * stays honest; the map does not become a pin-drop.
  */
 export function shouldShowSatelliteMap(opts: {
   enabled: boolean;
   native: boolean;
-  coverageGap: boolean;
   pins: Venue[];
 }): boolean {
-  return opts.enabled && opts.native && !opts.coverageGap && opts.pins.length > 0;
+  return opts.enabled && opts.native && opts.pins.length > 0;
 }
 
 /** Nearby-first when the box is empty; search always runs on the full pool. */

@@ -199,7 +199,6 @@ export default function HereScreen() {
   const showSatellite = shouldShowSatelliteMap({
     enabled: isFeatureEnabled('here_satellite_map_enabled'),
     native: Boolean(SatelliteMap),
-    coverageGap,
     pins: satellitePins,
   });
 
@@ -485,8 +484,8 @@ export default function HereScreen() {
         <View style={styles.emptyCard}>
           <Text style={styles.emptyTitle}>No listed playground here</Text>
           <Text style={styles.emptyBody}>
-            Standing here does not add a venue. New HOA tot-lots are uncommon; we fill them
-            from maps and ops, not by dropping your GPS. We will not invent a name.
+            Standing here does not add a venue. If a listed pad is within about a kilometre,
+            the satellite below only pins that place — tap the pin or the card, not the grass.
           </Text>
           {listedVenues.length > 0 ? (
             <Text style={styles.emptyBody}>Closest on file is below, with meters from this phone.</Text>

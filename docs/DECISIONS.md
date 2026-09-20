@@ -181,7 +181,7 @@ Satellite is a recognition layer on inventory we already trust. It is not a crow
 `expo-maps` is in the repo (Expo 57 alpha, Apple Maps on iOS, hybrid so streets stay readable). Pins come from `nearby_venue_pins` (`0008`) — public playground WGS84 to **this device only**.
 
 - Tap pin = I’m here (same as the card). `onMapClick` is a no-op. `selectionEnabled` is off. Apple POIs are hidden so a café cannot look tappable.
-- Map hides in a coverage gap and when no listed pin is within 1200 m.
+- Map shows whenever a listed pin is within 1200 m, even if the nearest pad is farther than 400 m. The empty card stays honest; empty-map taps still do not create a venue. No map when nothing listed is within 1200 m.
 - TestFlight **7** does not contain `ExpoAppleMaps`. Here lazy-loads the map only after `requireOptionalNativeModule` succeeds, so preview OTA can ship sketch / presence / the gated report without crashing 0.1.0 (7).
 - Satellite appears on **0.1.0 (8)** after a native `eas build`. Android / web keep the pad sketch (no Google Maps key).
 
