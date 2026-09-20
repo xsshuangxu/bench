@@ -31,7 +31,7 @@ EXPO_PUBLIC_SUPABASE_ANON_KEY=eyJ...
 ## App behavior
 
 - `loadVenues()` prefers `venues_directory` (no `location` column).  
-- `nearby_venues(lat, lon, radius_m)` (migration `0003`) ranks by PostGIS; returns metadata + rounded meters only.  
+- `nearby_venues(lat, lon, radius_m)` (migration `0003`) ranks by PostGIS; returns metadata + rounded meters only. Here shows **`{n} m away`** from that RPC — a measured distance, not a guessed landmark.  
 - If URL/key missing or request fails → falls back to bundled IE-West seed JSON.  
 - Coordinates stay on `venues.location` — never peer pins, never selected by the client.  
 - `0004_presence_live.sql`: `open_here_presence` / `adults_at_venue` after I’m here. Enable **Authentication → Anonymous** so two TestFlight devices can see each other before Sign in with Apple.

@@ -1,0 +1,4553 @@
+{
+  "rules": {
+    "crossStreetMaxM": 100,
+    "namedParkMaxM": 80,
+    "poolMaxM": 70,
+    "pitchMaxM": 50,
+    "privateAccessExcluded": true,
+    "untaggedPoolMinAreaM2": 120,
+    "source": "OpenStreetMap map API extracts"
+  },
+  "summary": {
+    "unnamed": 83,
+    "changed": 7,
+    "withCrossStreet": 61,
+    "withNamedPark": 37,
+    "withAmenity": 33,
+    "fetchFailed": 0
+  },
+  "venues": [
+    {
+      "id": "osm-e9f49d735a06",
+      "osmId": "way/1383420077",
+      "lat": 33.996523,
+      "lon": -117.535692,
+      "primaryStreet": "Ave del Ranchos",
+      "before": {
+        "name": "Playground \u00b7 Ave del Ranchos & Camino Miramontes",
+        "areaLabel": "Eastvale \u00b7 Esplande Park \u00b7 Ave del Ranchos & Camino Miramontes"
+      },
+      "after": {
+        "name": "Playground \u00b7 Ave del Ranchos & Camino Miramontes",
+        "areaLabel": "Eastvale \u00b7 Esplande Park \u00b7 Ave del Ranchos & Camino Miramontes"
+      },
+      "crossStreet": {
+        "name": "Camino Miramontes",
+        "distanceM": 59,
+        "osmWay": "way/398749535",
+        "tags": {
+          "highway": "residential",
+          "name": "Camino Miramontes"
+        }
+      },
+      "namedPark": {
+        "name": "Esplande Park",
+        "distanceM": 33,
+        "osmWay": "way/605702891",
+        "tags": {
+          "leisure": "park",
+          "name": "Esplande Park"
+        }
+      },
+      "amenities": [],
+      "skipped": [
+        {
+          "kind": "pitch",
+          "reason": "135m > 50m",
+          "label": "basketball court",
+          "name": null,
+          "distanceM": 135,
+          "osmWay": "way/1383420076",
+          "tags": {
+            "leisure": "pitch",
+            "sport": "basketball"
+          }
+        }
+      ]
+    },
+    {
+      "id": "osm-f64ea9db5891",
+      "osmId": "way/39370144",
+      "lat": 34.027937,
+      "lon": -117.58186,
+      "primaryStreet": "Buffalo Road",
+      "before": {
+        "name": "Playground \u00b7 Buffalo Road & Moosedeer Road",
+        "areaLabel": "Eastvale \u00b7 Buffalo Road & Moosedeer Road"
+      },
+      "after": {
+        "name": "Playground \u00b7 Buffalo Road & Moosedeer Road",
+        "areaLabel": "Eastvale \u00b7 Buffalo Road & Moosedeer Road"
+      },
+      "crossStreet": {
+        "name": "Moosedeer Road",
+        "distanceM": 27,
+        "osmWay": "way/7441379",
+        "tags": {
+          "highway": "residential",
+          "name": "Moosedeer Road"
+        }
+      },
+      "namedPark": null,
+      "amenities": [],
+      "skipped": []
+    },
+    {
+      "id": "osm-958266a5a066",
+      "osmId": "way/919108560",
+      "lat": 34.002895,
+      "lon": -117.518257,
+      "primaryStreet": "Cantu-Galleano Ranch Road",
+      "before": {
+        "name": "Playground \u00b7 Cantu-Galleano Ranch Road",
+        "areaLabel": "Eastvale \u00b7 Cantu-Galleano Ranch Road \u00b7 baseball field"
+      },
+      "after": {
+        "name": "Playground \u00b7 Cantu-Galleano Ranch Road",
+        "areaLabel": "Eastvale \u00b7 baseball field \u00b7 Cantu-Galleano Ranch Road"
+      },
+      "crossStreet": null,
+      "namedPark": null,
+      "amenities": [
+        {
+          "name": null,
+          "distanceM": 31,
+          "osmWay": "way/919108557",
+          "tags": {
+            "leisure": "pitch",
+            "sport": "baseball"
+          },
+          "label": "baseball field"
+        }
+      ],
+      "skipped": [
+        {
+          "kind": "cross_street",
+          "reason": "nearest other road 190m > 100m",
+          "name": "Troth Street",
+          "distanceM": 190,
+          "osmWay": "way/7074898",
+          "tags": {
+            "highway": "residential",
+            "name": "Troth Street"
+          }
+        },
+        {
+          "kind": "pitch",
+          "reason": "60m > 50m",
+          "label": "baseball field",
+          "name": null,
+          "distanceM": 60,
+          "osmWay": "way/919108556",
+          "tags": {
+            "leisure": "pitch",
+            "sport": "baseball"
+          }
+        },
+        {
+          "kind": "pitch",
+          "reason": "123m > 50m",
+          "label": "baseball field",
+          "name": null,
+          "distanceM": 123,
+          "osmWay": "way/919108561",
+          "tags": {
+            "leisure": "pitch",
+            "sport": "baseball"
+          }
+        },
+        {
+          "kind": "pitch",
+          "reason": "sport='batting_cage' unused",
+          "name": null,
+          "distanceM": 143,
+          "osmWay": "way/919108568",
+          "tags": {
+            "leisure": "pitch",
+            "sport": "batting_cage"
+          }
+        }
+      ]
+    },
+    {
+      "id": "osm-1cfcc9c33dec",
+      "osmId": "way/630746324",
+      "lat": 34.045012,
+      "lon": -117.499883,
+      "primaryStreet": "Chaparral Avenue",
+      "before": {
+        "name": "Playground \u00b7 Chaparral Avenue & Homewood Place",
+        "areaLabel": "Eastvale \u00b7 Southridge Village \u00b7 Chaparral Park \u00b7 Chaparral Avenue & Homewood Place"
+      },
+      "after": {
+        "name": "Playground \u00b7 Chaparral Avenue & Homewood Place",
+        "areaLabel": "Eastvale \u00b7 Southridge Village \u00b7 Chaparral Park \u00b7 Chaparral Avenue & Homewood Place"
+      },
+      "crossStreet": {
+        "name": "Homewood Place",
+        "distanceM": 73,
+        "osmWay": "way/7379820",
+        "tags": {
+          "highway": "residential",
+          "name": "Homewood Place"
+        }
+      },
+      "namedPark": {
+        "name": "Chaparral Park",
+        "distanceM": 77,
+        "osmWay": "way/143791219",
+        "tags": {
+          "leisure": "park",
+          "name": "Chaparral Park"
+        }
+      },
+      "amenities": [],
+      "skipped": [
+        {
+          "kind": "pitch",
+          "reason": "79m > 50m",
+          "label": "baseball field",
+          "name": null,
+          "distanceM": 79,
+          "osmWay": "way/134221167",
+          "tags": {
+            "leisure": "pitch",
+            "sport": "baseball"
+          }
+        }
+      ]
+    },
+    {
+      "id": "osm-7622a6a15fcc",
+      "osmId": "way/469804941",
+      "lat": 34.020623,
+      "lon": -117.598443,
+      "primaryStreet": "Colonial Avenue",
+      "before": {
+        "name": "Playground \u00b7 Colonial Avenue",
+        "areaLabel": "Eastvale \u00b7 Ontario Ranch \u00b7 Colonial Avenue \u00b7 soccer field \u00b7 tennis court"
+      },
+      "after": {
+        "name": "Playground \u00b7 Colonial Avenue",
+        "areaLabel": "Eastvale \u00b7 Ontario Ranch \u00b7 Colonial Avenue \u00b7 soccer field \u00b7 tennis court"
+      },
+      "crossStreet": null,
+      "namedPark": null,
+      "amenities": [
+        {
+          "name": null,
+          "distanceM": 26,
+          "osmWay": "way/469804944",
+          "tags": {
+            "leisure": "pitch",
+            "sport": "soccer"
+          },
+          "label": "soccer field"
+        },
+        {
+          "name": null,
+          "distanceM": 26,
+          "osmWay": "way/1422460329",
+          "tags": {
+            "leisure": "pitch",
+            "sport": "tennis"
+          },
+          "label": "tennis court"
+        }
+      ],
+      "skipped": [
+        {
+          "kind": "cross_street",
+          "reason": "nearest other road 154m > 100m",
+          "name": "Dunes Street",
+          "distanceM": 154,
+          "osmWay": "way/7495178",
+          "tags": {
+            "highway": "residential",
+            "name": "Dunes Street"
+          }
+        },
+        {
+          "kind": "park",
+          "reason": "82m > 80m",
+          "name": "Westwind Park",
+          "distanceM": 82,
+          "osmWay": "way/40598097",
+          "tags": {
+            "leisure": "park",
+            "name": "Westwind Park"
+          }
+        },
+        {
+          "kind": "pitch",
+          "reason": "107m > 50m",
+          "label": "soccer field",
+          "name": null,
+          "distanceM": 107,
+          "osmWay": "way/469804953",
+          "tags": {
+            "leisure": "pitch",
+            "sport": "soccer"
+          }
+        },
+        {
+          "kind": "pitch",
+          "reason": "88m > 50m",
+          "label": "baseball field",
+          "name": "Baseball Field 1",
+          "distanceM": 88,
+          "osmWay": "way/469804954",
+          "tags": {
+            "leisure": "pitch",
+            "sport": "baseball",
+            "name": "Baseball Field 1"
+          }
+        },
+        {
+          "kind": "pitch",
+          "reason": "55m > 50m",
+          "label": "tennis court",
+          "name": null,
+          "distanceM": 55,
+          "osmWay": "way/1422460327",
+          "tags": {
+            "leisure": "pitch",
+            "sport": "tennis"
+          }
+        }
+      ]
+    },
+    {
+      "id": "osm-8ad77c30db27",
+      "osmId": "way/1416598102",
+      "lat": 33.961465,
+      "lon": -117.540252,
+      "primaryStreet": "Confluence Drive",
+      "before": {
+        "name": "Playground \u00b7 Confluence Drive & Christales Drive",
+        "areaLabel": "Eastvale \u00b7 Mira Loma \u00b7 Riverbend Park \u00b7 Confluence Drive & Christales Drive"
+      },
+      "after": {
+        "name": "Playground \u00b7 Confluence Drive & Christales Drive",
+        "areaLabel": "Eastvale \u00b7 Mira Loma \u00b7 Riverbend Park \u00b7 Confluence Drive & Christales Drive"
+      },
+      "crossStreet": {
+        "name": "Christales Drive",
+        "distanceM": 29,
+        "osmWay": "way/517192635",
+        "tags": {
+          "highway": "residential",
+          "name": "Christales Drive"
+        }
+      },
+      "namedPark": {
+        "name": "Riverbend Park",
+        "distanceM": 33,
+        "osmWay": "way/900726598",
+        "tags": {
+          "leisure": "park",
+          "name": "Riverbend Park"
+        }
+      },
+      "amenities": [],
+      "skipped": [
+        {
+          "kind": "park",
+          "reason": "unnamed leisure=park",
+          "name": null,
+          "distanceM": 34,
+          "osmWay": "way/900726597",
+          "tags": {
+            "leisure": "park"
+          }
+        },
+        {
+          "kind": "pitch",
+          "reason": "73m > 50m",
+          "label": "basketball court",
+          "name": null,
+          "distanceM": 73,
+          "osmWay": "way/1134177824",
+          "tags": {
+            "leisure": "pitch",
+            "sport": "basketball"
+          }
+        }
+      ]
+    },
+    {
+      "id": "osm-909293699c85",
+      "osmId": "way/975191988",
+      "lat": 33.95788,
+      "lon": -117.638498,
+      "primaryStreet": "Desert Holly Street",
+      "before": {
+        "name": "Playground \u00b7 Desert Holly Street",
+        "areaLabel": "Eastvale \u00b7 The Preserve \u00b7 Desert Holly Street \u00b7 pool"
+      },
+      "after": {
+        "name": "Playground \u00b7 Desert Holly Street",
+        "areaLabel": "Eastvale \u00b7 The Preserve \u00b7 Desert Holly Street \u00b7 pool"
+      },
+      "crossStreet": null,
+      "namedPark": null,
+      "amenities": [
+        {
+          "name": null,
+          "distanceM": 19,
+          "osmWay": "way/975191989",
+          "tags": {
+            "leisure": "swimming_pool"
+          },
+          "label": "pool"
+        }
+      ],
+      "skipped": [
+        {
+          "kind": "cross_street",
+          "reason": "nearest other road 115m > 100m",
+          "name": "Channel View Street",
+          "distanceM": 115,
+          "osmWay": "way/41378086",
+          "tags": {
+            "highway": "residential",
+            "name": "Channel View Street"
+          }
+        }
+      ]
+    },
+    {
+      "id": "osm-dcda48362fce",
+      "osmId": "way/1552171063",
+      "lat": 34.008412,
+      "lon": -117.59587,
+      "primaryStreet": "Dolomite Street",
+      "before": {
+        "name": "Playground \u00b7 Dolomite Street & Kinglet Avenue",
+        "areaLabel": "Eastvale \u00b7 Ontario Ranch \u00b7 Dolomite Street & Kinglet Avenue"
+      },
+      "after": {
+        "name": "Playground \u00b7 Dolomite Street & Kinglet Avenue",
+        "areaLabel": "Eastvale \u00b7 Ontario Ranch \u00b7 Dolomite Street & Kinglet Avenue"
+      },
+      "crossStreet": {
+        "name": "Kinglet Avenue",
+        "distanceM": 38,
+        "osmWay": "way/1083918100",
+        "tags": {
+          "highway": "residential",
+          "name": "Kinglet Avenue"
+        }
+      },
+      "namedPark": null,
+      "amenities": [],
+      "skipped": [
+        {
+          "kind": "park",
+          "reason": "unnamed leisure=park",
+          "name": null,
+          "distanceM": 30,
+          "osmWay": "way/1266951199",
+          "tags": {
+            "leisure": "park"
+          }
+        },
+        {
+          "kind": "pool",
+          "reason": "116m > 70m",
+          "label": "pool",
+          "name": null,
+          "distanceM": 116,
+          "osmWay": "way/1552164483",
+          "tags": {
+            "leisure": "swimming_pool"
+          }
+        }
+      ]
+    },
+    {
+      "id": "osm-01747a062999",
+      "osmId": "way/1236753341",
+      "lat": 34.002811,
+      "lon": -117.573673,
+      "primaryStreet": "East Lantern Paseo",
+      "before": {
+        "name": "Playground \u00b7 East Lantern Paseo & South Daylight Avenue",
+        "areaLabel": "Eastvale \u00b7 Ontario Ranch \u00b7 East Lantern Paseo & South Daylight Avenue \u00b7 soccer field \u00b7 pool"
+      },
+      "after": {
+        "name": "Playground \u00b7 East Lantern Paseo & South Daylight Avenue",
+        "areaLabel": "Eastvale \u00b7 Ontario Ranch \u00b7 East Lantern Paseo & South Daylight Avenue \u00b7 soccer field \u00b7 pool"
+      },
+      "crossStreet": {
+        "name": "South Daylight Avenue",
+        "distanceM": 66,
+        "osmWay": "way/780297514",
+        "tags": {
+          "highway": "residential",
+          "name": "South Daylight Avenue"
+        }
+      },
+      "namedPark": null,
+      "amenities": [
+        {
+          "name": null,
+          "distanceM": 9,
+          "osmWay": "way/1236753342",
+          "tags": {
+            "leisure": "pitch",
+            "sport": "soccer"
+          },
+          "label": "soccer field"
+        },
+        {
+          "name": null,
+          "distanceM": 26,
+          "osmWay": "way/1092448429",
+          "tags": {
+            "leisure": "swimming_pool"
+          },
+          "label": "pool"
+        }
+      ],
+      "skipped": [
+        {
+          "kind": "pitch",
+          "reason": "59m > 50m",
+          "label": "basketball court",
+          "name": null,
+          "distanceM": 59,
+          "osmWay": "way/1236508107",
+          "tags": {
+            "leisure": "pitch",
+            "sport": "basketball"
+          }
+        },
+        {
+          "kind": "pitch",
+          "reason": "sport='pickleball' unused",
+          "name": null,
+          "distanceM": 66,
+          "osmWay": "way/1236508108",
+          "tags": {
+            "leisure": "pitch",
+            "sport": "pickleball"
+          }
+        },
+        {
+          "kind": "pitch",
+          "reason": "sport='pickleball' unused",
+          "name": null,
+          "distanceM": 76,
+          "osmWay": "way/1236508109",
+          "tags": {
+            "leisure": "pitch",
+            "sport": "pickleball"
+          }
+        },
+        {
+          "kind": "pitch",
+          "reason": "sport='pickleball' unused",
+          "name": null,
+          "distanceM": 76,
+          "osmWay": "way/1236508110",
+          "tags": {
+            "leisure": "pitch",
+            "sport": "pickleball"
+          }
+        },
+        {
+          "kind": "pitch",
+          "reason": "sport='pickleball' unused",
+          "name": null,
+          "distanceM": 85,
+          "osmWay": "way/1236508111",
+          "tags": {
+            "leisure": "pitch",
+            "sport": "pickleball"
+          }
+        }
+      ]
+    },
+    {
+      "id": "osm-ce468cda510c",
+      "osmId": "way/742053934",
+      "lat": 34.01959,
+      "lon": -117.582958,
+      "primaryStreet": "East Riverside Drive",
+      "before": {
+        "name": "Playground \u00b7 East Riverside Drive",
+        "areaLabel": "Eastvale \u00b7 Creekside \u00b7 Creekside Park \u00b7 East Riverside Drive \u00b7 basketball court \u00b7 tennis court"
+      },
+      "after": {
+        "name": "Playground \u00b7 East Riverside Drive",
+        "areaLabel": "Eastvale \u00b7 Creekside \u00b7 Creekside Park \u00b7 East Riverside Drive \u00b7 basketball court \u00b7 tennis court"
+      },
+      "crossStreet": null,
+      "namedPark": {
+        "name": "Creekside Park",
+        "distanceM": 13,
+        "osmWay": "way/144175636",
+        "tags": {
+          "leisure": "park",
+          "name": "Creekside Park"
+        }
+      },
+      "amenities": [
+        {
+          "name": null,
+          "distanceM": 44,
+          "osmWay": "way/742053936",
+          "tags": {
+            "leisure": "pitch",
+            "sport": "basketball"
+          },
+          "label": "basketball court"
+        },
+        {
+          "name": null,
+          "distanceM": 44,
+          "osmWay": "way/742053937",
+          "tags": {
+            "leisure": "pitch",
+            "sport": "tennis",
+            "access": "yes"
+          },
+          "label": "tennis court"
+        }
+      ],
+      "skipped": [
+        {
+          "kind": "cross_street",
+          "reason": "nearest other road 120m > 100m",
+          "name": "Joshua Tree Street",
+          "distanceM": 120,
+          "osmWay": "way/7411921",
+          "tags": {
+            "highway": "residential",
+            "name": "Joshua Tree Street"
+          }
+        },
+        {
+          "kind": "pitch",
+          "reason": "sport='volleyball' unused",
+          "name": null,
+          "distanceM": 27,
+          "osmWay": "way/742053938",
+          "tags": {
+            "leisure": "pitch",
+            "sport": "volleyball",
+            "access": "yes"
+          }
+        }
+      ]
+    },
+    {
+      "id": "osm-b62c7747cc38",
+      "osmId": "way/885687617",
+      "lat": 33.987681,
+      "lon": -117.591273,
+      "primaryStreet": "East Stark Lane",
+      "before": {
+        "name": "Playground \u00b7 East Stark Lane & South Wayne Avenue",
+        "areaLabel": "Eastvale \u00b7 Ontario Ranch \u00b7 East Stark Lane & South Wayne Avenue \u00b7 basketball court"
+      },
+      "after": {
+        "name": "Playground \u00b7 East Stark Lane & South Wayne Avenue",
+        "areaLabel": "Eastvale \u00b7 Ontario Ranch \u00b7 East Stark Lane & South Wayne Avenue \u00b7 basketball court"
+      },
+      "crossStreet": {
+        "name": "South Wayne Avenue",
+        "distanceM": 33,
+        "osmWay": "way/723322795",
+        "tags": {
+          "highway": "residential",
+          "name": "South Wayne Avenue"
+        }
+      },
+      "namedPark": null,
+      "amenities": [
+        {
+          "name": null,
+          "distanceM": 12,
+          "osmWay": "way/885687610",
+          "tags": {
+            "leisure": "pitch",
+            "sport": "basketball"
+          },
+          "label": "basketball court"
+        }
+      ],
+      "skipped": [
+        {
+          "kind": "park",
+          "reason": "unnamed leisure=park",
+          "name": null,
+          "distanceM": 23,
+          "osmWay": "way/885687609",
+          "tags": {
+            "leisure": "park"
+          }
+        }
+      ]
+    },
+    {
+      "id": "osm-541bb7a54dce",
+      "osmId": "way/742353540",
+      "lat": 34.026625,
+      "lon": -117.592621,
+      "primaryStreet": "East Walnut Street",
+      "before": {
+        "name": "Playground \u00b7 East Walnut Street",
+        "areaLabel": "Eastvale \u00b7 Creekside \u00b7 Mountain View Park \u00b7 East Walnut Street"
+      },
+      "after": {
+        "name": "Playground \u00b7 East Walnut Street",
+        "areaLabel": "Eastvale \u00b7 Creekside \u00b7 Mountain View Park \u00b7 East Walnut Street"
+      },
+      "crossStreet": null,
+      "namedPark": {
+        "name": "Mountain View Park",
+        "distanceM": 11,
+        "osmWay": "way/742353539",
+        "tags": {
+          "leisure": "park",
+          "name": "Mountain View Park"
+        }
+      },
+      "amenities": [],
+      "skipped": [
+        {
+          "kind": "cross_street",
+          "reason": "nearest other road 117m > 100m",
+          "name": "Baker's Drive-Thru",
+          "distanceM": 117,
+          "osmWay": "way/742353588",
+          "tags": {
+            "highway": "service",
+            "name": "Baker's Drive-Thru"
+          }
+        }
+      ]
+    },
+    {
+      "id": "osm-86ddef7b1ef2",
+      "osmId": "way/885703949",
+      "lat": 33.998052,
+      "lon": -117.579832,
+      "primaryStreet": "Edison Avenue",
+      "before": {
+        "name": "Playground \u00b7 Edison Avenue",
+        "areaLabel": "Eastvale \u00b7 Ontario Ranch \u00b7 Edison Avenue \u00b7 pool"
+      },
+      "after": {
+        "name": "Playground \u00b7 Edison Avenue",
+        "areaLabel": "Eastvale \u00b7 Ontario Ranch \u00b7 Edison Avenue \u00b7 pool"
+      },
+      "crossStreet": null,
+      "namedPark": null,
+      "amenities": [
+        {
+          "name": null,
+          "distanceM": 21,
+          "osmWay": "way/885703948",
+          "tags": {
+            "leisure": "swimming_pool"
+          },
+          "label": "pool"
+        }
+      ],
+      "skipped": [
+        {
+          "kind": "cross_street",
+          "reason": "nearest other road 133m > 100m",
+          "name": "New Haven Drive",
+          "distanceM": 133,
+          "osmWay": "way/954498165",
+          "tags": {
+            "highway": "tertiary",
+            "name": "New Haven Drive"
+          }
+        },
+        {
+          "kind": "park",
+          "reason": "unnamed leisure=park",
+          "name": null,
+          "distanceM": 10,
+          "osmWay": "way/885703947",
+          "tags": {
+            "leisure": "park"
+          }
+        },
+        {
+          "kind": "park",
+          "reason": "unnamed leisure=park",
+          "name": null,
+          "distanceM": 161,
+          "osmWay": "way/1348804220",
+          "tags": {
+            "leisure": "park"
+          }
+        }
+      ]
+    },
+    {
+      "id": "osm-cbb7f29f8020",
+      "osmId": "way/885703940",
+      "lat": 34.00688,
+      "lon": -117.583297,
+      "primaryStreet": "Grower Avenue",
+      "before": {
+        "name": "Playground \u00b7 Grower Avenue & Dulisse Avenue",
+        "areaLabel": "Eastvale \u00b7 Ontario Ranch \u00b7 Grower Avenue & Dulisse Avenue"
+      },
+      "after": {
+        "name": "Playground \u00b7 Grower Avenue & Dulisse Avenue",
+        "areaLabel": "Eastvale \u00b7 Ontario Ranch \u00b7 Grower Avenue & Dulisse Avenue"
+      },
+      "crossStreet": {
+        "name": "Dulisse Avenue",
+        "distanceM": 55,
+        "osmWay": "way/453437273",
+        "tags": {
+          "highway": "residential",
+          "name": "Dulisse Avenue"
+        }
+      },
+      "namedPark": null,
+      "amenities": [],
+      "skipped": [
+        {
+          "kind": "park",
+          "reason": "unnamed leisure=park",
+          "name": null,
+          "distanceM": 23,
+          "osmWay": "way/885703935",
+          "tags": {
+            "leisure": "park"
+          }
+        },
+        {
+          "kind": "park",
+          "reason": "unnamed leisure=park",
+          "name": null,
+          "distanceM": 158,
+          "osmWay": "way/885703944",
+          "tags": {
+            "leisure": "park"
+          }
+        }
+      ]
+    },
+    {
+      "id": "osm-7b220c8fef65",
+      "osmId": "way/484459377",
+      "lat": 33.985403,
+      "lon": -117.551007,
+      "primaryStreet": "Homecoming Circle",
+      "before": {
+        "name": "Playground \u00b7 Homecoming Circle & Jamboree Drive",
+        "areaLabel": "Eastvale \u00b7 Homecoming Circle & Jamboree Drive"
+      },
+      "after": {
+        "name": "Playground \u00b7 Homecoming Circle & Jamboree Drive",
+        "areaLabel": "Eastvale \u00b7 Homecoming Circle & Jamboree Drive"
+      },
+      "crossStreet": {
+        "name": "Jamboree Drive",
+        "distanceM": 63,
+        "osmWay": "way/39470348",
+        "tags": {
+          "access": "private",
+          "highway": "residential",
+          "name": "Jamboree Drive"
+        }
+      },
+      "namedPark": null,
+      "amenities": [],
+      "skipped": [
+        {
+          "kind": "park",
+          "reason": "unnamed leisure=park",
+          "name": null,
+          "distanceM": 180,
+          "osmWay": "way/793152180",
+          "tags": {
+            "leisure": "park"
+          }
+        }
+      ]
+    },
+    {
+      "id": "osm-513fb2e48705",
+      "osmId": "way/1041256452",
+      "lat": 33.958238,
+      "lon": -117.612769,
+      "primaryStreet": "Homecoming Drive",
+      "before": {
+        "name": "Playground \u00b7 Homecoming Drive",
+        "areaLabel": "Eastvale \u00b7 The Preserve \u00b7 Homecoming Drive"
+      },
+      "after": {
+        "name": "Playground \u00b7 Homecoming Drive",
+        "areaLabel": "Eastvale \u00b7 The Preserve \u00b7 Homecoming Drive"
+      },
+      "crossStreet": null,
+      "namedPark": null,
+      "amenities": [],
+      "skipped": [
+        {
+          "kind": "cross_street",
+          "reason": "nearest other road 134m > 100m",
+          "name": "Market Street",
+          "distanceM": 134,
+          "osmWay": "way/724349552",
+          "tags": {
+            "highway": "tertiary",
+            "name": "Market Street"
+          }
+        },
+        {
+          "kind": "park",
+          "reason": "unnamed leisure=park",
+          "name": null,
+          "distanceM": 19,
+          "osmWay": "way/1041256451",
+          "tags": {
+            "leisure": "park"
+          }
+        }
+      ]
+    },
+    {
+      "id": "osm-97a180f9cb4d",
+      "osmId": "way/1512675301",
+      "lat": 33.954899,
+      "lon": -117.613155,
+      "primaryStreet": "Innovation Street",
+      "before": {
+        "name": "Playground \u00b7 Innovation Street & Trailblazer Avenue",
+        "areaLabel": "Eastvale \u00b7 The Preserve \u00b7 Innovation Street & Trailblazer Avenue \u00b7 basketball court"
+      },
+      "after": {
+        "name": "Playground \u00b7 Innovation Street & Trailblazer Avenue",
+        "areaLabel": "Eastvale \u00b7 The Preserve \u00b7 Innovation Street & Trailblazer Avenue \u00b7 basketball court"
+      },
+      "crossStreet": {
+        "name": "Trailblazer Avenue",
+        "distanceM": 25,
+        "osmWay": "way/1005409517",
+        "tags": {
+          "highway": "residential",
+          "name": "Trailblazer Avenue"
+        }
+      },
+      "namedPark": null,
+      "amenities": [
+        {
+          "name": null,
+          "distanceM": 6,
+          "osmWay": "way/1512675300",
+          "tags": {
+            "leisure": "pitch",
+            "sport": "basketball"
+          },
+          "label": "basketball court"
+        }
+      ],
+      "skipped": [
+        {
+          "kind": "park",
+          "reason": "unnamed leisure=park",
+          "name": null,
+          "distanceM": 78,
+          "osmWay": "way/1510588555",
+          "tags": {
+            "leisure": "park"
+          }
+        }
+      ]
+    },
+    {
+      "id": "osm-42d1e3af46c3",
+      "osmId": "way/349294192",
+      "lat": 33.981384,
+      "lon": -117.530311,
+      "primaryStreet": "Little Dipper Street",
+      "before": {
+        "name": "Playground \u00b7 Little Dipper Street & Polaris Court",
+        "areaLabel": "Eastvale \u00b7 Mira Loma \u00b7 Laramore Park and Arena \u00b7 Little Dipper Street & Polaris Court"
+      },
+      "after": {
+        "name": "Playground \u00b7 Little Dipper Street & Polaris Court",
+        "areaLabel": "Eastvale \u00b7 Mira Loma \u00b7 Laramore Park and Arena \u00b7 Little Dipper Street & Polaris Court"
+      },
+      "crossStreet": {
+        "name": "Polaris Court",
+        "distanceM": 30,
+        "osmWay": "way/7166969",
+        "tags": {
+          "highway": "residential",
+          "name": "Polaris Court"
+        }
+      },
+      "namedPark": {
+        "name": "Laramore Park and Arena",
+        "distanceM": 26,
+        "osmWay": "way/143494182",
+        "tags": {
+          "leisure": "park",
+          "name": "Laramore Park and Arena"
+        }
+      },
+      "amenities": [],
+      "skipped": []
+    },
+    {
+      "id": "osm-915a5c4f4665",
+      "osmId": "way/483529813",
+      "lat": 33.95825,
+      "lon": -117.59797,
+      "primaryStreet": "Logsdon Drive",
+      "before": {
+        "name": "Playground \u00b7 Logsdon Drive & Ibis Drive",
+        "areaLabel": "Eastvale \u00b7 Logsdon Drive & Ibis Drive \u00b7 basketball court \u00b7 pool"
+      },
+      "after": {
+        "name": "Playground \u00b7 Logsdon Drive & Ibis Drive",
+        "areaLabel": "Eastvale \u00b7 Logsdon Drive & Ibis Drive \u00b7 basketball court \u00b7 pool"
+      },
+      "crossStreet": {
+        "name": "Ibis Drive",
+        "distanceM": 23,
+        "osmWay": "way/105611419",
+        "tags": {
+          "highway": "residential",
+          "name": "Ibis Drive"
+        }
+      },
+      "namedPark": null,
+      "amenities": [
+        {
+          "name": null,
+          "distanceM": 18,
+          "osmWay": "way/483529812",
+          "tags": {
+            "leisure": "pitch",
+            "sport": "basketball"
+          },
+          "label": "basketball court"
+        },
+        {
+          "name": null,
+          "distanceM": 36,
+          "osmWay": "way/483529811",
+          "tags": {
+            "leisure": "sports_centre",
+            "sport": "swimming"
+          },
+          "label": "pool"
+        }
+      ],
+      "skipped": [
+        {
+          "kind": "park",
+          "reason": "unnamed leisure=park",
+          "name": null,
+          "distanceM": 219,
+          "osmWay": "way/1510798402",
+          "tags": {
+            "leisure": "park"
+          }
+        }
+      ]
+    },
+    {
+      "id": "osm-60b150ab1ae5",
+      "osmId": "way/483530689",
+      "lat": 33.955635,
+      "lon": -117.599516,
+      "primaryStreet": "Monet Drive",
+      "before": {
+        "name": "Playground \u00b7 Monet Drive & Rondo Drive",
+        "areaLabel": "Eastvale \u00b7 Monet Drive & Rondo Drive"
+      },
+      "after": {
+        "name": "Playground \u00b7 Monet Drive & Rondo Drive",
+        "areaLabel": "Eastvale \u00b7 Monet Drive & Rondo Drive"
+      },
+      "crossStreet": {
+        "name": "Rondo Drive",
+        "distanceM": 23,
+        "osmWay": "way/105611421",
+        "tags": {
+          "highway": "residential",
+          "name": "Rondo Drive"
+        }
+      },
+      "namedPark": null,
+      "amenities": [],
+      "skipped": [
+        {
+          "kind": "park",
+          "reason": "unnamed leisure=park",
+          "name": null,
+          "distanceM": 18,
+          "osmWay": "way/293378833",
+          "tags": {
+            "leisure": "park"
+          }
+        }
+      ]
+    },
+    {
+      "id": "osm-90a53e0a0057",
+      "osmId": "way/885687600",
+      "lat": 33.988824,
+      "lon": -117.583473,
+      "primaryStreet": "Pastime Street",
+      "before": {
+        "name": "Playground \u00b7 Pastime Street & Garden Gate Lane",
+        "areaLabel": "Eastvale \u00b7 Ontario Ranch \u00b7 Pastime Street & Garden Gate Lane"
+      },
+      "after": {
+        "name": "Playground \u00b7 Pastime Street & Garden Gate Lane",
+        "areaLabel": "Eastvale \u00b7 Ontario Ranch \u00b7 Pastime Street & Garden Gate Lane"
+      },
+      "crossStreet": {
+        "name": "Garden Gate Lane",
+        "distanceM": 59,
+        "osmWay": "way/1023909005",
+        "tags": {
+          "highway": "residential",
+          "name": "Garden Gate Lane"
+        }
+      },
+      "namedPark": null,
+      "amenities": [],
+      "skipped": [
+        {
+          "kind": "park",
+          "reason": "unnamed leisure=park",
+          "name": null,
+          "distanceM": 212,
+          "osmWay": "way/885687590",
+          "tags": {
+            "leisure": "park"
+          }
+        },
+        {
+          "kind": "park",
+          "reason": "unnamed leisure=park",
+          "name": null,
+          "distanceM": 27,
+          "osmWay": "way/885687594",
+          "tags": {
+            "leisure": "park"
+          }
+        }
+      ]
+    },
+    {
+      "id": "osm-ec69754cebef",
+      "osmId": "way/360601741",
+      "lat": 33.986321,
+      "lon": -117.532851,
+      "primaryStreet": "Peace Court",
+      "before": {
+        "name": "Playground \u00b7 Peace Court & Trail Canyon Drive",
+        "areaLabel": "Eastvale \u00b7 Mira Loma \u00b7 Wineville Park \u00b7 Peace Court & Trail Canyon Drive"
+      },
+      "after": {
+        "name": "Playground \u00b7 Peace Court & Trail Canyon Drive",
+        "areaLabel": "Eastvale \u00b7 Mira Loma \u00b7 Wineville Park \u00b7 Peace Court & Trail Canyon Drive"
+      },
+      "crossStreet": {
+        "name": "Trail Canyon Drive",
+        "distanceM": 50,
+        "osmWay": "way/605436569",
+        "tags": {
+          "highway": "tertiary",
+          "name": "Trail Canyon Drive"
+        }
+      },
+      "namedPark": {
+        "name": "Wineville Park",
+        "distanceM": 28,
+        "osmWay": "way/143494180",
+        "tags": {
+          "leisure": "park",
+          "name": "Wineville Park"
+        }
+      },
+      "amenities": [],
+      "skipped": []
+    },
+    {
+      "id": "osm-3e665535170d",
+      "osmId": "way/885687587",
+      "lat": 33.984629,
+      "lon": -117.582634,
+      "primaryStreet": "Perennial Drive",
+      "before": {
+        "name": "Playground \u00b7 Perennial Drive & Swallowtale Lane",
+        "areaLabel": "Eastvale \u00b7 Ontario Ranch \u00b7 Perennial Drive & Swallowtale Lane"
+      },
+      "after": {
+        "name": "Playground \u00b7 Perennial Drive & Swallowtale Lane",
+        "areaLabel": "Eastvale \u00b7 Ontario Ranch \u00b7 Perennial Drive & Swallowtale Lane"
+      },
+      "crossStreet": {
+        "name": "Swallowtale Lane",
+        "distanceM": 35,
+        "osmWay": "way/621347513",
+        "tags": {
+          "highway": "residential",
+          "name": "Swallowtale Lane"
+        }
+      },
+      "namedPark": null,
+      "amenities": [],
+      "skipped": [
+        {
+          "kind": "park",
+          "reason": "unnamed leisure=park",
+          "name": null,
+          "distanceM": 25,
+          "osmWay": "way/885687569",
+          "tags": {
+            "leisure": "park"
+          }
+        }
+      ]
+    },
+    {
+      "id": "osm-72a61556a204",
+      "osmId": "way/885687633",
+      "lat": 33.985475,
+      "lon": -117.590337,
+      "primaryStreet": "Rosemary Way",
+      "before": {
+        "name": "Playground \u00b7 Rosemary Way & Raspberry Way",
+        "areaLabel": "Eastvale \u00b7 Ontario Ranch \u00b7 Rosemary Way & Raspberry Way"
+      },
+      "after": {
+        "name": "Playground \u00b7 Rosemary Way & Raspberry Way",
+        "areaLabel": "Eastvale \u00b7 Ontario Ranch \u00b7 Rosemary Way & Raspberry Way"
+      },
+      "crossStreet": {
+        "name": "Raspberry Way",
+        "distanceM": 39,
+        "osmWay": "way/621347530",
+        "tags": {
+          "highway": "residential",
+          "name": "Raspberry Way"
+        }
+      },
+      "namedPark": null,
+      "amenities": [],
+      "skipped": [
+        {
+          "kind": "park",
+          "reason": "unnamed leisure=park",
+          "name": null,
+          "distanceM": 142,
+          "osmWay": "way/885687625",
+          "tags": {
+            "leisure": "park"
+          }
+        },
+        {
+          "kind": "park",
+          "reason": "unnamed leisure=park",
+          "name": null,
+          "distanceM": 22,
+          "osmWay": "way/885687629",
+          "tags": {
+            "leisure": "park"
+          }
+        }
+      ]
+    },
+    {
+      "id": "osm-d7c58e26f2d7",
+      "osmId": "way/630746314",
+      "lat": 34.044618,
+      "lon": -117.501104,
+      "primaryStreet": "Shadow Drive",
+      "before": {
+        "name": "Playground \u00b7 Shadow Drive & Rancherias Drive",
+        "areaLabel": "Eastvale \u00b7 Southridge Village \u00b7 Chaparral Park \u00b7 Shadow Drive & Rancherias Drive \u00b7 baseball field"
+      },
+      "after": {
+        "name": "Playground \u00b7 Shadow Drive & Rancherias Drive",
+        "areaLabel": "Eastvale \u00b7 Southridge Village \u00b7 Chaparral Park \u00b7 Shadow Drive & Rancherias Drive \u00b7 baseball field"
+      },
+      "crossStreet": {
+        "name": "Rancherias Drive",
+        "distanceM": 67,
+        "osmWay": "way/7442679",
+        "tags": {
+          "highway": "residential",
+          "name": "Rancherias Drive"
+        }
+      },
+      "namedPark": {
+        "name": "Chaparral Park",
+        "distanceM": 7,
+        "osmWay": "way/143791219",
+        "tags": {
+          "leisure": "park",
+          "name": "Chaparral Park"
+        }
+      },
+      "amenities": [
+        {
+          "name": null,
+          "distanceM": 27,
+          "osmWay": "way/134221167",
+          "tags": {
+            "leisure": "pitch",
+            "sport": "baseball"
+          },
+          "label": "baseball field"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "id": "osm-394030a61c5e",
+      "osmId": "way/1510798405",
+      "lat": 33.958703,
+      "lon": -117.596286,
+      "primaryStreet": "Village Drive",
+      "before": {
+        "name": "Playground \u00b7 Village Drive & Soleil Drive",
+        "areaLabel": "Eastvale \u00b7 Village Drive & Soleil Drive"
+      },
+      "after": {
+        "name": "Playground \u00b7 Village Drive & Soleil Drive",
+        "areaLabel": "Eastvale \u00b7 Village Drive & Soleil Drive"
+      },
+      "crossStreet": {
+        "name": "Soleil Drive",
+        "distanceM": 34,
+        "osmWay": "way/105611391",
+        "tags": {
+          "highway": "residential",
+          "name": "Soleil Drive"
+        }
+      },
+      "namedPark": null,
+      "amenities": [],
+      "skipped": [
+        {
+          "kind": "park",
+          "reason": "unnamed leisure=park",
+          "name": null,
+          "distanceM": 59,
+          "osmWay": "way/1510798402",
+          "tags": {
+            "leisure": "park"
+          }
+        },
+        {
+          "kind": "pool",
+          "reason": "117m > 70m",
+          "label": "pool",
+          "name": null,
+          "distanceM": 117,
+          "osmWay": "way/483529811",
+          "tags": {
+            "leisure": "sports_centre",
+            "sport": "swimming"
+          }
+        },
+        {
+          "kind": "pitch",
+          "reason": "150m > 50m",
+          "label": "basketball court",
+          "name": null,
+          "distanceM": 150,
+          "osmWay": "way/483529812",
+          "tags": {
+            "leisure": "pitch",
+            "sport": "basketball"
+          }
+        }
+      ]
+    },
+    {
+      "id": "osm-321499c9405a",
+      "osmId": "way/605933048",
+      "lat": 33.991355,
+      "lon": -117.541498,
+      "primaryStreet": "Wineville Avenue",
+      "before": {
+        "name": "Playground \u00b7 Wineville Avenue & Elba Drive",
+        "areaLabel": "Eastvale \u00b7 Mira Loma \u00b7 Vernola Family Park \u00b7 Wineville Avenue & Elba Drive"
+      },
+      "after": {
+        "name": "Playground \u00b7 Wineville Avenue & Elba Drive",
+        "areaLabel": "Eastvale \u00b7 Mira Loma \u00b7 Vernola Family Park \u00b7 Wineville Avenue & Elba Drive"
+      },
+      "crossStreet": {
+        "name": "Elba Drive",
+        "distanceM": 85,
+        "osmWay": "way/7091569",
+        "tags": {
+          "highway": "residential",
+          "name": "Elba Drive"
+        }
+      },
+      "namedPark": {
+        "name": "Vernola Family Park",
+        "distanceM": 54,
+        "osmWay": "way/143494313",
+        "tags": {
+          "leisure": "park",
+          "name": "Vernola Family Park"
+        }
+      },
+      "amenities": [],
+      "skipped": [
+        {
+          "kind": "pitch",
+          "reason": "109m > 50m",
+          "label": "baseball field",
+          "name": null,
+          "distanceM": 109,
+          "osmWay": "way/605763167",
+          "tags": {
+            "leisure": "pitch",
+            "sport": "baseball"
+          }
+        },
+        {
+          "kind": "pitch",
+          "reason": "65m > 50m",
+          "label": "baseball field",
+          "name": null,
+          "distanceM": 65,
+          "osmWay": "way/605763168",
+          "tags": {
+            "leisure": "pitch",
+            "sport": "baseball"
+          }
+        },
+        {
+          "kind": "pitch",
+          "reason": "97m > 50m",
+          "label": "baseball field",
+          "name": null,
+          "distanceM": 97,
+          "osmWay": "way/605763169",
+          "tags": {
+            "leisure": "pitch",
+            "sport": "baseball"
+          }
+        },
+        {
+          "kind": "pitch",
+          "reason": "57m > 50m",
+          "label": "basketball court",
+          "name": null,
+          "distanceM": 57,
+          "osmWay": "way/605763170",
+          "tags": {
+            "leisure": "pitch",
+            "sport": "basketball"
+          }
+        }
+      ]
+    },
+    {
+      "id": "osm-a2c8a526baa2",
+      "osmId": "way/1559432971",
+      "lat": 34.029588,
+      "lon": -117.510987,
+      "primaryStreet": "Wysocki Lane",
+      "before": {
+        "name": "Playground \u00b7 Wysocki Lane & Cabernet Drive",
+        "areaLabel": "Eastvale \u00b7 Glen Avon \u00b7 Rancho Mira Loma Park \u00b7 Wysocki Lane & Cabernet Drive \u00b7 basketball court"
+      },
+      "after": {
+        "name": "Playground \u00b7 Wysocki Lane & Cabernet Drive",
+        "areaLabel": "Eastvale \u00b7 Glen Avon \u00b7 Rancho Mira Loma Park \u00b7 Wysocki Lane & Cabernet Drive \u00b7 basketball court"
+      },
+      "crossStreet": {
+        "name": "Cabernet Drive",
+        "distanceM": 83,
+        "osmWay": "way/7101445",
+        "tags": {
+          "highway": "residential",
+          "name": "Cabernet Drive"
+        }
+      },
+      "namedPark": {
+        "name": "Rancho Mira Loma Park",
+        "distanceM": 38,
+        "osmWay": "way/44486188",
+        "tags": {
+          "leisure": "park",
+          "name": "Rancho Mira Loma Park"
+        }
+      },
+      "amenities": [
+        {
+          "name": null,
+          "distanceM": 32,
+          "osmWay": "way/1559432972",
+          "tags": {
+            "leisure": "pitch",
+            "sport": "basketball"
+          },
+          "label": "basketball court"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "id": "osm-9ce724601a9d",
+      "osmId": "way/199290923",
+      "lat": 33.912866,
+      "lon": -117.491182,
+      "primaryStreet": "Cossentine Court",
+      "before": {
+        "name": "Playground \u00b7 Cossentine Court & Stream Valley Lane",
+        "areaLabel": "Norco \u00b7 La Sierra \u00b7 Cossentine Court & Stream Valley Lane \u00b7 basketball court"
+      },
+      "after": {
+        "name": "Playground \u00b7 Cossentine Court & Stream Valley Lane",
+        "areaLabel": "Norco \u00b7 La Sierra \u00b7 Cossentine Court & Stream Valley Lane \u00b7 basketball court"
+      },
+      "crossStreet": {
+        "name": "Stream Valley Lane",
+        "distanceM": 24,
+        "osmWay": "way/142507916",
+        "tags": {
+          "access": "private",
+          "highway": "residential",
+          "name": "Stream Valley Lane"
+        }
+      },
+      "namedPark": null,
+      "amenities": [
+        {
+          "name": null,
+          "distanceM": 20,
+          "osmWay": "way/199290919",
+          "tags": {
+            "leisure": "pitch",
+            "sport": "basketball"
+          },
+          "label": "basketball court"
+        }
+      ],
+      "skipped": [
+        {
+          "kind": "park",
+          "reason": "unnamed leisure=park",
+          "name": null,
+          "distanceM": 79,
+          "osmWay": "way/199290894",
+          "tags": {
+            "leisure": "park"
+          }
+        },
+        {
+          "kind": "pitch",
+          "reason": "sport='beachvolleyball' unused",
+          "name": null,
+          "distanceM": 47,
+          "osmWay": "way/199290914",
+          "tags": {
+            "leisure": "pitch",
+            "sport": "beachvolleyball"
+          }
+        }
+      ]
+    },
+    {
+      "id": "osm-7923e1450e07",
+      "osmId": "way/665996252",
+      "lat": 33.905611,
+      "lon": -117.489163,
+      "primaryStreet": "Gardenridge Court",
+      "before": {
+        "name": "Playground \u00b7 Gardenridge Court & Trailrun Court",
+        "areaLabel": "Norco \u00b7 La Sierra \u00b7 Gardenridge Court & Trailrun Court"
+      },
+      "after": {
+        "name": "Playground \u00b7 Gardenridge Court & Trailrun Court",
+        "areaLabel": "Norco \u00b7 La Sierra \u00b7 Gardenridge Court & Trailrun Court"
+      },
+      "crossStreet": {
+        "name": "Trailrun Court",
+        "distanceM": 50,
+        "osmWay": "way/58031998",
+        "tags": {
+          "access": "private",
+          "highway": "residential",
+          "name": "Trailrun Court"
+        }
+      },
+      "namedPark": null,
+      "amenities": [],
+      "skipped": [
+        {
+          "kind": "park",
+          "reason": "unnamed leisure=park",
+          "name": null,
+          "distanceM": 126,
+          "osmWay": "way/665996262",
+          "tags": {
+            "leisure": "park",
+            "access": "private"
+          }
+        },
+        {
+          "kind": "park",
+          "reason": "unnamed leisure=park",
+          "name": null,
+          "distanceM": 231,
+          "osmWay": "way/1132107267",
+          "tags": {
+            "leisure": "park"
+          }
+        },
+        {
+          "kind": "pitch",
+          "reason": "54m > 50m",
+          "label": "basketball court",
+          "name": null,
+          "distanceM": 54,
+          "osmWay": "way/665996250",
+          "tags": {
+            "leisure": "pitch",
+            "sport": "basketball"
+          }
+        }
+      ]
+    },
+    {
+      "id": "osm-78c220f1e30b",
+      "osmId": "way/199582275",
+      "lat": 33.926948,
+      "lon": -117.491149,
+      "primaryStreet": "Gramercy Place",
+      "before": {
+        "name": "Playground \u00b7 Gramercy Place",
+        "areaLabel": "Norco \u00b7 La Sierra Acres \u00b7 Gramercy Place \u00b7 baseball field"
+      },
+      "after": {
+        "name": "Playground \u00b7 Gramercy Place",
+        "areaLabel": "Norco \u00b7 La Sierra Acres \u00b7 Gramercy Place \u00b7 baseball field"
+      },
+      "crossStreet": null,
+      "namedPark": null,
+      "amenities": [
+        {
+          "name": null,
+          "distanceM": 39,
+          "osmWay": "way/199582230",
+          "tags": {
+            "leisure": "pitch",
+            "sport": "baseball"
+          },
+          "label": "baseball field"
+        }
+      ],
+      "skipped": [
+        {
+          "kind": "cross_street",
+          "reason": "nearest other road 131m > 100m",
+          "name": "Mitchell Avenue",
+          "distanceM": 131,
+          "osmWay": "way/1381590244",
+          "tags": {
+            "highway": "residential",
+            "name": "Mitchell Avenue"
+          }
+        },
+        {
+          "kind": "park",
+          "reason": "124m > 80m",
+          "name": "La Sierra Park",
+          "distanceM": 124,
+          "osmWay": "way/44486258",
+          "tags": {
+            "leisure": "park",
+            "access": "yes",
+            "name": "La Sierra Park"
+          }
+        },
+        {
+          "kind": "pitch",
+          "reason": "125m > 50m",
+          "label": "baseball field",
+          "name": null,
+          "distanceM": 125,
+          "osmWay": "way/199582227",
+          "tags": {
+            "leisure": "pitch",
+            "sport": "baseball"
+          }
+        }
+      ]
+    },
+    {
+      "id": "osm-929e43794aad",
+      "osmId": "way/641120118",
+      "lat": 33.893779,
+      "lon": -117.514437,
+      "primaryStreet": "Hamilton Drive",
+      "before": {
+        "name": "Playground \u00b7 Hamilton Drive",
+        "areaLabel": "Norco \u00b7 Hamilton Drive"
+      },
+      "after": {
+        "name": "Playground \u00b7 Hamilton Drive",
+        "areaLabel": "Norco \u00b7 Hamilton Drive"
+      },
+      "crossStreet": null,
+      "namedPark": null,
+      "amenities": [],
+      "skipped": [
+        {
+          "kind": "cross_street",
+          "reason": "nearest other road 110m > 100m",
+          "name": "Hancock Circle",
+          "distanceM": 110,
+          "osmWay": "way/7328809",
+          "tags": {
+            "highway": "residential",
+            "name": "Hancock Circle"
+          }
+        },
+        {
+          "kind": "pitch",
+          "reason": "sport=None unused",
+          "name": null,
+          "distanceM": 19,
+          "osmWay": "way/641120120",
+          "tags": {
+            "leisure": "pitch"
+          }
+        }
+      ]
+    },
+    {
+      "id": "osm-01b4b53418d7",
+      "osmId": "way/1235874886",
+      "lat": 33.892446,
+      "lon": -117.571711,
+      "primaryStreet": "Harrington Street",
+      "before": {
+        "name": "Playground \u00b7 Harrington Street & Savi Drive",
+        "areaLabel": "Norco \u00b7 Harrington Street & Savi Drive"
+      },
+      "after": {
+        "name": "Playground \u00b7 Harrington Street & Savi Drive",
+        "areaLabel": "Norco \u00b7 Harrington Street & Savi Drive"
+      },
+      "crossStreet": {
+        "name": "Savi Drive",
+        "distanceM": 54,
+        "osmWay": "way/731022848",
+        "tags": {
+          "access": "private",
+          "highway": "residential",
+          "name": "Savi Drive"
+        }
+      },
+      "namedPark": null,
+      "amenities": [],
+      "skipped": [
+        {
+          "kind": "park",
+          "reason": "unnamed leisure=park",
+          "name": null,
+          "distanceM": 1,
+          "osmWay": "way/1235874887",
+          "tags": {
+            "leisure": "park"
+          }
+        }
+      ]
+    },
+    {
+      "id": "osm-c135d6c86f02",
+      "osmId": "way/1354331827",
+      "lat": 33.932441,
+      "lon": -117.480361,
+      "primaryStreet": "Jones Avenue",
+      "before": {
+        "name": "Playground \u00b7 Jones Avenue & Keller Avenue",
+        "areaLabel": "Norco \u00b7 La Sierra Acres \u00b7 Jones Avenue & Keller Avenue \u00b7 basketball court"
+      },
+      "after": {
+        "name": "Playground \u00b7 Jones Avenue & Keller Avenue",
+        "areaLabel": "Norco \u00b7 La Sierra Acres \u00b7 Jones Avenue & Keller Avenue \u00b7 basketball court"
+      },
+      "crossStreet": {
+        "name": "Keller Avenue",
+        "distanceM": 80,
+        "osmWay": "way/1095793538",
+        "tags": {
+          "highway": "residential",
+          "name": "Keller Avenue"
+        }
+      },
+      "namedPark": null,
+      "amenities": [
+        {
+          "name": null,
+          "distanceM": 12,
+          "osmWay": "way/1354331824",
+          "tags": {
+            "leisure": "pitch",
+            "sport": "basketball"
+          },
+          "label": "basketball court"
+        }
+      ],
+      "skipped": [
+        {
+          "kind": "pitch",
+          "reason": "sport='four_square' unused",
+          "name": null,
+          "distanceM": 34,
+          "osmWay": "way/1354331825",
+          "tags": {
+            "leisure": "pitch",
+            "sport": "four_square"
+          }
+        },
+        {
+          "kind": "pitch",
+          "reason": "sport='four_square' unused",
+          "name": null,
+          "distanceM": 39,
+          "osmWay": "way/1354331826",
+          "tags": {
+            "leisure": "pitch",
+            "sport": "four_square"
+          }
+        }
+      ]
+    },
+    {
+      "id": "osm-8cf0b82a77b7",
+      "osmId": "way/1180559353",
+      "lat": 33.880673,
+      "lon": -117.488086,
+      "primaryStreet": "Lakepointe Drive",
+      "before": {
+        "name": "Playground \u00b7 Lakepointe Drive",
+        "areaLabel": "Norco \u00b7 La Sierra South \u00b7 Sunset Park \u00b7 Lakepointe Drive \u00b7 basketball court"
+      },
+      "after": {
+        "name": "Playground \u00b7 Lakepointe Drive",
+        "areaLabel": "Norco \u00b7 La Sierra South \u00b7 Sunset Park \u00b7 Lakepointe Drive \u00b7 basketball court"
+      },
+      "crossStreet": null,
+      "namedPark": {
+        "name": "Sunset Park",
+        "distanceM": 23,
+        "osmWay": "way/1180559352",
+        "tags": {
+          "leisure": "park",
+          "access": "private",
+          "name": "Sunset Park"
+        }
+      },
+      "amenities": [
+        {
+          "name": null,
+          "distanceM": 17,
+          "osmWay": "way/1180559354",
+          "tags": {
+            "leisure": "pitch",
+            "sport": "basketball"
+          },
+          "label": "basketball court"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "id": "osm-512a0e790608",
+      "osmId": "way/902262005",
+      "lat": 33.926213,
+      "lon": -117.665047,
+      "primaryStreet": "Mystic Canyon Drive",
+      "before": {
+        "name": "Playground \u00b7 Mystic Canyon Drive & Via la Cresta",
+        "areaLabel": "Norco \u00b7 Mystic Canyon Park \u00b7 Mystic Canyon Drive & Via la Cresta \u00b7 basketball court"
+      },
+      "after": {
+        "name": "Playground \u00b7 Mystic Canyon Drive & Via la Cresta",
+        "areaLabel": "Norco \u00b7 Mystic Canyon Park \u00b7 Mystic Canyon Drive & Via la Cresta \u00b7 basketball court"
+      },
+      "crossStreet": {
+        "name": "Via la Cresta",
+        "distanceM": 76,
+        "osmWay": "way/7349078",
+        "tags": {
+          "highway": "residential",
+          "name": "Via la Cresta"
+        }
+      },
+      "namedPark": {
+        "name": "Mystic Canyon Park",
+        "distanceM": 24,
+        "osmWay": "way/474675653",
+        "tags": {
+          "leisure": "park",
+          "name": "Mystic Canyon Park"
+        }
+      },
+      "amenities": [
+        {
+          "name": null,
+          "distanceM": 22,
+          "osmWay": "way/902262003",
+          "tags": {
+            "leisure": "pitch",
+            "sport": "basketball"
+          },
+          "label": "basketball court"
+        }
+      ],
+      "skipped": [
+        {
+          "kind": "swimming_pool",
+          "reason": "access=private",
+          "name": null,
+          "distanceM": 79,
+          "osmWay": "way/1221348724",
+          "tags": {
+            "leisure": "swimming_pool",
+            "access": "private"
+          }
+        },
+        {
+          "kind": "swimming_pool",
+          "reason": "access=private",
+          "name": null,
+          "distanceM": 90,
+          "osmWay": "way/1221348725",
+          "tags": {
+            "leisure": "swimming_pool",
+            "access": "private"
+          }
+        }
+      ]
+    },
+    {
+      "id": "osm-ab3c0c80b7f6",
+      "osmId": "way/199582284",
+      "lat": 33.924723,
+      "lon": -117.488903,
+      "primaryStreet": "Norwood Avenue",
+      "before": {
+        "name": "Playground \u00b7 Norwood Avenue & Mitchell Avenue",
+        "areaLabel": "Norco \u00b7 La Sierra Acres \u00b7 La Sierra Park \u00b7 Norwood Avenue & Mitchell Avenue"
+      },
+      "after": {
+        "name": "Playground \u00b7 Norwood Avenue & Mitchell Avenue",
+        "areaLabel": "Norco \u00b7 La Sierra Acres \u00b7 La Sierra Park \u00b7 Norwood Avenue & Mitchell Avenue"
+      },
+      "crossStreet": {
+        "name": "Mitchell Avenue",
+        "distanceM": 45,
+        "osmWay": "way/1381590244",
+        "tags": {
+          "highway": "residential",
+          "name": "Mitchell Avenue"
+        }
+      },
+      "namedPark": {
+        "name": "La Sierra Park",
+        "distanceM": 35,
+        "osmWay": "way/44486258",
+        "tags": {
+          "leisure": "park",
+          "access": "yes",
+          "name": "La Sierra Park"
+        }
+      },
+      "amenities": [],
+      "skipped": [
+        {
+          "kind": "pitch",
+          "reason": "137m > 50m",
+          "label": "baseball field",
+          "name": null,
+          "distanceM": 137,
+          "osmWay": "way/199582227",
+          "tags": {
+            "leisure": "pitch",
+            "sport": "baseball"
+          }
+        },
+        {
+          "kind": "pitch",
+          "reason": "52m > 50m",
+          "label": "baseball field",
+          "name": null,
+          "distanceM": 52,
+          "osmWay": "way/199582231",
+          "tags": {
+            "leisure": "pitch",
+            "sport": "baseball"
+          }
+        }
+      ]
+    },
+    {
+      "id": "osm-6575be112efc",
+      "osmId": "way/1128102484",
+      "lat": 33.91609,
+      "lon": -117.489418,
+      "primaryStreet": "Parkscape Drive",
+      "before": {
+        "name": "Playground \u00b7 Parkscape Drive & Creekpoint Court",
+        "areaLabel": "Norco \u00b7 La Sierra \u00b7 Parkscape Drive & Creekpoint Court \u00b7 basketball court"
+      },
+      "after": {
+        "name": "Playground \u00b7 Parkscape Drive & Creekpoint Court",
+        "areaLabel": "Norco \u00b7 La Sierra \u00b7 Parkscape Drive & Creekpoint Court \u00b7 basketball court"
+      },
+      "crossStreet": {
+        "name": "Creekpoint Court",
+        "distanceM": 20,
+        "osmWay": "way/58102605",
+        "tags": {
+          "access": "private",
+          "highway": "residential",
+          "name": "Creekpoint Court"
+        }
+      },
+      "namedPark": null,
+      "amenities": [
+        {
+          "name": null,
+          "distanceM": 13,
+          "osmWay": "way/693785124",
+          "tags": {
+            "leisure": "pitch",
+            "sport": "basketball"
+          },
+          "label": "basketball court"
+        }
+      ],
+      "skipped": [
+        {
+          "kind": "pool",
+          "reason": "105m > 70m",
+          "label": "pool",
+          "name": null,
+          "distanceM": 105,
+          "osmWay": "way/693785123",
+          "tags": {
+            "leisure": "swimming_pool"
+          }
+        }
+      ]
+    },
+    {
+      "id": "osm-851610362dee",
+      "osmId": "way/199564065",
+      "lat": 33.916145,
+      "lon": -117.496263,
+      "primaryStreet": "Pierce Street",
+      "before": {
+        "name": "Playground \u00b7 Pierce Street",
+        "areaLabel": "Norco \u00b7 La Sierra \u00b7 Pierce Street"
+      },
+      "after": {
+        "name": "Playground \u00b7 Pierce Street",
+        "areaLabel": "Norco \u00b7 La Sierra \u00b7 Pierce Street"
+      },
+      "crossStreet": null,
+      "namedPark": null,
+      "amenities": [],
+      "skipped": [
+        {
+          "kind": "cross_street",
+          "reason": "nearest other road 150m > 100m",
+          "name": "Tulsa Avenue",
+          "distanceM": 150,
+          "osmWay": "way/7096356",
+          "tags": {
+            "highway": "residential",
+            "name": "Tulsa Avenue"
+          }
+        },
+        {
+          "kind": "pitch",
+          "reason": "access=private",
+          "name": "Ball Field",
+          "distanceM": 110,
+          "osmWay": "way/199562409",
+          "tags": {
+            "leisure": "pitch",
+            "sport": "baseball",
+            "access": "private",
+            "name": "Ball Field"
+          }
+        },
+        {
+          "kind": "pitch",
+          "reason": "sport='handball' unused",
+          "name": null,
+          "distanceM": 150,
+          "osmWay": "way/1285755722",
+          "tags": {
+            "leisure": "pitch",
+            "sport": "handball"
+          }
+        },
+        {
+          "kind": "pitch",
+          "reason": "access=private",
+          "name": null,
+          "distanceM": 134,
+          "osmWay": "way/1285755739",
+          "tags": {
+            "leisure": "pitch",
+            "sport": "gaga",
+            "access": "private"
+          }
+        },
+        {
+          "kind": "pitch",
+          "reason": "access=private",
+          "name": null,
+          "distanceM": 190,
+          "osmWay": "way/1285756213",
+          "tags": {
+            "leisure": "pitch",
+            "sport": "basketball",
+            "access": "private"
+          }
+        },
+        {
+          "kind": "pitch",
+          "reason": "97m > 50m",
+          "label": "baseball field",
+          "name": null,
+          "distanceM": 97,
+          "osmWay": "way/1366277722",
+          "tags": {
+            "leisure": "pitch",
+            "sport": "baseball"
+          }
+        }
+      ]
+    },
+    {
+      "id": "osm-cc2c56be7ae4",
+      "osmId": "way/202503674",
+      "lat": 33.903661,
+      "lon": -117.485252,
+      "primaryStreet": "Rancho Loma Drive",
+      "before": {
+        "name": "Playground \u00b7 Rancho Loma Drive",
+        "areaLabel": "Norco \u00b7 La Sierra \u00b7 Rancho Loma Park \u00b7 Rancho Loma Drive"
+      },
+      "after": {
+        "name": "Playground \u00b7 Rancho Loma Drive",
+        "areaLabel": "Norco \u00b7 La Sierra \u00b7 Rancho Loma Park \u00b7 Rancho Loma Drive"
+      },
+      "crossStreet": null,
+      "namedPark": {
+        "name": "Rancho Loma Park",
+        "distanceM": 24,
+        "osmWay": "way/79473653",
+        "tags": {
+          "leisure": "park",
+          "access": "yes",
+          "name": "Rancho Loma Park"
+        }
+      },
+      "amenities": [],
+      "skipped": [
+        {
+          "kind": "cross_street",
+          "reason": "nearest other road 151m > 100m",
+          "name": "Golden Avenue",
+          "distanceM": 151,
+          "osmWay": "way/7234259",
+          "tags": {
+            "highway": "tertiary",
+            "name": "Golden Avenue"
+          }
+        },
+        {
+          "kind": "pitch",
+          "reason": "sport='beachvolleyball' unused",
+          "name": null,
+          "distanceM": 36,
+          "osmWay": "way/202503668",
+          "tags": {
+            "leisure": "pitch",
+            "sport": "beachvolleyball"
+          }
+        },
+        {
+          "kind": "pitch",
+          "reason": "58m > 50m",
+          "label": "basketball court",
+          "name": null,
+          "distanceM": 58,
+          "osmWay": "way/202503671",
+          "tags": {
+            "leisure": "pitch",
+            "sport": "basketball"
+          }
+        }
+      ]
+    },
+    {
+      "id": "osm-761ad04487b5",
+      "osmId": "way/348362053",
+      "lat": 33.880466,
+      "lon": -117.510048,
+      "primaryStreet": "Snowdrift Drive",
+      "before": {
+        "name": "Playground \u00b7 Snowdrift Drive & Winterpark Way",
+        "areaLabel": "Norco \u00b7 Snowdrift Drive & Winterpark Way \u00b7 basketball court"
+      },
+      "after": {
+        "name": "Playground \u00b7 Snowdrift Drive & Winterpark Way",
+        "areaLabel": "Norco \u00b7 Snowdrift Drive & Winterpark Way \u00b7 basketball court"
+      },
+      "crossStreet": {
+        "name": "Winterpark Way",
+        "distanceM": 19,
+        "osmWay": "way/7223911",
+        "tags": {
+          "highway": "residential",
+          "name": "Winterpark Way"
+        }
+      },
+      "namedPark": null,
+      "amenities": [
+        {
+          "name": null,
+          "distanceM": 32,
+          "osmWay": "way/348362052",
+          "tags": {
+            "leisure": "pitch",
+            "sport": "basketball"
+          },
+          "label": "basketball court"
+        }
+      ],
+      "skipped": [
+        {
+          "kind": "park",
+          "reason": "unnamed leisure=park",
+          "name": null,
+          "distanceM": 18,
+          "osmWay": "way/348362050",
+          "tags": {
+            "leisure": "park"
+          }
+        }
+      ]
+    },
+    {
+      "id": "osm-3f6432798773",
+      "osmId": "way/1284969991",
+      "lat": 33.919365,
+      "lon": -117.510185,
+      "primaryStreet": "Tilden Place",
+      "before": {
+        "name": "Playground \u00b7 Tilden Place & Gramercy Place",
+        "areaLabel": "Norco \u00b7 La Sierra \u00b7 Tilden Place & Gramercy Place \u00b7 tennis court"
+      },
+      "after": {
+        "name": "Playground \u00b7 Tilden Place & Gramercy Place",
+        "areaLabel": "Norco \u00b7 La Sierra \u00b7 Tilden Place & Gramercy Place \u00b7 tennis court"
+      },
+      "crossStreet": {
+        "name": "Gramercy Place",
+        "distanceM": 42,
+        "osmWay": "way/79581765",
+        "tags": {
+          "highway": "residential",
+          "name": "Gramercy Place"
+        }
+      },
+      "namedPark": null,
+      "amenities": [
+        {
+          "name": null,
+          "distanceM": 17,
+          "osmWay": "way/1284969990",
+          "tags": {
+            "leisure": "pitch",
+            "sport": "tennis"
+          },
+          "label": "tennis court"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "id": "osm-169a25f8ff3d",
+      "osmId": "way/1235874403",
+      "lat": 33.895576,
+      "lon": -117.575006,
+      "primaryStreet": "Willowcreek Drive",
+      "before": {
+        "name": "Playground \u00b7 Willowcreek Drive & Blossomcreek Lane",
+        "areaLabel": "Norco \u00b7 Willowcreek Drive & Blossomcreek Lane"
+      },
+      "after": {
+        "name": "Playground \u00b7 Willowcreek Drive & Blossomcreek Lane",
+        "areaLabel": "Norco \u00b7 Willowcreek Drive & Blossomcreek Lane"
+      },
+      "crossStreet": {
+        "name": "Blossomcreek Lane",
+        "distanceM": 25,
+        "osmWay": "way/7174764",
+        "tags": {
+          "highway": "residential",
+          "name": "Blossomcreek Lane"
+        }
+      },
+      "namedPark": null,
+      "amenities": [],
+      "skipped": [
+        {
+          "kind": "park",
+          "reason": "unnamed leisure=park",
+          "name": null,
+          "distanceM": 17,
+          "osmWay": "way/1235874402",
+          "tags": {
+            "leisure": "park"
+          }
+        }
+      ]
+    },
+    {
+      "id": "osm-13010ae50c23",
+      "osmId": "way/901591793",
+      "lat": 34.016795,
+      "lon": -117.685779,
+      "primaryStreet": "11th Street",
+      "before": {
+        "name": "Playground \u00b7 11th Street & B Street",
+        "areaLabel": "Ontario \u00b7 Tenth Street Park \u00b7 11th Street & B Street"
+      },
+      "after": {
+        "name": "Playground \u00b7 11th Street & B Street",
+        "areaLabel": "Ontario \u00b7 Tenth Street Park \u00b7 11th Street & B Street"
+      },
+      "crossStreet": {
+        "name": "B Street",
+        "distanceM": 62,
+        "osmWay": "way/7505301",
+        "tags": {
+          "highway": "residential",
+          "name": "B Street"
+        }
+      },
+      "namedPark": {
+        "name": "Tenth Street Park",
+        "distanceM": 13,
+        "osmWay": "way/901591051",
+        "tags": {
+          "leisure": "park",
+          "name": "Tenth Street Park"
+        }
+      },
+      "amenities": [],
+      "skipped": []
+    },
+    {
+      "id": "osm-19a1f8affa20",
+      "osmId": "way/469841564",
+      "lat": 34.117907,
+      "lon": -117.530947,
+      "primaryStreet": "Arbor Lane",
+      "before": {
+        "name": "Playground \u00b7 Arbor Lane",
+        "areaLabel": "Ontario \u00b7 Central North \u00b7 Victoria Arbors Park \u00b7 Arbor Lane \u00b7 basketball court"
+      },
+      "after": {
+        "name": "Playground \u00b7 Arbor Lane",
+        "areaLabel": "Ontario \u00b7 Central North \u00b7 Victoria Arbors Park \u00b7 Arbor Lane \u00b7 basketball court"
+      },
+      "crossStreet": null,
+      "namedPark": {
+        "name": "Victoria Arbors Park",
+        "distanceM": 24,
+        "osmWay": "way/37876372",
+        "tags": {
+          "leisure": "park",
+          "name": "Victoria Arbors Park"
+        }
+      },
+      "amenities": [
+        {
+          "name": null,
+          "distanceM": 36,
+          "osmWay": "way/469841557",
+          "tags": {
+            "leisure": "pitch",
+            "sport": "basketball"
+          },
+          "label": "basketball court"
+        }
+      ],
+      "skipped": [
+        {
+          "kind": "cross_street",
+          "reason": "nearest other road 108m > 100m",
+          "name": "Nottingham Drive",
+          "distanceM": 108,
+          "osmWay": "way/644704710",
+          "tags": {
+            "highway": "residential",
+            "name": "Nottingham Drive"
+          }
+        },
+        {
+          "kind": "pitch",
+          "reason": "60m > 50m",
+          "label": "baseball field",
+          "name": null,
+          "distanceM": 60,
+          "osmWay": "way/469841578",
+          "tags": {
+            "leisure": "pitch",
+            "sport": "baseball"
+          }
+        }
+      ]
+    },
+    {
+      "id": "osm-fbc385bda370",
+      "osmId": "way/442521179",
+      "lat": 34.064583,
+      "lon": -117.699388,
+      "primaryStreet": "Bandera Street",
+      "before": {
+        "name": "Playground \u00b7 Bandera Street",
+        "areaLabel": "Ontario \u00b7 Sunsweet \u00b7 Bandera Street"
+      },
+      "after": {
+        "name": "Playground \u00b7 Bandera Street",
+        "areaLabel": "Ontario \u00b7 Sunsweet \u00b7 Bandera Street"
+      },
+      "crossStreet": null,
+      "namedPark": null,
+      "amenities": [],
+      "skipped": [
+        {
+          "kind": "cross_street",
+          "reason": "nearest other road 107m > 100m",
+          "name": "Manzanita Street",
+          "distanceM": 107,
+          "osmWay": "way/7329332",
+          "tags": {
+            "highway": "residential",
+            "name": "Manzanita Street"
+          }
+        }
+      ]
+    },
+    {
+      "id": "osm-0155b5548e28",
+      "osmId": "way/737128117",
+      "lat": 34.024646,
+      "lon": -117.637817,
+      "primaryStreet": "Bon View Avenue",
+      "before": {
+        "name": "Playground \u00b7 Bon View Avenue & East Tam O Shanter Street",
+        "areaLabel": "Ontario \u00b7 Ontario Ranch \u00b7 Bon View Avenue & East Tam O Shanter Street"
+      },
+      "after": {
+        "name": "Playground \u00b7 Bon View Avenue & East Tam O Shanter Street",
+        "areaLabel": "Ontario \u00b7 Ontario Ranch \u00b7 Bon View Avenue & East Tam O Shanter Street"
+      },
+      "crossStreet": {
+        "name": "East Tam O Shanter Street",
+        "distanceM": 68,
+        "osmWay": "way/7497638",
+        "tags": {
+          "highway": "residential",
+          "name": "East Tam O Shanter Street"
+        }
+      },
+      "namedPark": null,
+      "amenities": [],
+      "skipped": [
+        {
+          "kind": "park",
+          "reason": "149m > 80m",
+          "name": "Kimball Community Park",
+          "distanceM": 149,
+          "osmWay": "way/98851370",
+          "tags": {
+            "leisure": "park",
+            "name": "Kimball Community Park"
+          }
+        },
+        {
+          "kind": "pitch",
+          "reason": "sport='athletics' unused",
+          "name": null,
+          "distanceM": 180,
+          "osmWay": "way/1459138846",
+          "tags": {
+            "leisure": "pitch",
+            "sport": "athletics"
+          }
+        }
+      ]
+    },
+    {
+      "id": "osm-6ade84411ba0",
+      "osmId": "way/742370560",
+      "lat": 34.025582,
+      "lon": -117.670211,
+      "primaryStreet": "Carissa Avenue",
+      "before": {
+        "name": "Playground \u00b7 Carissa Avenue & Eisenhower Court",
+        "areaLabel": "Ontario \u00b7 Bob B. McLeod Park \u00b7 Carissa Avenue & Eisenhower Court"
+      },
+      "after": {
+        "name": "Playground \u00b7 Carissa Avenue & Eisenhower Court",
+        "areaLabel": "Ontario \u00b7 Bob B. McLeod Park \u00b7 Carissa Avenue & Eisenhower Court"
+      },
+      "crossStreet": {
+        "name": "Eisenhower Court",
+        "distanceM": 43,
+        "osmWay": "way/180527024",
+        "tags": {
+          "highway": "residential",
+          "name": "Eisenhower Court"
+        }
+      },
+      "namedPark": {
+        "name": "Bob B. McLeod Park",
+        "distanceM": 14,
+        "osmWay": "way/144176889",
+        "tags": {
+          "leisure": "park",
+          "name": "Bob B. McLeod Park"
+        }
+      },
+      "amenities": [],
+      "skipped": [
+        {
+          "kind": "pitch",
+          "reason": "59m > 50m",
+          "label": "basketball court",
+          "name": null,
+          "distanceM": 59,
+          "osmWay": "way/742370558",
+          "tags": {
+            "leisure": "pitch",
+            "sport": "basketball",
+            "access": "yes"
+          }
+        }
+      ]
+    },
+    {
+      "id": "osm-0f35a956c591",
+      "osmId": "way/742370551",
+      "lat": 34.011379,
+      "lon": -117.665747,
+      "primaryStreet": "Chino Avenue",
+      "before": {
+        "name": "Playground \u00b7 Chino Avenue & Joshua Avenue",
+        "areaLabel": "Ontario \u00b7 Mountain View Park \u00b7 Chino Avenue & Joshua Avenue \u00b7 baseball field"
+      },
+      "after": {
+        "name": "Playground \u00b7 Chino Avenue & Joshua Avenue",
+        "areaLabel": "Ontario \u00b7 Mountain View Park \u00b7 Chino Avenue & Joshua Avenue \u00b7 baseball field"
+      },
+      "crossStreet": {
+        "name": "Joshua Avenue",
+        "distanceM": 64,
+        "osmWay": "way/7520705",
+        "tags": {
+          "highway": "residential",
+          "name": "Joshua Avenue"
+        }
+      },
+      "namedPark": {
+        "name": "Mountain View Park",
+        "distanceM": 43,
+        "osmWay": "way/144176930",
+        "tags": {
+          "leisure": "park",
+          "name": "Mountain View Park"
+        }
+      },
+      "amenities": [
+        {
+          "name": null,
+          "distanceM": 41,
+          "osmWay": "way/492722880",
+          "tags": {
+            "leisure": "pitch",
+            "sport": "baseball"
+          },
+          "label": "baseball field"
+        }
+      ],
+      "skipped": [
+        {
+          "kind": "pitch",
+          "reason": "73m > 50m",
+          "label": "baseball field",
+          "name": null,
+          "distanceM": 73,
+          "osmWay": "way/492722879",
+          "tags": {
+            "leisure": "pitch",
+            "sport": "baseball"
+          }
+        }
+      ]
+    },
+    {
+      "id": "osm-d35458fc50c4",
+      "osmId": "way/742378131",
+      "lat": 34.0121,
+      "lon": -117.711654,
+      "primaryStreet": "Chino Avenue",
+      "before": {
+        "name": "Playground \u00b7 Chino Avenue & Naranja Street",
+        "areaLabel": "Ontario \u00b7 Heritage Park \u00b7 Chino Avenue & Naranja Street \u00b7 baseball field"
+      },
+      "after": {
+        "name": "Playground \u00b7 Chino Avenue & Naranja Street",
+        "areaLabel": "Ontario \u00b7 Heritage Park \u00b7 Chino Avenue & Naranja Street \u00b7 baseball field"
+      },
+      "crossStreet": {
+        "name": "Naranja Street",
+        "distanceM": 57,
+        "osmWay": "way/910312536",
+        "tags": {
+          "highway": "residential",
+          "name": "Naranja Street"
+        }
+      },
+      "namedPark": {
+        "name": "Heritage Park",
+        "distanceM": 38,
+        "osmWay": "way/144176839",
+        "tags": {
+          "leisure": "park",
+          "name": "Heritage Park"
+        }
+      },
+      "amenities": [
+        {
+          "name": null,
+          "distanceM": 25,
+          "osmWay": "way/742378130",
+          "tags": {
+            "leisure": "pitch",
+            "sport": "baseball"
+          },
+          "label": "baseball field"
+        }
+      ],
+      "skipped": [
+        {
+          "kind": "pitch",
+          "reason": "68m > 50m",
+          "label": "baseball field",
+          "name": null,
+          "distanceM": 68,
+          "osmWay": "way/742378128",
+          "tags": {
+            "leisure": "pitch",
+            "sport": "baseball"
+          }
+        },
+        {
+          "kind": "pitch",
+          "reason": "83m > 50m",
+          "label": "baseball field",
+          "name": null,
+          "distanceM": 83,
+          "osmWay": "way/742378129",
+          "tags": {
+            "leisure": "pitch",
+            "sport": "baseball"
+          }
+        }
+      ]
+    },
+    {
+      "id": "osm-78cfe20db5c8",
+      "osmId": "way/733435345",
+      "lat": 34.012245,
+      "lon": -117.688265,
+      "primaryStreet": "Chino Avenue",
+      "before": {
+        "name": "Playground \u00b7 Chino Avenue & 9th Street",
+        "areaLabel": "Ontario \u00b7 Chino Central Park \u00b7 Chino Avenue & 9th Street"
+      },
+      "after": {
+        "name": "Playground \u00b7 Chino Avenue & 9th Street",
+        "areaLabel": "Ontario \u00b7 Chino Central Park \u00b7 Chino Avenue & 9th Street"
+      },
+      "crossStreet": {
+        "name": "9th Street",
+        "distanceM": 28,
+        "osmWay": "way/7261916",
+        "tags": {
+          "highway": "residential",
+          "name": "9th Street"
+        }
+      },
+      "namedPark": {
+        "name": "Chino Central Park",
+        "distanceM": 13,
+        "osmWay": "way/733435341",
+        "tags": {
+          "leisure": "park",
+          "name": "Chino Central Park"
+        }
+      },
+      "amenities": [],
+      "skipped": []
+    },
+    {
+      "id": "osm-12240ce84879",
+      "osmId": "way/742370548",
+      "lat": 34.012804,
+      "lon": -117.657335,
+      "primaryStreet": "Chino Avenue",
+      "before": {
+        "name": "Playground \u00b7 Chino Avenue",
+        "areaLabel": "Ontario \u00b7 Shady Grove Park \u00b7 Chino Avenue \u00b7 basketball court"
+      },
+      "after": {
+        "name": "Playground \u00b7 Chino Avenue",
+        "areaLabel": "Ontario \u00b7 Shady Grove Park \u00b7 Chino Avenue \u00b7 basketball court"
+      },
+      "crossStreet": null,
+      "namedPark": {
+        "name": "Shady Grove Park",
+        "distanceM": 33,
+        "osmWay": "way/144176973",
+        "tags": {
+          "leisure": "park",
+          "name": "Shady Grove Park"
+        }
+      },
+      "amenities": [
+        {
+          "name": null,
+          "distanceM": 35,
+          "osmWay": "way/191626317",
+          "tags": {
+            "leisure": "pitch",
+            "sport": "basketball",
+            "access": "yes"
+          },
+          "label": "basketball court"
+        }
+      ],
+      "skipped": [
+        {
+          "kind": "cross_street",
+          "reason": "nearest other road 108m > 100m",
+          "name": "Wren Avenue",
+          "distanceM": 108,
+          "osmWay": "way/7351585",
+          "tags": {
+            "highway": "residential",
+            "name": "Wren Avenue"
+          }
+        }
+      ]
+    },
+    {
+      "id": "osm-4453aa3e9369",
+      "osmId": "way/283667639",
+      "lat": 34.113425,
+      "lon": -117.577777,
+      "primaryStreet": "Church Street",
+      "before": {
+        "name": "Playground \u00b7 Church Street & Marine Avenue",
+        "areaLabel": "Ontario \u00b7 Cucamonga \u00b7 Church Street & Marine Avenue"
+      },
+      "after": {
+        "name": "Playground \u00b7 Church Street & Marine Avenue",
+        "areaLabel": "Ontario \u00b7 Cucamonga \u00b7 Church Street & Marine Avenue"
+      },
+      "crossStreet": {
+        "name": "Marine Avenue",
+        "distanceM": 72,
+        "osmWay": "way/7399750",
+        "tags": {
+          "highway": "residential",
+          "name": "Marine Avenue"
+        }
+      },
+      "namedPark": null,
+      "amenities": [],
+      "skipped": [
+        {
+          "kind": "swimming_pool",
+          "reason": "access=private",
+          "name": null,
+          "distanceM": 93,
+          "osmWay": "way/1221008911",
+          "tags": {
+            "leisure": "swimming_pool",
+            "access": "private"
+          }
+        },
+        {
+          "kind": "swimming_pool",
+          "reason": "access=private",
+          "name": null,
+          "distanceM": 185,
+          "osmWay": "way/1279255890",
+          "tags": {
+            "leisure": "swimming_pool",
+            "access": "private"
+          }
+        },
+        {
+          "kind": "swimming_pool",
+          "reason": "access=private",
+          "name": null,
+          "distanceM": 160,
+          "osmWay": "way/1279255911",
+          "tags": {
+            "leisure": "swimming_pool",
+            "access": "private"
+          }
+        },
+        {
+          "kind": "swimming_pool",
+          "reason": "access=private",
+          "name": null,
+          "distanceM": 95,
+          "osmWay": "way/1279255916",
+          "tags": {
+            "leisure": "swimming_pool",
+            "access": "private"
+          }
+        }
+      ]
+    },
+    {
+      "id": "osm-054253b13b08",
+      "osmId": "way/1028500760",
+      "lat": 34.10693,
+      "lon": -117.519792,
+      "primaryStreet": "Cornwall Court",
+      "before": {
+        "name": "Playground \u00b7 Cornwall Court & Cornwall Avenue",
+        "areaLabel": "Ontario \u00b7 Eastside \u00b7 Cornwall Court & Cornwall Avenue"
+      },
+      "after": {
+        "name": "Playground \u00b7 Cornwall Court & Cornwall Avenue",
+        "areaLabel": "Ontario \u00b7 Eastside \u00b7 Cornwall Court & Cornwall Avenue"
+      },
+      "crossStreet": {
+        "name": "Cornwall Avenue",
+        "distanceM": 71,
+        "osmWay": "way/824438734",
+        "tags": {
+          "highway": "residential",
+          "name": "Cornwall Avenue"
+        }
+      },
+      "namedPark": null,
+      "amenities": [],
+      "skipped": [
+        {
+          "kind": "swimming_pool",
+          "reason": "access=private",
+          "name": null,
+          "distanceM": 78,
+          "osmWay": "way/100250107",
+          "tags": {
+            "leisure": "swimming_pool",
+            "access": "private"
+          }
+        }
+      ]
+    },
+    {
+      "id": "osm-3b9526d7da00",
+      "osmId": "way/734109769",
+      "lat": 34.027684,
+      "lon": -117.642635,
+      "primaryStreet": "East Banyan Street",
+      "before": {
+        "name": "Playground \u00b7 East Banyan Street & South Malcolm Avenue",
+        "areaLabel": "Ontario \u00b7 East Banyan Street & South Malcolm Avenue"
+      },
+      "after": {
+        "name": "Playground \u00b7 East Banyan Street & South Malcolm Avenue",
+        "areaLabel": "Ontario \u00b7 East Banyan Street & South Malcolm Avenue"
+      },
+      "crossStreet": {
+        "name": "South Malcolm Avenue",
+        "distanceM": 53,
+        "osmWay": "way/7354492",
+        "tags": {
+          "highway": "residential",
+          "name": "South Malcolm Avenue"
+        }
+      },
+      "namedPark": null,
+      "amenities": [],
+      "skipped": [
+        {
+          "kind": "park",
+          "reason": "180m > 80m",
+          "name": "Kimball Community Park",
+          "distanceM": 180,
+          "osmWay": "way/98851370",
+          "tags": {
+            "leisure": "park",
+            "name": "Kimball Community Park"
+          }
+        },
+        {
+          "kind": "park",
+          "reason": "unnamed leisure=park",
+          "name": null,
+          "distanceM": 39,
+          "osmWay": "way/734109766",
+          "tags": {
+            "leisure": "park"
+          }
+        },
+        {
+          "kind": "pitch",
+          "reason": "78m > 50m",
+          "label": "basketball court",
+          "name": null,
+          "distanceM": 78,
+          "osmWay": "way/734109767",
+          "tags": {
+            "leisure": "pitch",
+            "sport": "basketball",
+            "access": "permissive"
+          }
+        },
+        {
+          "kind": "pitch",
+          "reason": "64m > 50m",
+          "label": "tennis court",
+          "name": null,
+          "distanceM": 64,
+          "osmWay": "way/734109768",
+          "tags": {
+            "leisure": "pitch",
+            "sport": "tennis",
+            "access": "permissive"
+          }
+        }
+      ]
+    },
+    {
+      "id": "osm-44a1461ffdad",
+      "osmId": "way/1130745891",
+      "lat": 34.020073,
+      "lon": -117.639638,
+      "primaryStreet": "East Merion Street",
+      "before": {
+        "name": "Playground \u00b7 East Merion Street & South Caldwell Avenue",
+        "areaLabel": "Ontario \u00b7 Centennial Park \u00b7 East Merion Street & South Caldwell Avenue \u00b7 basketball court"
+      },
+      "after": {
+        "name": "Playground \u00b7 East Merion Street & South Caldwell Avenue",
+        "areaLabel": "Ontario \u00b7 Centennial Park \u00b7 East Merion Street & South Caldwell Avenue \u00b7 basketball court"
+      },
+      "crossStreet": {
+        "name": "South Caldwell Avenue",
+        "distanceM": 40,
+        "osmWay": "way/7260281",
+        "tags": {
+          "highway": "residential",
+          "name": "South Caldwell Avenue"
+        }
+      },
+      "namedPark": {
+        "name": "Centennial Park",
+        "distanceM": 27,
+        "osmWay": "way/98851350",
+        "tags": {
+          "leisure": "park",
+          "name": "Centennial Park"
+        }
+      },
+      "amenities": [
+        {
+          "name": "Centennial Park Basketball Courts",
+          "distanceM": 41,
+          "osmWay": "way/733408557",
+          "tags": {
+            "leisure": "pitch",
+            "sport": "basketball",
+            "access": "yes",
+            "name": "Centennial Park Basketball Courts"
+          },
+          "label": "basketball court"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "id": "osm-e89ab6d2189b",
+      "osmId": "way/736692200",
+      "lat": 34.019859,
+      "lon": -117.642067,
+      "primaryStreet": "East Riverside Drive",
+      "before": {
+        "name": "Playground \u00b7 East Riverside Drive & East Merion Drive",
+        "areaLabel": "Ontario \u00b7 Ontario Ranch \u00b7 Centennial Park \u00b7 East Riverside Drive & East Merion Drive"
+      },
+      "after": {
+        "name": "Playground \u00b7 East Riverside Drive & East Merion Drive",
+        "areaLabel": "Ontario \u00b7 Ontario Ranch \u00b7 Centennial Park \u00b7 East Riverside Drive & East Merion Drive"
+      },
+      "crossStreet": {
+        "name": "East Merion Drive",
+        "distanceM": 58,
+        "osmWay": "way/7455983",
+        "tags": {
+          "highway": "residential",
+          "name": "East Merion Drive"
+        }
+      },
+      "namedPark": {
+        "name": "Centennial Park",
+        "distanceM": 78,
+        "osmWay": "way/98851350",
+        "tags": {
+          "leisure": "park",
+          "name": "Centennial Park"
+        }
+      },
+      "amenities": [],
+      "skipped": [
+        {
+          "kind": "swimming_pool",
+          "reason": "access=private",
+          "name": null,
+          "distanceM": 87,
+          "osmWay": "way/40603968",
+          "tags": {
+            "leisure": "swimming_pool",
+            "access": "private"
+          }
+        },
+        {
+          "kind": "swimming_pool",
+          "reason": "access=private",
+          "name": null,
+          "distanceM": 98,
+          "osmWay": "way/740886271",
+          "tags": {
+            "leisure": "swimming_pool",
+            "access": "private"
+          }
+        }
+      ]
+    },
+    {
+      "id": "osm-d3fc5ba5f8bc",
+      "osmId": "way/550807665",
+      "lat": 33.998099,
+      "lon": -117.653098,
+      "primaryStreet": "Edison Avenue",
+      "before": {
+        "name": "Playground \u00b7 Edison Avenue & Albers Way",
+        "areaLabel": "Ontario \u00b7 Edison Avenue & Albers Way"
+      },
+      "after": {
+        "name": "Playground \u00b7 Edison Avenue & Albers Way",
+        "areaLabel": "Ontario \u00b7 Edison Avenue & Albers Way"
+      },
+      "crossStreet": {
+        "name": "Albers Way",
+        "distanceM": 68,
+        "osmWay": "way/98603296",
+        "tags": {
+          "highway": "residential",
+          "name": "Albers Way"
+        }
+      },
+      "namedPark": null,
+      "amenities": [],
+      "skipped": []
+    },
+    {
+      "id": "osm-d7f1fe93ee79",
+      "osmId": "way/1026928402",
+      "lat": 34.108701,
+      "lon": -117.521241,
+      "primaryStreet": "Garcia Drive",
+      "before": {
+        "name": "Playground \u00b7 Garcia Drive",
+        "areaLabel": "Ontario \u00b7 Eastside \u00b7 Garcia Drive \u00b7 basketball court"
+      },
+      "after": {
+        "name": "Playground \u00b7 Garcia Drive",
+        "areaLabel": "Ontario \u00b7 Eastside \u00b7 Garcia Drive \u00b7 basketball court"
+      },
+      "crossStreet": null,
+      "namedPark": null,
+      "amenities": [
+        {
+          "name": null,
+          "distanceM": 41,
+          "osmWay": "way/1026928404",
+          "tags": {
+            "leisure": "pitch",
+            "sport": "basketball"
+          },
+          "label": "basketball court"
+        }
+      ],
+      "skipped": [
+        {
+          "kind": "cross_street",
+          "reason": "nearest other road 147m > 100m",
+          "name": "Chablis Place",
+          "distanceM": 147,
+          "osmWay": "way/37549423",
+          "tags": {
+            "highway": "residential",
+            "name": "Chablis Place"
+          }
+        },
+        {
+          "kind": "pool",
+          "reason": "92m > 70m",
+          "label": "pool",
+          "name": null,
+          "distanceM": 92,
+          "osmWay": "way/37549460",
+          "tags": {
+            "leisure": "swimming_pool"
+          }
+        },
+        {
+          "kind": "swimming_pool",
+          "reason": "access=private",
+          "name": null,
+          "distanceM": 188,
+          "osmWay": "way/1167569183",
+          "tags": {
+            "leisure": "swimming_pool",
+            "access": "private"
+          }
+        }
+      ]
+    },
+    {
+      "id": "osm-ce441647d507",
+      "osmId": "way/1026928405",
+      "lat": 34.108921,
+      "lon": -117.519518,
+      "primaryStreet": "Garcia Drive",
+      "before": {
+        "name": "Playground \u00b7 Garcia Drive",
+        "areaLabel": "Ontario \u00b7 Eastside \u00b7 Garcia Park \u00b7 Garcia Drive \u00b7 baseball field"
+      },
+      "after": {
+        "name": "Playground \u00b7 Garcia Drive & Amarone Place",
+        "areaLabel": "Ontario \u00b7 Eastside \u00b7 Garcia Park \u00b7 Garcia Drive & Amarone Place \u00b7 baseball field"
+      },
+      "crossStreet": {
+        "name": "Amarone Place",
+        "distanceM": 98,
+        "osmWay": "way/38231731",
+        "tags": {
+          "highway": "residential",
+          "name": "Amarone Place"
+        }
+      },
+      "namedPark": {
+        "name": "Garcia Park",
+        "distanceM": 31,
+        "osmWay": "way/38857150",
+        "tags": {
+          "leisure": "park",
+          "name": "Garcia Park"
+        }
+      },
+      "amenities": [
+        {
+          "name": null,
+          "distanceM": 42,
+          "osmWay": "way/496237026",
+          "tags": {
+            "leisure": "pitch",
+            "sport": "baseball"
+          },
+          "label": "baseball field"
+        }
+      ],
+      "skipped": [
+        {
+          "kind": "pitch",
+          "reason": "147m > 50m",
+          "label": "basketball court",
+          "name": null,
+          "distanceM": 147,
+          "osmWay": "way/496237025",
+          "tags": {
+            "leisure": "pitch",
+            "sport": "basketball"
+          }
+        },
+        {
+          "kind": "pitch",
+          "reason": "103m > 50m",
+          "label": "basketball court",
+          "name": null,
+          "distanceM": 103,
+          "osmWay": "way/1026928404",
+          "tags": {
+            "leisure": "pitch",
+            "sport": "basketball"
+          }
+        }
+      ]
+    },
+    {
+      "id": "osm-af1d64f23539",
+      "osmId": "way/496237010",
+      "lat": 34.109392,
+      "lon": -117.517442,
+      "primaryStreet": "Garcia Drive",
+      "before": {
+        "name": "Playground \u00b7 Garcia Drive",
+        "areaLabel": "Ontario \u00b7 Eastside \u00b7 Garcia Park \u00b7 Garcia Drive \u00b7 basketball court"
+      },
+      "after": {
+        "name": "Playground \u00b7 Garcia Drive & Dolcetto Place",
+        "areaLabel": "Ontario \u00b7 Eastside \u00b7 Garcia Park \u00b7 Garcia Drive & Dolcetto Place \u00b7 basketball court"
+      },
+      "crossStreet": {
+        "name": "Dolcetto Place",
+        "distanceM": 96,
+        "osmWay": "way/37549422",
+        "tags": {
+          "highway": "residential",
+          "name": "Dolcetto Place"
+        }
+      },
+      "namedPark": {
+        "name": "Garcia Park",
+        "distanceM": 34,
+        "osmWay": "way/38857150",
+        "tags": {
+          "leisure": "park",
+          "name": "Garcia Park"
+        }
+      },
+      "amenities": [
+        {
+          "name": null,
+          "distanceM": 35,
+          "osmWay": "way/496237025",
+          "tags": {
+            "leisure": "pitch",
+            "sport": "basketball"
+          },
+          "label": "basketball court"
+        }
+      ],
+      "skipped": [
+        {
+          "kind": "pitch",
+          "reason": "62m > 50m",
+          "label": "baseball field",
+          "name": null,
+          "distanceM": 62,
+          "osmWay": "way/496237026",
+          "tags": {
+            "leisure": "pitch",
+            "sport": "baseball"
+          }
+        },
+        {
+          "kind": "pitch",
+          "reason": "163m > 50m",
+          "label": "badminton court",
+          "name": null,
+          "distanceM": 163,
+          "osmWay": "way/1202601159",
+          "tags": {
+            "leisure": "pitch",
+            "sport": "badminton"
+          }
+        }
+      ]
+    },
+    {
+      "id": "osm-8ca5ed648302",
+      "osmId": "way/972387303",
+      "lat": 34.113902,
+      "lon": -117.537885,
+      "primaryStreet": "Hess Place",
+      "before": {
+        "name": "Playground \u00b7 Hess Place & Chantrelle Drive",
+        "areaLabel": "Ontario \u00b7 Central North \u00b7 Strathmore Park \u00b7 Hess Place & Chantrelle Drive"
+      },
+      "after": {
+        "name": "Playground \u00b7 Hess Place & Chantrelle Drive",
+        "areaLabel": "Ontario \u00b7 Central North \u00b7 Strathmore Park \u00b7 Hess Place & Chantrelle Drive"
+      },
+      "crossStreet": {
+        "name": "Chantrelle Drive",
+        "distanceM": 46,
+        "osmWay": "way/37548194",
+        "tags": {
+          "access": "private",
+          "highway": "residential",
+          "name": "Chantrelle Drive"
+        }
+      },
+      "namedPark": {
+        "name": "Strathmore Park",
+        "distanceM": 9,
+        "osmWay": "way/972387301",
+        "tags": {
+          "leisure": "park",
+          "name": "Strathmore Park"
+        }
+      },
+      "amenities": [],
+      "skipped": [
+        {
+          "kind": "swimming_pool",
+          "reason": "access=private",
+          "name": null,
+          "distanceM": 36,
+          "osmWay": "way/37548207",
+          "tags": {
+            "leisure": "swimming_pool",
+            "access": "private"
+          }
+        },
+        {
+          "kind": "pool",
+          "reason": "untagged access and area 5m\u00b2 < 120",
+          "label": "pool",
+          "name": null,
+          "distanceM": 42,
+          "osmWay": "way/972386063",
+          "tags": {
+            "leisure": "swimming_pool"
+          }
+        }
+      ]
+    },
+    {
+      "id": "osm-e6351ef80959",
+      "osmId": "way/1022468885",
+      "lat": 34.105314,
+      "lon": -117.515024,
+      "primaryStreet": "Hickory Avenue",
+      "before": {
+        "name": "Playground \u00b7 Hickory Avenue & Ilex Street",
+        "areaLabel": "Ontario \u00b7 Kaiser \u00b7 Hickory Avenue & Ilex Street"
+      },
+      "after": {
+        "name": "Playground \u00b7 Hickory Avenue & Ilex Street",
+        "areaLabel": "Ontario \u00b7 Kaiser \u00b7 Hickory Avenue & Ilex Street"
+      },
+      "crossStreet": {
+        "name": "Ilex Street",
+        "distanceM": 84,
+        "osmWay": "way/7245831",
+        "tags": {
+          "highway": "residential",
+          "name": "Ilex Street"
+        }
+      },
+      "namedPark": null,
+      "amenities": [],
+      "skipped": [
+        {
+          "kind": "park",
+          "reason": "156m > 80m",
+          "name": "Gateway Park",
+          "distanceM": 156,
+          "osmWay": "way/1336985453",
+          "tags": {
+            "leisure": "park",
+            "name": "Gateway Park"
+          }
+        },
+        {
+          "kind": "pool",
+          "reason": "88m > 70m",
+          "label": "pool",
+          "name": null,
+          "distanceM": 88,
+          "osmWay": "way/1022468877",
+          "tags": {
+            "leisure": "swimming_pool"
+          }
+        },
+        {
+          "kind": "pool",
+          "reason": "89m > 70m",
+          "label": "pool",
+          "name": null,
+          "distanceM": 89,
+          "osmWay": "way/1022468878",
+          "tags": {
+            "leisure": "swimming_pool"
+          }
+        },
+        {
+          "kind": "pitch",
+          "reason": "access=private",
+          "name": null,
+          "distanceM": 69,
+          "osmWay": "way/1022468879",
+          "tags": {
+            "leisure": "pitch",
+            "sport": "basketball",
+            "access": "private"
+          }
+        }
+      ]
+    },
+    {
+      "id": "osm-0e68ce009e0d",
+      "osmId": "way/442521170",
+      "lat": 34.063411,
+      "lon": -117.700045,
+      "primaryStreet": "Holt Boulevard",
+      "before": {
+        "name": "Playground \u00b7 Holt Boulevard",
+        "areaLabel": "Ontario \u00b7 Holt Boulevard"
+      },
+      "after": {
+        "name": "Playground \u00b7 Holt Boulevard",
+        "areaLabel": "Ontario \u00b7 Holt Boulevard"
+      },
+      "crossStreet": null,
+      "namedPark": null,
+      "amenities": [],
+      "skipped": [
+        {
+          "kind": "cross_street",
+          "reason": "nearest other road 123m > 100m",
+          "name": "Manzanita Street",
+          "distanceM": 123,
+          "osmWay": "way/7329320",
+          "tags": {
+            "highway": "residential",
+            "name": "Manzanita Street"
+          }
+        }
+      ]
+    },
+    {
+      "id": "osm-ff7c2ea5d160",
+      "osmId": "way/496235817",
+      "lat": 34.107691,
+      "lon": -117.512931,
+      "primaryStreet": "Jamestown Circle",
+      "before": {
+        "name": "Playground \u00b7 Jamestown Circle & Patricia Murray Trail (Loop)",
+        "areaLabel": "Ontario \u00b7 Village of Heritage \u00b7 Patricia M. Murray Park \u00b7 Jamestown Circle & Patricia Murray Trail (Loop)"
+      },
+      "after": {
+        "name": "Playground \u00b7 Jamestown Circle & Patricia Murray Trail (Loop)",
+        "areaLabel": "Ontario \u00b7 Village of Heritage \u00b7 Patricia M. Murray Park \u00b7 Jamestown Circle & Patricia Murray Trail (Loop)"
+      },
+      "crossStreet": {
+        "name": "Patricia Murray Trail (Loop)",
+        "distanceM": 17,
+        "osmWay": "way/469346429",
+        "tags": {
+          "highway": "cycleway",
+          "name": "Patricia Murray Trail (Loop)"
+        }
+      },
+      "namedPark": {
+        "name": "Patricia M. Murray Park",
+        "distanceM": 22,
+        "osmWay": "way/37927749",
+        "tags": {
+          "leisure": "park",
+          "name": "Patricia M. Murray Park"
+        }
+      },
+      "amenities": [],
+      "skipped": [
+        {
+          "kind": "park",
+          "reason": "98m > 80m",
+          "name": "Gateway Park",
+          "distanceM": 98,
+          "osmWay": "way/1336985453",
+          "tags": {
+            "leisure": "park",
+            "name": "Gateway Park"
+          }
+        },
+        {
+          "kind": "swimming_pool",
+          "reason": "access=private",
+          "name": null,
+          "distanceM": 151,
+          "osmWay": "way/1222913894",
+          "tags": {
+            "leisure": "swimming_pool",
+            "access": "private"
+          }
+        },
+        {
+          "kind": "swimming_pool",
+          "reason": "access=private",
+          "name": null,
+          "distanceM": 95,
+          "osmWay": "way/1222913895",
+          "tags": {
+            "leisure": "swimming_pool",
+            "access": "private"
+          }
+        }
+      ]
+    },
+    {
+      "id": "osm-05157e67714f",
+      "osmId": "way/900911285",
+      "lat": 34.112243,
+      "lon": -117.520258,
+      "primaryStreet": "Margaux Place",
+      "before": {
+        "name": "Playground \u00b7 Margaux Place",
+        "areaLabel": "Ontario \u00b7 Eastside \u00b7 Margaux Place \u00b7 basketball court"
+      },
+      "after": {
+        "name": "Playground \u00b7 Margaux Place",
+        "areaLabel": "Ontario \u00b7 Eastside \u00b7 Margaux Place \u00b7 basketball court"
+      },
+      "crossStreet": null,
+      "namedPark": null,
+      "amenities": [
+        {
+          "name": null,
+          "distanceM": 35,
+          "osmWay": "way/900911289",
+          "tags": {
+            "leisure": "pitch",
+            "sport": "basketball"
+          },
+          "label": "basketball court"
+        }
+      ],
+      "skipped": [
+        {
+          "kind": "cross_street",
+          "reason": "nearest other road 120m > 100m",
+          "name": "Claret Court",
+          "distanceM": 120,
+          "osmWay": "way/37549419",
+          "tags": {
+            "highway": "residential",
+            "name": "Claret Court"
+          }
+        },
+        {
+          "kind": "pitch",
+          "reason": "80m > 50m",
+          "label": "basketball court",
+          "name": null,
+          "distanceM": 80,
+          "osmWay": "way/900911286",
+          "tags": {
+            "leisure": "pitch",
+            "sport": "basketball"
+          }
+        },
+        {
+          "kind": "pitch",
+          "reason": "65m > 50m",
+          "label": "basketball court",
+          "name": null,
+          "distanceM": 65,
+          "osmWay": "way/900911287",
+          "tags": {
+            "leisure": "pitch",
+            "sport": "basketball"
+          }
+        }
+      ]
+    },
+    {
+      "id": "osm-4e11360be9b6",
+      "osmId": "way/900911284",
+      "lat": 34.112852,
+      "lon": -117.519351,
+      "primaryStreet": "Miller Avenue",
+      "before": {
+        "name": "Playground \u00b7 Miller Avenue & Gabay Court",
+        "areaLabel": "Ontario \u00b7 Eastside \u00b7 Miller Avenue & Gabay Court"
+      },
+      "after": {
+        "name": "Playground \u00b7 Miller Avenue & Gabay Court",
+        "areaLabel": "Ontario \u00b7 Eastside \u00b7 Miller Avenue & Gabay Court"
+      },
+      "crossStreet": {
+        "name": "Gabay Court",
+        "distanceM": 63,
+        "osmWay": "way/37549434",
+        "tags": {
+          "highway": "residential",
+          "name": "Gabay Court"
+        }
+      },
+      "namedPark": null,
+      "amenities": [],
+      "skipped": [
+        {
+          "kind": "pitch",
+          "reason": "157m > 50m",
+          "label": "basketball court",
+          "name": null,
+          "distanceM": 157,
+          "osmWay": "way/900911287",
+          "tags": {
+            "leisure": "pitch",
+            "sport": "basketball"
+          }
+        },
+        {
+          "kind": "pitch",
+          "reason": "142m > 50m",
+          "label": "basketball court",
+          "name": null,
+          "distanceM": 142,
+          "osmWay": "way/900911288",
+          "tags": {
+            "leisure": "pitch",
+            "sport": "basketball"
+          }
+        },
+        {
+          "kind": "pitch",
+          "reason": "128m > 50m",
+          "label": "basketball court",
+          "name": null,
+          "distanceM": 128,
+          "osmWay": "way/900911289",
+          "tags": {
+            "leisure": "pitch",
+            "sport": "basketball"
+          }
+        },
+        {
+          "kind": "swimming_pool",
+          "reason": "access=private",
+          "name": null,
+          "distanceM": 111,
+          "osmWay": "way/1167569182",
+          "tags": {
+            "leisure": "swimming_pool",
+            "access": "private"
+          }
+        }
+      ]
+    },
+    {
+      "id": "osm-a3c2222529fc",
+      "osmId": "way/971793813",
+      "lat": 34.082538,
+      "lon": -117.560756,
+      "primaryStreet": "Natural Drive",
+      "before": {
+        "name": "Playground \u00b7 Natural Drive & Flourish Drive",
+        "areaLabel": "Ontario \u00b7 Central South \u00b7 Natural Drive & Flourish Drive"
+      },
+      "after": {
+        "name": "Playground \u00b7 Natural Drive & Flourish Drive",
+        "areaLabel": "Ontario \u00b7 Central South \u00b7 Natural Drive & Flourish Drive"
+      },
+      "crossStreet": {
+        "name": "Flourish Drive",
+        "distanceM": 63,
+        "osmWay": "way/863124124",
+        "tags": {
+          "access": "no",
+          "highway": "service",
+          "name": "Flourish Drive"
+        }
+      },
+      "namedPark": null,
+      "amenities": [],
+      "skipped": [
+        {
+          "kind": "pool",
+          "reason": "untagged access and area 94m\u00b2 < 120",
+          "label": "pool",
+          "name": null,
+          "distanceM": 37,
+          "osmWay": "way/971793834",
+          "tags": {
+            "leisure": "swimming_pool"
+          }
+        }
+      ]
+    },
+    {
+      "id": "osm-5e65a79ce8f5",
+      "osmId": "way/733414655",
+      "lat": 34.065433,
+      "lon": -117.649925,
+      "primaryStreet": "North Lemon Avenue",
+      "before": {
+        "name": "Playground \u00b7 North Lemon Avenue & East C Street",
+        "areaLabel": "Ontario \u00b7 Ontario Town Square \u00b7 North Lemon Avenue & East C Street"
+      },
+      "after": {
+        "name": "Playground \u00b7 North Lemon Avenue & East C Street",
+        "areaLabel": "Ontario \u00b7 Ontario Town Square \u00b7 North Lemon Avenue & East C Street"
+      },
+      "crossStreet": {
+        "name": "East C Street",
+        "distanceM": 42,
+        "osmWay": "way/733412046",
+        "tags": {
+          "highway": "residential",
+          "name": "East C Street"
+        }
+      },
+      "namedPark": {
+        "name": "Ontario Town Square",
+        "distanceM": 14,
+        "osmWay": "way/733414654",
+        "tags": {
+          "leisure": "park",
+          "name": "Ontario Town Square"
+        }
+      },
+      "amenities": [],
+      "skipped": [
+        {
+          "kind": "park",
+          "reason": "151m > 80m",
+          "name": "Civic Center Community Conservation Park",
+          "distanceM": 151,
+          "osmWay": "way/733418601",
+          "tags": {
+            "leisure": "park",
+            "name": "Civic Center Community Conservation Park"
+          }
+        }
+      ]
+    },
+    {
+      "id": "osm-a6540511fa42",
+      "osmId": "way/735375945",
+      "lat": 34.067408,
+      "lon": -117.66031,
+      "primaryStreet": "North San Antonio Avenue",
+      "before": {
+        "name": "Playground \u00b7 North San Antonio Avenue & West E Street",
+        "areaLabel": "Ontario \u00b7 James R Bryant Park \u00b7 North San Antonio Avenue & West E Street"
+      },
+      "after": {
+        "name": "Playground \u00b7 North San Antonio Avenue & West E Street",
+        "areaLabel": "Ontario \u00b7 James R Bryant Park \u00b7 North San Antonio Avenue & West E Street"
+      },
+      "crossStreet": {
+        "name": "West E Street",
+        "distanceM": 67,
+        "osmWay": "way/7375440",
+        "tags": {
+          "highway": "residential",
+          "name": "West E Street"
+        }
+      },
+      "namedPark": {
+        "name": "James R Bryant Park",
+        "distanceM": 20,
+        "osmWay": "way/735375943",
+        "tags": {
+          "leisure": "park",
+          "name": "James R Bryant Park"
+        }
+      },
+      "amenities": [],
+      "skipped": [
+        {
+          "kind": "pitch",
+          "reason": "68m > 50m",
+          "label": "basketball court",
+          "name": null,
+          "distanceM": 68,
+          "osmWay": "way/735375946",
+          "tags": {
+            "leisure": "pitch",
+            "sport": "basketball",
+            "access": "yes"
+          }
+        },
+        {
+          "kind": "pitch",
+          "reason": "54m > 50m",
+          "label": "tennis court",
+          "name": null,
+          "distanceM": 54,
+          "osmWay": "way/735375947",
+          "tags": {
+            "leisure": "pitch",
+            "sport": "tennis",
+            "access": "yes"
+          }
+        }
+      ]
+    },
+    {
+      "id": "osm-eceac422d20a",
+      "osmId": "way/886361344",
+      "lat": 34.033258,
+      "lon": -117.686797,
+      "primaryStreet": "Philadelphia Street",
+      "before": {
+        "name": "Playground \u00b7 Philadelphia Street & Otsego Lane",
+        "areaLabel": "Ontario \u00b7 Philadelphia Street & Otsego Lane"
+      },
+      "after": {
+        "name": "Playground \u00b7 Philadelphia Street & Otsego Lane",
+        "areaLabel": "Ontario \u00b7 Philadelphia Street & Otsego Lane"
+      },
+      "crossStreet": {
+        "name": "Otsego Lane",
+        "distanceM": 46,
+        "osmWay": "way/180526627",
+        "tags": {
+          "highway": "residential",
+          "name": "Otsego Lane"
+        }
+      },
+      "namedPark": null,
+      "amenities": [],
+      "skipped": []
+    },
+    {
+      "id": "osm-7a6be07f9359",
+      "osmId": "way/736377750",
+      "lat": 34.033638,
+      "lon": -117.618257,
+      "primaryStreet": "Pinehurst Place",
+      "before": {
+        "name": "Playground \u00b7 Pinehurst Place & East Philadelphia Street",
+        "areaLabel": "Ontario \u00b7 Parkwood HOA Park \u00b7 Pinehurst Place & East Philadelphia Street"
+      },
+      "after": {
+        "name": "Playground \u00b7 Pinehurst Place & East Philadelphia Street",
+        "areaLabel": "Ontario \u00b7 Parkwood HOA Park \u00b7 Pinehurst Place & East Philadelphia Street"
+      },
+      "crossStreet": {
+        "name": "East Philadelphia Street",
+        "distanceM": 43,
+        "osmWay": "way/100910252",
+        "tags": {
+          "highway": "tertiary",
+          "name": "East Philadelphia Street"
+        }
+      },
+      "namedPark": {
+        "name": "Parkwood HOA Park",
+        "distanceM": 14,
+        "osmWay": "way/100795874",
+        "tags": {
+          "leisure": "park",
+          "name": "Parkwood HOA Park"
+        }
+      },
+      "amenities": [],
+      "skipped": []
+    },
+    {
+      "id": "osm-2863a3292f2f",
+      "osmId": "way/737155722",
+      "lat": 34.03611,
+      "lon": -117.636431,
+      "primaryStreet": "South Bon View Avenue",
+      "before": {
+        "name": "Playground \u00b7 South Bon View Avenue",
+        "areaLabel": "Ontario \u00b7 South Bon View Park \u00b7 South Bon View Avenue"
+      },
+      "after": {
+        "name": "Playground \u00b7 South Bon View Avenue",
+        "areaLabel": "Ontario \u00b7 South Bon View Park \u00b7 South Bon View Avenue"
+      },
+      "crossStreet": null,
+      "namedPark": {
+        "name": "South Bon View Park",
+        "distanceM": 38,
+        "osmWay": "way/737155720",
+        "tags": {
+          "leisure": "park",
+          "name": "South Bon View Park"
+        }
+      },
+      "amenities": [],
+      "skipped": [
+        {
+          "kind": "cross_street",
+          "reason": "nearest other road 121m > 100m",
+          "name": "East Spruce Street",
+          "distanceM": 121,
+          "osmWay": "way/180532488",
+          "tags": {
+            "highway": "residential",
+            "name": "East Spruce Street"
+          }
+        }
+      ]
+    },
+    {
+      "id": "osm-3e2d55205ae3",
+      "osmId": "way/741775261",
+      "lat": 34.058273,
+      "lon": -117.646988,
+      "primaryStreet": "South Cherry Avenue",
+      "before": {
+        "name": "Playground \u00b7 South Cherry Avenue & East Sunkist Street",
+        "areaLabel": "Ontario \u00b7 Sam Alba Memorial Park \u00b7 South Cherry Avenue & East Sunkist Street \u00b7 basketball court \u00b7 baseball field"
+      },
+      "after": {
+        "name": "Playground \u00b7 South Cherry Avenue & East Sunkist Street",
+        "areaLabel": "Ontario \u00b7 Sam Alba Memorial Park \u00b7 South Cherry Avenue & East Sunkist Street \u00b7 basketball court \u00b7 baseball field"
+      },
+      "crossStreet": {
+        "name": "East Sunkist Street",
+        "distanceM": 41,
+        "osmWay": "way/7523207",
+        "tags": {
+          "highway": "residential",
+          "name": "East Sunkist Street"
+        }
+      },
+      "namedPark": {
+        "name": "Sam Alba Memorial Park",
+        "distanceM": 14,
+        "osmWay": "way/144176441",
+        "tags": {
+          "leisure": "park",
+          "name": "Sam Alba Memorial Park"
+        }
+      },
+      "amenities": [
+        {
+          "name": null,
+          "distanceM": 17,
+          "osmWay": "way/741775257",
+          "tags": {
+            "leisure": "pitch",
+            "sport": "basketball",
+            "access": "yes"
+          },
+          "label": "basketball court"
+        },
+        {
+          "name": null,
+          "distanceM": 44,
+          "osmWay": "way/741775262",
+          "tags": {
+            "leisure": "pitch",
+            "sport": "baseball"
+          },
+          "label": "baseball field"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "id": "osm-173d7a5c697b",
+      "osmId": "way/492721534",
+      "lat": 34.052935,
+      "lon": -117.664099,
+      "primaryStreet": "South Cypress Avenue",
+      "before": {
+        "name": "Playground \u00b7 South Cypress Avenue",
+        "areaLabel": "Ontario \u00b7 Cypress Park \u00b7 South Cypress Avenue \u00b7 basketball court"
+      },
+      "after": {
+        "name": "Playground \u00b7 South Cypress Avenue & West Ralston Street",
+        "areaLabel": "Ontario \u00b7 Cypress Park \u00b7 South Cypress Avenue & West Ralston Street \u00b7 basketball court"
+      },
+      "crossStreet": {
+        "name": "West Ralston Street",
+        "distanceM": 91,
+        "osmWay": "way/7213387",
+        "tags": {
+          "highway": "residential",
+          "name": "West Ralston Street"
+        }
+      },
+      "namedPark": {
+        "name": "Cypress Park",
+        "distanceM": 39,
+        "osmWay": "way/144175823",
+        "tags": {
+          "leisure": "park",
+          "name": "Cypress Park"
+        }
+      },
+      "amenities": [
+        {
+          "name": null,
+          "distanceM": 33,
+          "osmWay": "way/492720131",
+          "tags": {
+            "leisure": "pitch",
+            "sport": "basketball"
+          },
+          "label": "basketball court"
+        }
+      ],
+      "skipped": [
+        {
+          "kind": "pitch",
+          "reason": "sport='volleyball' unused",
+          "name": null,
+          "distanceM": 17,
+          "osmWay": "way/742053953",
+          "tags": {
+            "leisure": "pitch",
+            "sport": "volleyball",
+            "access": "yes"
+          }
+        }
+      ]
+    },
+    {
+      "id": "osm-28ad6bbb5d78",
+      "osmId": "way/492725428",
+      "lat": 34.048714,
+      "lon": -117.654027,
+      "primaryStreet": "South Fern Avenue",
+      "before": {
+        "name": "Playground \u00b7 South Fern Avenue & Montezuma Street",
+        "areaLabel": "Ontario \u00b7 De Anza Park \u00b7 South Fern Avenue & Montezuma Street \u00b7 basketball court"
+      },
+      "after": {
+        "name": "Playground \u00b7 South Fern Avenue & Montezuma Street",
+        "areaLabel": "Ontario \u00b7 De Anza Park \u00b7 South Fern Avenue & Montezuma Street \u00b7 basketball court"
+      },
+      "crossStreet": {
+        "name": "Montezuma Street",
+        "distanceM": 83,
+        "osmWay": "way/7305447",
+        "tags": {
+          "highway": "residential",
+          "name": "Montezuma Street"
+        }
+      },
+      "namedPark": {
+        "name": "De Anza Park",
+        "distanceM": 54,
+        "osmWay": "way/144175851",
+        "tags": {
+          "leisure": "park",
+          "name": "De Anza Park"
+        }
+      },
+      "amenities": [
+        {
+          "name": null,
+          "distanceM": 21,
+          "osmWay": "way/492725423",
+          "tags": {
+            "leisure": "pitch",
+            "sport": "basketball"
+          },
+          "label": "basketball court"
+        }
+      ],
+      "skipped": [
+        {
+          "kind": "pitch",
+          "reason": "57m > 50m",
+          "label": "soccer field",
+          "name": null,
+          "distanceM": 57,
+          "osmWay": "way/492725424",
+          "tags": {
+            "leisure": "pitch",
+            "sport": "soccer"
+          }
+        },
+        {
+          "kind": "pitch",
+          "reason": "117m > 50m",
+          "label": "baseball field",
+          "name": null,
+          "distanceM": 117,
+          "osmWay": "way/492725426",
+          "tags": {
+            "leisure": "pitch",
+            "sport": "baseball"
+          }
+        },
+        {
+          "kind": "pitch",
+          "reason": "sport='volleyball' unused",
+          "name": null,
+          "distanceM": 56,
+          "osmWay": "way/741775285",
+          "tags": {
+            "leisure": "pitch",
+            "sport": "volleyball",
+            "access": "yes"
+          }
+        }
+      ]
+    },
+    {
+      "id": "osm-73c8be7b8ef5",
+      "osmId": "way/469809043",
+      "lat": 34.035161,
+      "lon": -117.675149,
+      "primaryStreet": "South Oaks Avenue",
+      "before": {
+        "name": "Playground \u00b7 South Oaks Avenue",
+        "areaLabel": "Ontario \u00b7 Homer F. Briggs Park \u00b7 South Oaks Avenue"
+      },
+      "after": {
+        "name": "Playground \u00b7 South Oaks Avenue",
+        "areaLabel": "Ontario \u00b7 Homer F. Briggs Park \u00b7 South Oaks Avenue"
+      },
+      "crossStreet": null,
+      "namedPark": {
+        "name": "Homer F. Briggs Park",
+        "distanceM": 64,
+        "osmWay": "way/144176032",
+        "tags": {
+          "leisure": "park",
+          "name": "Homer F. Briggs Park"
+        }
+      },
+      "amenities": [],
+      "skipped": [
+        {
+          "kind": "cross_street",
+          "reason": "nearest other road 120m > 100m",
+          "name": "West Spruce Court",
+          "distanceM": 120,
+          "osmWay": "way/180193937",
+          "tags": {
+            "highway": "residential",
+            "name": "West Spruce Court"
+          }
+        },
+        {
+          "kind": "pitch",
+          "reason": "55m > 50m",
+          "label": "basketball court",
+          "name": null,
+          "distanceM": 55,
+          "osmWay": "way/469809041",
+          "tags": {
+            "leisure": "pitch",
+            "sport": "basketball"
+          }
+        },
+        {
+          "kind": "pitch",
+          "reason": "79m > 50m",
+          "label": "baseball field",
+          "name": null,
+          "distanceM": 79,
+          "osmWay": "way/469809046",
+          "tags": {
+            "leisure": "pitch",
+            "sport": "baseball"
+          }
+        }
+      ]
+    },
+    {
+      "id": "osm-677b0a9ae6d0",
+      "osmId": "way/770753216",
+      "lat": 34.091271,
+      "lon": -117.716325,
+      "primaryStreet": "Spring Street",
+      "before": {
+        "name": "Playground \u00b7 Spring Street",
+        "areaLabel": "Ontario \u00b7 Spring Street \u00b7 soccer field \u00b7 basketball court"
+      },
+      "after": {
+        "name": "Playground \u00b7 Spring Street & Springfield Street",
+        "areaLabel": "Ontario \u00b7 soccer field \u00b7 Spring Street & Springfield Street \u00b7 basketball court"
+      },
+      "crossStreet": {
+        "name": "Springfield Street",
+        "distanceM": 97,
+        "osmWay": "way/13329437",
+        "tags": {
+          "highway": "residential",
+          "name": "Springfield Street"
+        }
+      },
+      "namedPark": null,
+      "amenities": [
+        {
+          "name": null,
+          "distanceM": 25,
+          "osmWay": "way/770753215",
+          "tags": {
+            "leisure": "pitch",
+            "sport": "soccer"
+          },
+          "label": "soccer field"
+        },
+        {
+          "name": null,
+          "distanceM": 38,
+          "osmWay": "way/770753221",
+          "tags": {
+            "leisure": "pitch",
+            "sport": "basketball"
+          },
+          "label": "basketball court"
+        }
+      ],
+      "skipped": [
+        {
+          "kind": "pitch",
+          "reason": "sport='american_handball' unused",
+          "name": null,
+          "distanceM": 15,
+          "osmWay": "way/770753218",
+          "tags": {
+            "leisure": "pitch",
+            "sport": "american_handball"
+          }
+        },
+        {
+          "kind": "pitch",
+          "reason": "56m > 50m",
+          "label": "basketball court",
+          "name": null,
+          "distanceM": 56,
+          "osmWay": "way/770753220",
+          "tags": {
+            "leisure": "pitch",
+            "sport": "basketball"
+          }
+        }
+      ]
+    },
+    {
+      "id": "osm-bf527679355d",
+      "osmId": "way/442521178",
+      "lat": 34.064186,
+      "lon": -117.700354,
+      "primaryStreet": "Tudor Avenue",
+      "before": {
+        "name": "Playground \u00b7 Tudor Avenue & Manzanita Street",
+        "areaLabel": "Ontario \u00b7 Tudor Avenue & Manzanita Street"
+      },
+      "after": {
+        "name": "Playground \u00b7 Tudor Avenue & Manzanita Street",
+        "areaLabel": "Ontario \u00b7 Tudor Avenue & Manzanita Street"
+      },
+      "crossStreet": {
+        "name": "Manzanita Street",
+        "distanceM": 48,
+        "osmWay": "way/7329320",
+        "tags": {
+          "highway": "residential",
+          "name": "Manzanita Street"
+        }
+      },
+      "namedPark": null,
+      "amenities": [],
+      "skipped": []
+    },
+    {
+      "id": "osm-73716c8b7333",
+      "osmId": "way/858675288",
+      "lat": 34.10917,
+      "lon": -117.539238,
+      "primaryStreet": "Victoria Gardens Lane",
+      "before": {
+        "name": "Playground \u00b7 Victoria Gardens Lane",
+        "areaLabel": "Ontario \u00b7 Central North \u00b7 Victoria Gardens Lane"
+      },
+      "after": {
+        "name": "Playground \u00b7 Victoria Gardens Lane",
+        "areaLabel": "Ontario \u00b7 Central North \u00b7 Victoria Gardens Lane"
+      },
+      "crossStreet": null,
+      "namedPark": null,
+      "amenities": [],
+      "skipped": [
+        {
+          "kind": "pool",
+          "reason": "untagged access and area 101m\u00b2 < 120",
+          "label": "pool",
+          "name": null,
+          "distanceM": 20,
+          "osmWay": "way/37658439",
+          "tags": {
+            "leisure": "swimming_pool"
+          }
+        },
+        {
+          "kind": "pool",
+          "reason": "untagged access and area 4m\u00b2 < 120",
+          "label": "pool",
+          "name": null,
+          "distanceM": 9,
+          "osmWay": "way/858675283",
+          "tags": {
+            "leisure": "swimming_pool"
+          }
+        }
+      ]
+    },
+    {
+      "id": "osm-ae51e2d99fbe",
+      "osmId": "way/1378177414",
+      "lat": 34.026741,
+      "lon": -117.704697,
+      "primaryStreet": "Walnut Avenue",
+      "before": {
+        "name": "Playground \u00b7 Walnut Avenue",
+        "areaLabel": "Ontario \u00b7 Walnut Park \u00b7 Walnut Avenue \u00b7 basketball court"
+      },
+      "after": {
+        "name": "Playground \u00b7 Walnut Avenue & Delphey Avenue",
+        "areaLabel": "Ontario \u00b7 Walnut Park \u00b7 Walnut Avenue & Delphey Avenue \u00b7 basketball court"
+      },
+      "crossStreet": {
+        "name": "Delphey Avenue",
+        "distanceM": 100,
+        "osmWay": "way/7497542",
+        "tags": {
+          "highway": "residential",
+          "name": "Delphey Avenue"
+        }
+      },
+      "namedPark": {
+        "name": "Walnut Park",
+        "distanceM": 50,
+        "osmWay": "way/144176990",
+        "tags": {
+          "leisure": "park",
+          "name": "Walnut Park"
+        }
+      },
+      "amenities": [
+        {
+          "name": null,
+          "distanceM": 17,
+          "osmWay": "way/1378177412",
+          "tags": {
+            "leisure": "pitch",
+            "sport": "basketball"
+          },
+          "label": "basketball court"
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "id": "osm-fa823e37e5fc",
+      "osmId": "way/492722446",
+      "lat": 34.036728,
+      "lon": -117.664371,
+      "primaryStreet": "West la Roda Court",
+      "before": {
+        "name": "Playground \u00b7 West la Roda Court",
+        "areaLabel": "Ontario \u00b7 Del Rancho Park \u00b7 West la Roda Court"
+      },
+      "after": {
+        "name": "Playground \u00b7 West la Roda Court & South Cypress Avenue",
+        "areaLabel": "Ontario \u00b7 Del Rancho Park \u00b7 West la Roda Court & South Cypress Avenue"
+      },
+      "crossStreet": {
+        "name": "South Cypress Avenue",
+        "distanceM": 97,
+        "osmWay": "way/7300499",
+        "tags": {
+          "highway": "residential",
+          "name": "South Cypress Avenue"
+        }
+      },
+      "namedPark": {
+        "name": "Del Rancho Park",
+        "distanceM": 31,
+        "osmWay": "way/144175883",
+        "tags": {
+          "leisure": "park",
+          "name": "Del Rancho Park"
+        }
+      },
+      "amenities": [],
+      "skipped": [
+        {
+          "kind": "pitch",
+          "reason": "81m > 50m",
+          "label": "baseball field",
+          "name": null,
+          "distanceM": 81,
+          "osmWay": "way/734109775",
+          "tags": {
+            "leisure": "pitch",
+            "sport": "baseball"
+          }
+        },
+        {
+          "kind": "pitch",
+          "reason": "sport='softball' unused",
+          "name": null,
+          "distanceM": 78,
+          "osmWay": "way/734109776",
+          "tags": {
+            "leisure": "pitch",
+            "sport": "softball"
+          }
+        },
+        {
+          "kind": "pitch",
+          "reason": "181m > 50m",
+          "label": "tennis court",
+          "name": null,
+          "distanceM": 181,
+          "osmWay": "way/1418297503",
+          "tags": {
+            "leisure": "pitch",
+            "sport": "tennis"
+          }
+        },
+        {
+          "kind": "pitch",
+          "reason": "170m > 50m",
+          "label": "tennis court",
+          "name": null,
+          "distanceM": 170,
+          "osmWay": "way/1418297504",
+          "tags": {
+            "leisure": "pitch",
+            "sport": "tennis"
+          }
+        },
+        {
+          "kind": "pitch",
+          "reason": "147m > 50m",
+          "label": "tennis court",
+          "name": null,
+          "distanceM": 147,
+          "osmWay": "way/1418297505",
+          "tags": {
+            "leisure": "pitch",
+            "sport": "tennis"
+          }
+        },
+        {
+          "kind": "pitch",
+          "reason": "159m > 50m",
+          "label": "tennis court",
+          "name": null,
+          "distanceM": 159,
+          "osmWay": "way/1418297506",
+          "tags": {
+            "leisure": "pitch",
+            "sport": "tennis"
+          }
+        }
+      ]
+    },
+    {
+      "id": "osm-06e8602d3d22",
+      "osmId": "way/1022468884",
+      "lat": 34.104893,
+      "lon": -117.517381,
+      "primaryStreet": "Winslow Drive",
+      "before": {
+        "name": "Playground \u00b7 Winslow Drive",
+        "areaLabel": "Ontario \u00b7 Eastside \u00b7 Winslow Drive"
+      },
+      "after": {
+        "name": "Playground \u00b7 Winslow Drive",
+        "areaLabel": "Ontario \u00b7 Eastside \u00b7 Winslow Drive"
+      },
+      "crossStreet": null,
+      "namedPark": null,
+      "amenities": [],
+      "skipped": [
+        {
+          "kind": "cross_street",
+          "reason": "nearest other road 106m > 100m",
+          "name": "Pecan Avenue",
+          "distanceM": 106,
+          "osmWay": "way/369609189",
+          "tags": {
+            "access": "private",
+            "highway": "residential",
+            "name": "Pecan Avenue"
+          }
+        },
+        {
+          "kind": "pool",
+          "reason": "131m > 70m",
+          "label": "pool",
+          "name": null,
+          "distanceM": 131,
+          "osmWay": "way/1022468877",
+          "tags": {
+            "leisure": "swimming_pool"
+          }
+        },
+        {
+          "kind": "pool",
+          "reason": "130m > 70m",
+          "label": "pool",
+          "name": null,
+          "distanceM": 130,
+          "osmWay": "way/1022468878",
+          "tags": {
+            "leisure": "swimming_pool"
+          }
+        },
+        {
+          "kind": "pitch",
+          "reason": "access=private",
+          "name": null,
+          "distanceM": 140,
+          "osmWay": "way/1022468879",
+          "tags": {
+            "leisure": "pitch",
+            "sport": "basketball",
+            "access": "private"
+          }
+        }
+      ]
+    }
+  ]
+}

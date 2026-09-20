@@ -12,6 +12,8 @@ export type Venue = {
   venueType: VenueType;
   openUntil: string;
   adultsPresent: number;
+  /** Nearby RPC only — rounded meters from this phone, never a peer pin. */
+  distanceM?: number;
 };
 
 export const VENUE_TYPE_LABEL: Record<VenueType, string> = {

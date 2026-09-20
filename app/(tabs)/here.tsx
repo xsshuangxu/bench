@@ -12,6 +12,7 @@ import { useApp } from '@/context/AppContext';
 import { isDemoUnlimited } from '@/lib/entitlements';
 import { getForegroundFix } from '@/lib/foregroundLocation';
 import { listVenuesForHere } from '@/lib/hereVenueList';
+import { formatDistanceM } from '@/lib/venueLocator';
 import { overlapTopics } from '@/lib/mockData';
 import { loadNearbyVenues } from '@/lib/venues';
 import type { AdultProfile, PresenceMinutes, Venue } from '@/types/bench';
@@ -104,6 +105,9 @@ function VenueCard({
           <Text style={styles.venueArea}>{venue.areaLabel}</Text>
 
           <View style={styles.venueMetaRow}>
+            {venue.distanceM != null ? (
+              <Text style={styles.venueMeta}>{formatDistanceM(venue.distanceM)}</Text>
+            ) : null}
             <Text style={styles.venueMeta}>Open until {venue.openUntil}</Text>
             <Text style={[styles.venuePresence, quiet && styles.venuePresenceQuiet]}>
               {quiet ? 'Quiet right now' : `~${venue.adultsPresent} adults may be around`}

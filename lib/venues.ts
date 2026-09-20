@@ -16,9 +16,9 @@ function rankName(name: string): number {
   return 1;
 }
 
-function mapRow(row: DirectoryRow): Venue {
+function mapRow(row: DirectoryRow, distanceM?: number): Venue {
   const peers = adultsAtVenue(row.public_id).length;
-  return {
+  const venue: Venue = {
     id: row.public_id,
     name: row.name,
     areaLabel: row.area_label,
@@ -26,6 +26,10 @@ function mapRow(row: DirectoryRow): Venue {
     openUntil: '18:00',
     adultsPresent: peers,
   };
+  if (typeof distanceM === 'number' && Number.isFinite(distanceM)) {
+    venue.distanceM = Math.max(0, Math.round(distanceM));
+  }
+  return venue;
 }
 
 export type VenueLoadResult = {
@@ -55,7 +59,9 @@ export async function loadNearbyVenues(
 
   if (error || !data?.length) return [];
 
-  return sanitizeVenues((data as NearbyRow[]).map(mapRow));
+  return sanitizeVenues(
+    (data as NearbyRow[]).map((row) => mapRow(row, row.distance_m)),
+  );
 }
 
 /**

@@ -11,12 +11,15 @@
 | `data/venues/ie-west.server.json` | Same rows + lat/lon + `checkinRadiusM` for PostGIS |
 | `supabase/seeds/ie_west_venues.sql` | Insert/upsert into `public.venues` |
 | `scripts/fetch-osm-venues.py` | Re-fetch from OSM Overpass + park-name enrichment |
+| `scripts/enrich-osm-locators.py` | OSM map extracts → cross-street / park / on-site amenity, or skip |
+| `data/venues/ie-west.locators.json` | Per-site OSM way ids + meters for every feature we kept or skipped |
 | `lib/mockData.ts` | App loads client seed; demo peers on a few named hubs |
 
 ### Coverage snapshot (this fetch)
 
 - **Source:** OSM `leisure=playground` (ODbL). Official / park names stay as the card title.  
-- Street-only tot-lots use **`Playground · {street}`** (Maps: search the street, not a fake POI).  
+- Street-only tot-lots use **`Playground · {street}`**, or **`Playground · {street} & {cross}`** when OSM has a second named road within 100 m.  
+- On-site **pool / court / named park** appear on the card **only** when that OSM object is tagged and inside a tight meter gate. Private backyard pools are never used. Evidence: `data/venues/ie-west.locators.json`.  
 - Indoor / trampoline chains: `supabase/seeds/ie_west_indoor.sql` (Sky Zone, Kids Empire, LOL Kids Club, Get Air, iPlayology). No cafés.  
 - **Counts:** ~185 outdoor + 5 indoor. Eastvale · Ontario · Norco plus nearby RC / Corona.  
 
@@ -35,7 +38,9 @@ Schema already has `location geography` + `checkin_radius_m` (`supabase/migratio
 
 ```bash
 python3 scripts/fetch-osm-venues.py
-# then regenerate SQL if needed (script can be extended) or re-run the python block in CI later
+python3 scripts/rewrite-display-names.py
+python3 scripts/enrich-osm-locators.py   # OSM map extracts; skip if a tag is missing
+python3 scripts/test_osm_locators.py
 ```
 
 ## Next engineering (after this seed)

@@ -28,15 +28,15 @@ describe('sanitizeVenues', () => {
     );
   });
 
-  it('drops exact name+area duplicates but keeps numbered tot-lots', () => {
+  it('keeps distinct OSM ids even when the street title matches', () => {
     const rows = sanitizeVenues([
       venue({ id: '1', name: 'Fairfield Ranch Park Playground (1)' }),
       venue({ id: '2', name: 'Fairfield Ranch Park Playground (2)' }),
       venue({ id: '3', name: 'Fairfield Ranch Park Playground (1)' }),
     ]);
     assert.deepEqual(
-      rows.map((v) => v.name),
-      ['Fairfield Ranch Park Playground (1)', 'Fairfield Ranch Park Playground (2)'],
+      rows.map((v) => v.id),
+      ['1', '2', '3'],
     );
   });
 });
