@@ -96,6 +96,8 @@ Every field is a drop-off risk. Prefer:
 - Foreground only after “Find my playground”
 - Presence is venue-level (`venue_id`), not a moving person on a map
 - Raw lookup coordinates: short-lived abuse prevention at most; never to peers or analytics
+- **Missing-play reports** (coverage gap only): server-only point for ops review. Never published as a venue. Never shown to peers.
+- **Satellite (next native):** public playground coordinates may go to the confirming user’s device so Apple Maps can pin **listed** sites. That is not a peer pin. Users cannot long-press to add a place.
 
 ---
 

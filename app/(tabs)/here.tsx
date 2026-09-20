@@ -12,7 +12,12 @@ import { useApp } from '@/context/AppContext';
 import { isDemoUnlimited } from '@/lib/entitlements';
 import { getForegroundFix } from '@/lib/foregroundLocation';
 import { PadSketch } from '@/components/ui/PadSketch';
-import { isCoverageGap, listVenuesForHere, ON_PAD_M } from '@/lib/hereVenueList';
+import {
+  isCoverageGap,
+  listVenuesForHere,
+  ON_PAD_M,
+  shouldOfferMissingPlayReport,
+} from '@/lib/hereVenueList';
 import { formatDistanceM } from '@/lib/venueLocator';
 import { padsForSketch } from '@/lib/venueSketch';
 import { overlapTopics } from '@/lib/mockData';
@@ -155,6 +160,7 @@ export default function HereScreen() {
   const [locNote, setLocNote] = useState<string | null>(null);
   const [lastFix, setLastFix] = useState<{ lat: number; lon: number } | null>(null);
   const [reporting, setReporting] = useState(false);
+  const [reportArmed, setReportArmed] = useState(false);
 
   const activeVenue = venues.find((v) => v.id === activeVenueId);
   const canBrowse = sessionTopics.length >= 1;
@@ -177,6 +183,11 @@ export default function HereScreen() {
 
   const sketchPads = useMemo(() => padsForSketch(listedVenues), [listedVenues]);
   const coverageGap = isCoverageGap(nearby) && !query.trim() && !showAllVenues;
+  const offerMissingReport = shouldOfferMissingPlayReport({
+    nearby,
+    query,
+    showAll: showAllVenues,
+  });
 
   useEffect(() => {
     if (hereOpen) return;
@@ -215,6 +226,10 @@ export default function HereScreen() {
     };
   }, [hereOpen]);
 
+  useEffect(() => {
+    if (!offerMissingReport) setReportArmed(false);
+  }, [offerMissingReport]);
+
   const toggleTopic = (topic: string) => {
     setSessionTopics(
       sessionTopics.includes(topic)
@@ -242,6 +257,7 @@ export default function HereScreen() {
 
   const confirmVenue = (venueId: string) => {
     setMissingNote(null);
+    setReportArmed(false);
     const result = openHere(venueId);
     if (!result.ok) {
       setError(result.reason ?? 'Unable to open Here');
@@ -257,7 +273,11 @@ export default function HereScreen() {
   };
 
   const submitMissingPlay = async () => {
-    if (reporting) return;
+    if (reporting || !offerMissingReport) return;
+    if (!reportArmed) {
+      setReportArmed(true);
+      return;
+    }
     setReporting(true);
     const fix = lastFix ?? (await getForegroundFix());
     if (!fix) {
@@ -267,9 +287,10 @@ export default function HereScreen() {
     }
     const ok = await reportMissingPlay(fix.lat, fix.lon);
     setReporting(false);
+    setReportArmed(false);
     setMissingNote(
       ok
-        ? 'Got it — this spot is flagged for review. We will not invent a playground name. Parent–child play places only, no cafés.'
+        ? 'Flagged for review only. This does not list a venue. We check it against satellite / OSM — parent–child play pads only, never a café, sidewalk, or home.'
         : 'Could not send the report. Try again in a moment.',
     );
   };
@@ -424,7 +445,7 @@ export default function HereScreen() {
     <Screen scroll contentStyle={styles.tabPad}>
       <HeroCopy
         title="Confirm your playground"
-        subtitle="We’ll rank pads by how far they are from this phone. You still tap I’m here — other people never see your coordinates."
+        subtitle="Listed playgrounds near this phone first. You tap I’m here. Satellite will help you recognize those pads — it will not save an arbitrary GPS point as a venue."
       />
 
       <Text style={styles.stepLabel}>Which venue are you at?</Text>
@@ -449,9 +470,8 @@ export default function HereScreen() {
         <View style={styles.emptyCard}>
           <Text style={styles.emptyTitle}>No listed playground here</Text>
           <Text style={styles.emptyBody}>
-            New HOAs are often missing until we verify a real tot-lot. We will not fake a
-            name. Report this play spot — coordinates stay on the server, never shown to
-            other people.
+            Standing here does not add a venue. New HOA tot-lots are uncommon; we fill them
+            from maps and ops, not by dropping your GPS. We will not invent a name.
           </Text>
           {listedVenues.length > 0 ? (
             <Text style={styles.emptyBody}>Closest on file is below, with meters from this phone.</Text>
@@ -475,11 +495,23 @@ export default function HereScreen() {
         ))}
       </View>
 
-      <Pressable onPress={submitMissingPlay} disabled={reporting} accessibilityRole="button">
-        <Text style={styles.missingLink}>
-          {reporting ? 'Sending…' : 'Venue not listed? Report a missing play spot'}
+      {offerMissingReport ? (
+        <Pressable onPress={submitMissingPlay} disabled={reporting} accessibilityRole="button">
+          <Text style={styles.missingLink}>
+            {reporting
+              ? 'Sending…'
+              : reportArmed
+                ? 'Confirm: this is a children’s play pad, not a café or sidewalk'
+                : 'This tot-lot is missing from our list'}
+          </Text>
+        </Pressable>
+      ) : null}
+      {offerMissingReport && reportArmed && !reporting ? (
+        <Text style={styles.missingBody}>
+          This only flags the block for review. Homes, sidewalks, and cafés are not GoodTen
+          places. Other people never see these coordinates.
         </Text>
-      </Pressable>
+      ) : null}
       {missingNote ? <Text style={styles.missingBody}>{missingNote}</Text> : null}
 
       <Button

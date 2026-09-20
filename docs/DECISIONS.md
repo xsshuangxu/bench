@@ -155,3 +155,23 @@ Waiting for people to map HOA pools is not a launch path. Here now:
 User still taps I’m here. GPS error 15–40 m cannot auto-pick two pads on the same block — the sketch + meters + tap is the honest picker. Satellite MapKit is the next **native** binary, not this OTA.
 
 If the nearest listed pad is farther than 400 m (or none in range), Here says **no listed playground here** instead of dumping Eastvale · Ontario · Norco. Report stores a server-only point (`report_missing_play`); it does not auto-publish a venue.
+
+## 2026-09-20 — Satellite recognizes listed pads; users never fill the address book
+
+Waiting on user willingness to complete the venue map (OSM volunteers, long-press pin-drop, or “save my GPS”) is the wrong launch path. GoodTen lowers **pick** cost, not **inventory** cost.
+
+**Inventory (ops, not the person standing there)**
+
+- Seed from OSM playgrounds + indoor play chains + operator SQL. Expand bbox the same way.
+- Unnamed tot-lots stay listed with `Playground · {street}` / `& {cross}` when a named road is tagged ≤ 100 m. Extra 地物 only from tagged OSM.
+- A new HOA with nothing on file is **rare and honest** — empty Here, no invented name, no Eastvale dump.
+- `user_created_venues_enabled` stays **off**. `report_missing_play` is an ops queue: offered **only** in a coverage gap (listed pad > 400 m or none), two-step confirm, 80 m / 24 h collapse. Never auto-publishes. Cafés, sidewalks, homes, and “I am standing here” are not GoodTen places.
+
+**Pick (low user cost)**
+
+1. Tap Here → nearby **listed** playgrounds (named parks keep official names).
+2. Unnamed pads: street / intersection copy + meters + local sketch (this OTA).
+3. **Next native binary:** satellite (Apple Maps on iOS via `expo-maps`, still alpha, not Expo Go, not this TestFlight). Pins are **only** those listed venues. Tap a pin = I’m here. No long-press add, no drag-to-create, no “save this location.”
+4. Public playground WGS84 may go to the **confirming user’s device** so MapKit can draw those pins. That is not a peer pin. User GPS and the sketch still never go to other people.
+
+Satellite is a recognition layer on inventory we already trust. It is not a crowd-sourced address book.

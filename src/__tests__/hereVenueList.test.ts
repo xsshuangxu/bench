@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
-import { attachNearbyMetrics, listVenuesForHere } from '../../lib/hereVenueList';
+import { attachNearbyMetrics, listVenuesForHere, shouldOfferMissingPlayReport } from '../../lib/hereVenueList';
 import type { Venue } from '../../types/bench';
 
 function venue(id: string, name: string, extra: Partial<Venue> = {}): Venue {
@@ -77,6 +77,47 @@ describe('listVenuesForHere', () => {
   it('treats an empty nearby result as a coverage gap', () => {
     const rows = listVenuesForHere({ all, nearby: [], query: '', showAll: false });
     assert.equal(rows.length, 0);
+  });
+});
+
+describe('shouldOfferMissingPlayReport', () => {
+  const far = [venue('a', 'American Heroes Park Playground', { distanceM: 1800 })];
+  const close = [venue('h', 'Homecoming Circle Playground', { distanceM: 40 })];
+
+  it('is off when location never ran — do not harvest GPS', () => {
+    assert.equal(
+      shouldOfferMissingPlayReport({ nearby: null, query: '', showAll: false }),
+      false,
+    );
+  });
+
+  it('is off when a listed pad is underfoot', () => {
+    assert.equal(
+      shouldOfferMissingPlayReport({ nearby: close, query: '', showAll: false }),
+      false,
+    );
+  });
+
+  it('is off while searching or browsing the full list', () => {
+    assert.equal(
+      shouldOfferMissingPlayReport({ nearby: far, query: 'heroes', showAll: false }),
+      false,
+    );
+    assert.equal(
+      shouldOfferMissingPlayReport({ nearby: far, query: '', showAll: true }),
+      false,
+    );
+  });
+
+  it('is on only for an honest coverage gap with a phone fix', () => {
+    assert.equal(
+      shouldOfferMissingPlayReport({ nearby: far, query: '', showAll: false }),
+      true,
+    );
+    assert.equal(
+      shouldOfferMissingPlayReport({ nearby: [], query: '', showAll: false }),
+      true,
+    );
   });
 });
 

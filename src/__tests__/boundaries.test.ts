@@ -56,8 +56,9 @@ describe('feature flags', () => {
     assert.equal(isFeatureEnabled('payments_enabled'), false);
   });
 
-  it('allows mock location in demo', () => {
-    assert.equal(FEATURE_FLAGS.mock_location_enabled, true);
+  it('keeps venue pin-drop and satellite map off until a native MapKit build', () => {
+    assert.equal(isFeatureEnabled('user_created_venues_enabled'), false);
+    assert.equal(isFeatureEnabled('here_satellite_map_enabled'), false);
   });
 
   it('keeps demo entitlements unlimited during development', () => {

@@ -54,7 +54,8 @@ type NearbyRow = DirectoryRow & {
 
 /**
  * Rank playgrounds near a one-shot foreground fix. RPC is security definer so
- * `venues.location` never ships to the client or to peers.
+ * `venues.location` never ships to the client or to peers. A later satellite
+ * picker may send nearby *public playground* points to this device only.
  */
 export async function loadNearbyVenues(
   lat: number,
@@ -121,7 +122,7 @@ export async function loadVenues(): Promise<VenueLoadResult> {
   return { venues, source: 'supabase' };
 }
 
-/** Server-only point + optional note. Does not create a public venue. */
+/** Server-only ops flag. Does not create or publish a venue. */
 export async function reportMissingPlay(
   lat: number,
   lon: number,

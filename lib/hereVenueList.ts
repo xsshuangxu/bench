@@ -37,6 +37,21 @@ export function isCoverageGap(nearby: Venue[] | null): boolean {
   return typeof nearest === 'number' && nearest > ON_PAD_M;
 }
 
+/**
+ * Flag-for-review is only for a real coverage gap with a phone fix.
+ * Location-off (`nearby === null`) must not harvest GPS. Search / browse-all
+ * must not look like “drop a pin.” Standing anywhere never creates a venue.
+ */
+export function shouldOfferMissingPlayReport(opts: {
+  nearby: Venue[] | null;
+  query: string;
+  showAll: boolean;
+}): boolean {
+  if (opts.nearby === null) return false;
+  if (opts.query.trim() || opts.showAll) return false;
+  return isCoverageGap(opts.nearby);
+}
+
 /** Nearby-first when the box is empty; search always runs on the full pool. */
 export function listVenuesForHere(opts: {
   all: Venue[];
