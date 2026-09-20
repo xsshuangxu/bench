@@ -37,6 +37,7 @@ EXPO_PUBLIC_SUPABASE_ANON_KEY=eyJ...
 - Coordinates stay on `venues.location` — never peer pins. The client does not select `location` today (meters + east/north only). A later native satellite picker may send **nearby public playground** WGS84 to the confirming device only — still never to peers, still never a user-created pin.
 - `0006` / `0007`: `report_missing_play` is an ops queue (coverage-gap CTA only). Duplicate drops within 80 m / 24 h collapse. It does **not** create a public venue.
 - `0008_nearby_venue_pins.sql`: public playground lat/lon to the confirming device for MapKit. Never to peers. Never a user-created pin.
+- `0009_missing_play_ops.sql`: ops-only view `missing_play_ops` (lat/lon + Apple Maps link + `status`). **Table Editor / SQL Editor only — never the iOS app.** Mark `pending` → `added` / `rejected` after you verify. Does not auto-create a venue.
 - `0004_presence_live.sql`: `open_here_presence` / `adults_at_venue` after I’m here. Enable **Authentication → Anonymous** so two TestFlight devices can see each other before Sign in with Apple.
 
 ## Local web / Expo Go (no TestFlight)
