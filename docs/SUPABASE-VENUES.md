@@ -17,7 +17,7 @@ TestFlight ships a **native binary**. Bundled JS/JSON only updates when you `eas
 1. Create a Supabase project (free tier OK).  
 2. SQL editor: run `supabase/migrations/0001_init.sql` then `0002_venues_public_read.sql` (then `0003`–`0007` if this is a new project).  
 3. SQL editor: run `supabase/seeds/ie_west_venues.sql` then `ie_west_indoor.sql`.  
-   Already-live projects that ran `0006`: also run `0007_missing_play_dedupe.sql` so repeat GPS drops on the same block collapse.  
+   Already-live projects that ran `0006`/`0007`: also run `0008_nearby_venue_pins.sql` so MapKit can pin listed playgrounds.  
 4. Project Settings → API: copy **Project URL** + **anon public** key.  
 5. Put them in EAS secrets / local `.env`:
 
@@ -36,6 +36,7 @@ EXPO_PUBLIC_SUPABASE_ANON_KEY=eyJ...
 - If URL/key missing or request fails → falls back to bundled IE-West seed JSON.  
 - Coordinates stay on `venues.location` — never peer pins. The client does not select `location` today (meters + east/north only). A later native satellite picker may send **nearby public playground** WGS84 to the confirming device only — still never to peers, still never a user-created pin.
 - `0006` / `0007`: `report_missing_play` is an ops queue (coverage-gap CTA only). Duplicate drops within 80 m / 24 h collapse. It does **not** create a public venue.
+- `0008_nearby_venue_pins.sql`: public playground lat/lon to the confirming device for MapKit. Never to peers. Never a user-created pin.
 - `0004_presence_live.sql`: `open_here_presence` / `adults_at_venue` after I’m here. Enable **Authentication → Anonymous** so two TestFlight devices can see each other before Sign in with Apple.
 
 ## Local web / Expo Go (no TestFlight)

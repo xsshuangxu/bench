@@ -19,7 +19,7 @@ const config = {
   ios: {
     supportsTablet: true,
     bundleIdentifier: process.env.IOS_BUNDLE_ID || 'app.goodten.ios',
-    buildNumber: process.env.IOS_BUILD_NUMBER || '7',
+    buildNumber: process.env.IOS_BUILD_NUMBER || '8',
     infoPlist: {
       CFBundleDisplayName: 'GoodTen',
       CFBundleName: 'GoodTen',
@@ -71,6 +71,14 @@ const config = {
           'GoodTen uses your location once to sort nearby playgrounds. You still tap I’m here to confirm. Other people never see your coordinates.',
         isIosBackgroundLocationEnabled: false,
         isAndroidBackgroundLocationEnabled: false,
+      },
+    ],
+    [
+      'expo-maps',
+      {
+        requestLocationPermission: true,
+        locationPermission:
+          'GoodTen uses your location once to sort nearby playgrounds. You still tap I’m here to confirm. Other people never see your coordinates.',
       },
     ],
   ],

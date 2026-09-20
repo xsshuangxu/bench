@@ -18,7 +18,7 @@ function rankName(name: string): number {
 
 function mapRow(
   row: DirectoryRow,
-  extras?: { distanceM?: number; eastM?: number; northM?: number },
+  extras?: { distanceM?: number; eastM?: number; northM?: number; lat?: number; lon?: number },
 ): Venue {
   const peers = adultsAtVenue(row.public_id).length;
   const venue: Venue = {
@@ -38,6 +38,12 @@ function mapRow(
   if (typeof extras?.northM === 'number' && Number.isFinite(extras.northM)) {
     venue.northM = Math.round(extras.northM);
   }
+  if (typeof extras?.lat === 'number' && Number.isFinite(extras.lat)) {
+    venue.lat = extras.lat;
+  }
+  if (typeof extras?.lon === 'number' && Number.isFinite(extras.lon)) {
+    venue.lon = extras.lon;
+  }
   return venue;
 }
 
@@ -52,10 +58,55 @@ type NearbyRow = DirectoryRow & {
   north_m?: number;
 };
 
+type PinRow = { public_id: string; lat?: number; lon?: number };
+
+/**
+ * Public playground WGS84 for this device’s satellite picker.
+ * Peers never receive these points. User GPS is never inserted as a pin.
+ */
+export async function loadNearbyVenuePins(
+  lat: number,
+  lon: number,
+  radiusM = 25000,
+): Promise<Map<string, { lat: number; lon: number }>> {
+  const out = new Map<string, { lat: number; lon: number }>();
+  const supabase = getSupabase();
+  if (!supabase) return out;
+
+  const { data, error } = await supabase.rpc('nearby_venue_pins', {
+    lat,
+    lon,
+    radius_m: radiusM,
+  });
+  if (error || !data?.length) return out;
+
+  for (const row of data as PinRow[]) {
+    const id = row.public_id?.trim();
+    if (!id) continue;
+    if (typeof row.lat !== 'number' || !Number.isFinite(row.lat)) continue;
+    if (typeof row.lon !== 'number' || !Number.isFinite(row.lon)) continue;
+    if (row.lat < -90 || row.lat > 90 || row.lon < -180 || row.lon > 180) continue;
+    out.set(id, { lat: row.lat, lon: row.lon });
+  }
+  return out;
+}
+
+export function mergeVenuePins(
+  venues: Venue[],
+  pins: Map<string, { lat: number; lon: number }>,
+): Venue[] {
+  if (!pins.size) return venues;
+  return venues.map((venue) => {
+    const hit = pins.get(venue.id);
+    if (!hit) return venue;
+    return { ...venue, lat: hit.lat, lon: hit.lon };
+  });
+}
+
 /**
  * Rank playgrounds near a one-shot foreground fix. RPC is security definer so
- * `venues.location` never ships to the client or to peers. A later satellite
- * picker may send nearby *public playground* points to this device only.
+ * `venues.location` is not selected by the directory. Satellite pins use a
+ * separate RPC — public playground points to this device only, never to peers.
  */
 export async function loadNearbyVenues(
   lat: number,

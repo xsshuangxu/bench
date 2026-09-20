@@ -16,12 +16,19 @@ import {
   isCoverageGap,
   listVenuesForHere,
   ON_PAD_M,
+  pinsForSatellite,
   shouldOfferMissingPlayReport,
+  shouldShowSatelliteMap,
 } from '@/lib/hereVenueList';
+import { loadHereSatelliteMap } from '@/lib/loadHereSatelliteMap';
+import { hasNativeAppleMaps } from '@/lib/nativeMaps';
 import { formatDistanceM } from '@/lib/venueLocator';
 import { padsForSketch } from '@/lib/venueSketch';
 import { overlapTopics } from '@/lib/mockData';
-import { loadNearbyVenues, reportMissingPlay } from '@/lib/venues';
+import { loadNearbyVenuePins, loadNearbyVenues, mergeVenuePins, reportMissingPlay } from '@/lib/venues';
+import { isFeatureEnabled } from '@/src/config/featureFlags';
+
+const SatelliteMap = hasNativeAppleMaps() ? loadHereSatelliteMap() : null;
 import type { AdultProfile, PresenceMinutes, Venue } from '@/types/bench';
 import { VENUE_TYPE_LABEL, WILLING_TOPIC_CHIPS } from '@/types/bench';
 
@@ -188,6 +195,13 @@ export default function HereScreen() {
     query,
     showAll: showAllVenues,
   });
+  const satellitePins = useMemo(() => pinsForSatellite(listedVenues), [listedVenues]);
+  const showSatellite = shouldShowSatelliteMap({
+    enabled: isFeatureEnabled('here_satellite_map_enabled'),
+    native: Boolean(SatelliteMap),
+    coverageGap,
+    pins: satellitePins,
+  });
 
   useEffect(() => {
     if (hereOpen) return;
@@ -203,9 +217,10 @@ export default function HereScreen() {
       }
       setLastFix(fix);
       const rows = await loadNearbyVenues(fix.lat, fix.lon);
+      const pins = await loadNearbyVenuePins(fix.lat, fix.lon);
       if (cancelled) return;
       if (rows.length) {
-        setNearby(rows);
+        setNearby(mergeVenuePins(rows, pins));
         const nearest = rows[0]?.distanceM;
         if (typeof nearest === 'number' && nearest > ON_PAD_M) {
           setLocNote(
@@ -445,7 +460,7 @@ export default function HereScreen() {
     <Screen scroll contentStyle={styles.tabPad}>
       <HeroCopy
         title="Confirm your playground"
-        subtitle="Listed playgrounds near this phone first. You tap I’m here. Satellite will help you recognize those pads — it will not save an arbitrary GPS point as a venue."
+        subtitle="Listed playgrounds near this phone first. You tap I’m here on a pin or a card. Satellite cannot save an arbitrary GPS point as a venue."
       />
 
       <Text style={styles.stepLabel}>Which venue are you at?</Text>
@@ -478,7 +493,16 @@ export default function HereScreen() {
           ) : null}
         </View>
       ) : null}
-      {sketchPads.length > 0 ? <PadSketch pads={sketchPads} /> : null}
+      {showSatellite && SatelliteMap && lastFix ? (
+        <SatelliteMap
+          pins={satellitePins}
+          userLat={lastFix.lat}
+          userLon={lastFix.lon}
+          onConfirm={confirmVenue}
+        />
+      ) : sketchPads.length > 0 ? (
+        <PadSketch pads={sketchPads} />
+      ) : null}
       {nearby !== null && !query.trim() ? (
         <Pressable
           onPress={() => setShowAllVenues((v) => !v)}
