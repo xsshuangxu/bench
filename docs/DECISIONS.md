@@ -153,3 +153,5 @@ Waiting for people to map HOA pools is not a launch path. Here now:
 3. Official / street titles stay; OSM amenity text is optional extra when a tag already exists.
 
 User still taps I’m here. GPS error 15–40 m cannot auto-pick two pads on the same block — the sketch + meters + tap is the honest picker. Satellite MapKit is the next **native** binary, not this OTA.
+
+If the nearest listed pad is farther than 400 m (or none in range), Here says **no listed playground here** instead of dumping Eastvale · Ontario · Norco. Report stores a server-only point (`report_missing_play`); it does not auto-publish a venue.

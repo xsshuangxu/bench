@@ -62,6 +62,22 @@ describe('listVenuesForHere', () => {
     assert.equal(rows.length, 3);
     assert.equal(rows.find((v) => v.id === 'h')?.distanceM, 40);
   });
+
+  it('does not dump the whole market when the closest listed pad is far', () => {
+    const far = [
+      venue('a', 'American Heroes Park Playground', { distanceM: 1800, eastM: 1000, northM: 1400 }),
+    ];
+    const rows = listVenuesForHere({ all, nearby: far, query: '', showAll: false });
+    assert.deepEqual(
+      rows.map((v) => v.id),
+      ['a'],
+    );
+  });
+
+  it('treats an empty nearby result as a coverage gap', () => {
+    const rows = listVenuesForHere({ all, nearby: [], query: '', showAll: false });
+    assert.equal(rows.length, 0);
+  });
 });
 
 describe('attachNearbyMetrics', () => {

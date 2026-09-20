@@ -120,3 +120,19 @@ export async function loadVenues(): Promise<VenueLoadResult> {
 
   return { venues, source: 'supabase' };
 }
+
+/** Server-only point + optional note. Does not create a public venue. */
+export async function reportMissingPlay(
+  lat: number,
+  lon: number,
+  note = '',
+): Promise<boolean> {
+  const supabase = getSupabase();
+  if (!supabase) return false;
+  const { error } = await supabase.rpc('report_missing_play', {
+    lat,
+    lon,
+    note: note.slice(0, 200),
+  });
+  return !error;
+}

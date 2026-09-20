@@ -12,11 +12,11 @@ import { useApp } from '@/context/AppContext';
 import { isDemoUnlimited } from '@/lib/entitlements';
 import { getForegroundFix } from '@/lib/foregroundLocation';
 import { PadSketch } from '@/components/ui/PadSketch';
-import { listVenuesForHere } from '@/lib/hereVenueList';
+import { isCoverageGap, listVenuesForHere, ON_PAD_M } from '@/lib/hereVenueList';
 import { formatDistanceM } from '@/lib/venueLocator';
 import { padsForSketch } from '@/lib/venueSketch';
 import { overlapTopics } from '@/lib/mockData';
-import { loadNearbyVenues } from '@/lib/venues';
+import { loadNearbyVenues, reportMissingPlay } from '@/lib/venues';
 import type { AdultProfile, PresenceMinutes, Venue } from '@/types/bench';
 import { VENUE_TYPE_LABEL, WILLING_TOPIC_CHIPS } from '@/types/bench';
 
@@ -153,6 +153,8 @@ export default function HereScreen() {
   const [nearby, setNearby] = useState<Venue[] | null>(null);
   const [showAllVenues, setShowAllVenues] = useState(false);
   const [locNote, setLocNote] = useState<string | null>(null);
+  const [lastFix, setLastFix] = useState<{ lat: number; lon: number } | null>(null);
+  const [reporting, setReporting] = useState(false);
 
   const activeVenue = venues.find((v) => v.id === activeVenueId);
   const canBrowse = sessionTopics.length >= 1;
@@ -174,6 +176,7 @@ export default function HereScreen() {
   );
 
   const sketchPads = useMemo(() => padsForSketch(listedVenues), [listedVenues]);
+  const coverageGap = isCoverageGap(nearby) && !query.trim() && !showAllVenues;
 
   useEffect(() => {
     if (hereOpen) return;
@@ -183,21 +186,28 @@ export default function HereScreen() {
       if (cancelled) return;
       if (!fix) {
         setNearby(null);
+        setLastFix(null);
         setLocNote('Location is off — search by park name. You still confirm I’m here.');
         return;
       }
+      setLastFix(fix);
       const rows = await loadNearbyVenues(fix.lat, fix.lon);
       if (cancelled) return;
       if (rows.length) {
         setNearby(rows);
-        setLocNote(
-          'Closest pads first. Meters are from this phone. Others never see your coordinates.',
-        );
+        const nearest = rows[0]?.distanceM;
+        if (typeof nearest === 'number' && nearest > ON_PAD_M) {
+          setLocNote(
+            `No listed playground at this spot. Closest on file is ${formatDistanceM(nearest)}.`,
+          );
+        } else {
+          setLocNote(
+            'Closest pads first. Meters are from this phone. Others never see your coordinates.',
+          );
+        }
       } else {
-        setNearby(null);
-        setLocNote(
-          'No playgrounds near this position — showing Eastvale · Ontario · Norco.',
-        );
+        setNearby([]);
+        setLocNote('No listed playground at this spot.');
       }
     })();
     return () => {
@@ -244,6 +254,24 @@ export default function HereScreen() {
     setError(null);
     setMissingNote(null);
     closeHere();
+  };
+
+  const submitMissingPlay = async () => {
+    if (reporting) return;
+    setReporting(true);
+    const fix = lastFix ?? (await getForegroundFix());
+    if (!fix) {
+      setMissingNote('Turn on location once so we can mark this spot for review. We still will not publish a name until it is checked.');
+      setReporting(false);
+      return;
+    }
+    const ok = await reportMissingPlay(fix.lat, fix.lon);
+    setReporting(false);
+    setMissingNote(
+      ok
+        ? 'Got it — this spot is flagged for review. We will not invent a playground name. Parent–child play places only, no cafés.'
+        : 'Could not send the report. Try again in a moment.',
+    );
   };
 
   if (hereOpen && activeVenue) {
@@ -417,13 +445,26 @@ export default function HereScreen() {
       </Text>
       {error ? <Text style={styles.error}>{error}</Text> : null}
       {locNote ? <Text style={styles.locNote}>{locNote}</Text> : null}
+      {coverageGap ? (
+        <View style={styles.emptyCard}>
+          <Text style={styles.emptyTitle}>No listed playground here</Text>
+          <Text style={styles.emptyBody}>
+            New HOAs are often missing until we verify a real tot-lot. We will not fake a
+            name. Report this play spot — coordinates stay on the server, never shown to
+            other people.
+          </Text>
+          {listedVenues.length > 0 ? (
+            <Text style={styles.emptyBody}>Closest on file is below, with meters from this phone.</Text>
+          ) : null}
+        </View>
+      ) : null}
       {sketchPads.length > 0 ? <PadSketch pads={sketchPads} /> : null}
-      {nearby?.length && !query.trim() ? (
+      {nearby !== null && !query.trim() ? (
         <Pressable
           onPress={() => setShowAllVenues((v) => !v)}
           accessibilityRole="button">
           <Text style={styles.missingLink}>
-            {showAllVenues ? 'Show nearby playgrounds' : 'Show all playgrounds'}
+            {showAllVenues ? 'Show nearby playgrounds' : 'Browse listed playgrounds'}
           </Text>
         </Pressable>
       ) : null}
@@ -434,13 +475,10 @@ export default function HereScreen() {
         ))}
       </View>
 
-      <Pressable
-        onPress={() =>
-          setMissingNote(
-            'Thanks — missing play venues can be reported for review. No café hangouts; parent–child play places only.',
-          )
-        }>
-        <Text style={styles.missingLink}>Venue not listed? Report a missing play spot</Text>
+      <Pressable onPress={submitMissingPlay} disabled={reporting} accessibilityRole="button">
+        <Text style={styles.missingLink}>
+          {reporting ? 'Sending…' : 'Venue not listed? Report a missing play spot'}
+        </Text>
       </Pressable>
       {missingNote ? <Text style={styles.missingBody}>{missingNote}</Text> : null}
 

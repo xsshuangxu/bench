@@ -27,6 +27,16 @@ export function attachNearbyMetrics(venues: Venue[], nearby: Venue[] | null): Ve
   });
 }
 
+/** Closer than this is "maybe this pad". Farther = listed inventory is somewhere else. */
+export const ON_PAD_M = 400;
+
+export function isCoverageGap(nearby: Venue[] | null): boolean {
+  if (nearby === null) return false;
+  if (!nearby.length) return true;
+  const nearest = nearby[0]?.distanceM;
+  return typeof nearest === 'number' && nearest > ON_PAD_M;
+}
+
 /** Nearby-first when the box is empty; search always runs on the full pool. */
 export function listVenuesForHere(opts: {
   all: Venue[];
@@ -37,6 +47,10 @@ export function listVenuesForHere(opts: {
   const all = attachNearbyMetrics(opts.all, opts.nearby);
   const q = opts.query.trim();
   if (q) return searchVenues(all, q);
-  if (opts.nearby?.length && !opts.showAll) return attachNearbyMetrics(opts.nearby, opts.nearby);
+  if (opts.nearby === null) return all;
+  if (!opts.showAll && isCoverageGap(opts.nearby)) {
+    return attachNearbyMetrics(opts.nearby, opts.nearby).slice(0, 3);
+  }
+  if (opts.nearby.length && !opts.showAll) return attachNearbyMetrics(opts.nearby, opts.nearby);
   return all;
 }
