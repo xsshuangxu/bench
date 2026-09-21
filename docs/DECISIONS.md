@@ -186,3 +186,7 @@ Satellite is a recognition layer on inventory we already trust. It is not a crow
 - Satellite appears on **0.1.0 (8)** after a native `eas build`. Android / web keep the pad sketch (no Google Maps key).
 
 `user_created_venues_enabled` stays off.
+
+## 2026-09-21 — Public domain for Privacy + Support URLs
+
+App Store needs HTTPS Privacy Policy and Support pages, separate from the Expo web demo. Draft site is `site/`. Preferred hostname **goodten.app** if available; **goodten.com** is already registered by someone else. You buy the name; we attach DNS after. Not a MisD domain.
