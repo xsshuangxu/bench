@@ -39,8 +39,8 @@
 | Paid Apps Agreement | Optional for free MVP | Sign later if IAP |
 | DSA / EU trader | Complete if distributing in EU | Red banner on Agreements page |
 | Legal entity | Update if Apple asks | Blue banner on Agreements |
-| Privacy policy URL | Host a public HTTPS page | **Required** before external TestFlight / Review. Draft: `site/privacy.html`. Buy: https://porkbun.com/checkout/search?q=goodten.app |
-| Support URL | Public page or form | Required for listing. Draft: `site/support.html` |
+| Privacy policy URL | https://goodten.app/privacy | Domain purchased. Attach Cloudflare Pages (`docs/DOMAIN.md`) then paste here |
+| Support URL | https://goodten.app/support | Same Pages project |
 | Sign in with Apple | Enable on `app.goodten.ios` + Supabase Apple provider | Steps: `docs/APPLE-SIGN-IN.md`. Do not build IPA 9 until this is on. |
 
 ### B. Listing assets (Distribution → 1.0 Prepare for Submission)
@@ -141,7 +141,7 @@ Internal TestFlight is enough QA for this thin MVP; no MisD-scale batch matrix r
 
 - [x] Display name GoodTen in UI + `CFBundleDisplayName`  
 - [ ] Remove unused location purpose string until `expo-location` ships (done in companion PR if present)  
-- [ ] Privacy policy page live (`goodten.app` after you buy it)  
+- [ ] Privacy + Support live on https://goodten.app/privacy and https://goodten.app/support (Cloudflare Pages, `docs/DOMAIN.md`)  
 - [ ] Sign in with Apple on the identifier + Supabase provider (`docs/APPLE-SIGN-IN.md`)  
 - [ ] Optional: bump `version` to `1.0.0` for store marketing version when you submit 1.0  
 

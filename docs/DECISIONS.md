@@ -191,9 +191,13 @@ Satellite is a recognition layer on inventory we already trust. It is not a crow
 
 App Store needs HTTPS Privacy Policy and Support pages, separate from the Expo web demo. Draft site is `site/`. Preferred hostname **goodten.app** if available; **goodten.com** is already registered by someone else. You buy the name; we attach DNS after. Not a MisD domain.
 
+## 2026-09-23 — goodten.app purchased
+
+Cloudflare Registrar, registrant SHUANG XU. Public pages stay in `site/` on a **separate** Cloudflare Pages project (not the Expo Vercel demo). Listing URLs: `https://goodten.app/privacy` and `https://goodten.app/support` after Pages + custom domain. Mail: `hello@goodten.app` via Email Routing.
+
 ## 2026-09-23 — Nearby-only pool; Sign in with Apple in the next IPA
 
-Formal launch still needs the domain you buy plus Apple + HTTPS pages. Inventory expansion can stay parallel SQL.
+Formal launch still needs Pages on goodten.app plus Apple + HTTPS pages. Inventory expansion can stay parallel SQL.
 
 - Each phone sees a **local** pool (`nearby_venues` / `search_venues`, ~25 km, search limit 20). Matching is still the same `venue_id`. Here no longer downloads `venues_directory` or offers “browse all.”
 - `0010` revokes anon directory select so the anon key cannot dump the nation.

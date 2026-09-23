@@ -4,14 +4,14 @@
 Needs: Apple capability on the IPA, then you turn the provider on in dashboards.  
 **Do not** `eas build` until the Apple capability is on `app.goodten.ios`.
 
-## Buy / host first (separate)
+## Domain (purchased)
 
-Privacy + Support HTTPS must be live before Review. Domain is **your** checkout:
+**goodten.app** is registered on Cloudflare. Host `site/` with Pages, then Apple gets:
 
-- Preferred: [Porkbun — goodten.app](https://porkbun.com/checkout/search?q=goodten.app)
-- At-cost backup: [Cloudflare Registrar](https://dash.cloudflare.com/?to=/:account/domains/register)
+- https://goodten.app/privacy  
+- https://goodten.app/support  
 
-Do **not** buy `goodten.com` (already registered). After you own `.app`, we attach `site/`.
+Clicks: `docs/DOMAIN.md`. Do **not** buy `goodten.com`.
 
 ## You do in Apple + Supabase (this app)
 
