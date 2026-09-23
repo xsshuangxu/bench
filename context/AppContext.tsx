@@ -9,8 +9,9 @@ import {
   remainingInvites,
   type EntitlementUsage,
 } from '@/lib/entitlements';
-import { adultsAtVenue, MOCK_ADULTS, MOCK_VENUES, suggestedOpener } from '@/lib/mockData';
+import { adultsAtVenue, MOCK_ADULTS, suggestedOpener } from '@/lib/mockData';
 import { endPresence, loadLiveAdults, publishPresence } from '@/lib/presence';
+import { signInWithApple } from '@/lib/appleAuth';
 import { loadVenues } from '@/lib/venues';
 import { analyticsService } from '@/src/services/analytics';
 import type {
@@ -63,6 +64,8 @@ type AppContextValue = AppState & {
   setOnboardingStep: (step: OnboardingStep) => void;
   confirmAge: () => void;
   demoLogin: () => void;
+  appleLogin: () => Promise<{ ok: boolean; reason?: string }>;
+  rememberVenues: (rows: Venue[]) => void;
   acceptRules: () => void;
   saveProfile: (profile: UserProfile) => void;
   setPresenceMinutes: (minutes: PresenceMinutes) => void;
@@ -149,7 +152,7 @@ function normalizeProfile(raw: unknown): UserProfile | null {
 export function AppProvider({ children }: { children: React.ReactNode }) {
   const [state, setState] = useState<AppState>(initialState);
   const [ready, setReady] = useState(false);
-  const [venues, setVenues] = useState<Venue[]>(MOCK_VENUES);
+  const [venues, setVenues] = useState<Venue[]>([]);
   const [liveAdults, setLiveAdults] = useState<AdultProfile[]>([]);
   const [livePresence, setLivePresence] = useState(false);
 
@@ -212,6 +215,40 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
   const demoLogin = useCallback(() => {
     setState((s) => ({ ...s, signedIn: true, onboardingStep: 'rules' }));
+  }, []);
+
+  const appleLogin = useCallback(async () => {
+    const result = await signInWithApple();
+    if (!result.ok) {
+      return { ok: false, reason: result.cancelled ? undefined : result.reason };
+    }
+    setState((s) => ({
+      ...s,
+      signedIn: true,
+      onboardingStep: 'rules',
+      profile:
+        result.firstName && !s.profile
+          ? {
+              handle: result.firstName.slice(0, 1).toUpperCase() || 'A',
+              firstName: result.firstName,
+              languages: ['English'],
+              willingTopics: [],
+            }
+          : s.profile,
+    }));
+    return { ok: true };
+  }, []);
+
+  const rememberVenues = useCallback((rows: Venue[]) => {
+    if (!rows.length) return;
+    setVenues((prev) => {
+      const byId = new Map(prev.map((venue) => [venue.id, venue]));
+      for (const row of rows) {
+        const existing = byId.get(row.id);
+        byId.set(row.id, existing ? { ...existing, ...row } : row);
+      }
+      return [...byId.values()];
+    });
   }, []);
 
   const acceptRules = useCallback(() => {
@@ -529,6 +566,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       setOnboardingStep,
       confirmAge,
       demoLogin,
+      appleLogin,
+      rememberVenues,
       acceptRules,
       saveProfile,
       setPresenceMinutes,
@@ -555,6 +594,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       setOnboardingStep,
       confirmAge,
       demoLogin,
+      appleLogin,
+      rememberVenues,
       acceptRules,
       saveProfile,
       setPresenceMinutes,

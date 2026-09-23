@@ -23,39 +23,39 @@ function venue(id: string, name: string, extra: Partial<Venue> = {}): Venue {
 }
 
 describe('listVenuesForHere', () => {
-  const all = [
-    venue('a', 'American Heroes Park Playground'),
-    venue('h', 'Homecoming Circle Playground'),
-    venue('z', 'Faraway Park Playground'),
-  ];
   const nearby = [
     venue('h', 'Homecoming Circle Playground', { distanceM: 40, eastM: 12, northM: -38 }),
     venue('a', 'American Heroes Park Playground', { distanceM: 900, eastM: 400, northM: 800 }),
   ];
 
-  it('shows nearby only when not searching and not show-all', () => {
-    const rows = listVenuesForHere({ all, nearby, query: '', showAll: false });
+  it('keeps the nearby list while the query is still one character', () => {
+    const rows = listVenuesForHere({ nearby, searchHits: [], query: 'h' });
     assert.deepEqual(
       rows.map((v) => v.id),
       ['h', 'a'],
     );
   });
 
-  it('searches the full pool so a distant name still matches', () => {
-    const rows = listVenuesForHere({
-      all,
-      nearby,
-      query: 'faraway',
-      showAll: false,
-    });
+  it('shows nearby only when not searching', () => {
+    const rows = listVenuesForHere({ nearby, searchHits: null, query: '' });
     assert.deepEqual(
-      rows.map((v) => v.name),
-      ['Faraway Park Playground'],
+      rows.map((v) => v.id),
+      ['h', 'a'],
     );
   });
 
+  it('search uses geo-scoped hits only — a distant market name is not in the pool', () => {
+    const rows = listVenuesForHere({
+      nearby,
+      searchHits: [],
+      query: 'faraway',
+    });
+    assert.deepEqual(rows.map((v) => v.name), []);
+  });
+
   it('keeps phone meters on a search hit so Homecoming is not name-only', () => {
-    const rows = listVenuesForHere({ all, nearby, query: 'homecoming', showAll: false });
+    const hits = [venue('h', 'Homecoming Circle Playground')];
+    const rows = listVenuesForHere({ nearby, searchHits: hits, query: 'homecoming' });
     assert.equal(rows.length, 1);
     assert.equal(rows[0].id, 'h');
     assert.equal(rows[0].distanceM, 40);
@@ -63,17 +63,16 @@ describe('listVenuesForHere', () => {
     assert.equal(rows[0].northM, -38);
   });
 
-  it('show-all with empty query returns the full list', () => {
-    const rows = listVenuesForHere({ all, nearby, query: '', showAll: true });
-    assert.equal(rows.length, 3);
-    assert.equal(rows.find((v) => v.id === 'h')?.distanceM, 40);
+  it('does not dump a directory when location is off', () => {
+    const rows = listVenuesForHere({ nearby: null, searchHits: null, query: '' });
+    assert.equal(rows.length, 0);
   });
 
   it('does not dump the whole market when the closest listed pad is far', () => {
     const far = [
       venue('a', 'American Heroes Park Playground', { distanceM: 1800, eastM: 1000, northM: 1400 }),
     ];
-    const rows = listVenuesForHere({ all, nearby: far, query: '', showAll: false });
+    const rows = listVenuesForHere({ nearby: far, searchHits: null, query: '' });
     assert.deepEqual(
       rows.map((v) => v.id),
       ['a'],
@@ -81,7 +80,7 @@ describe('listVenuesForHere', () => {
   });
 
   it('treats an empty nearby result as a coverage gap', () => {
-    const rows = listVenuesForHere({ all, nearby: [], query: '', showAll: false });
+    const rows = listVenuesForHere({ nearby: [], searchHits: null, query: '' });
     assert.equal(rows.length, 0);
   });
 });
@@ -91,39 +90,20 @@ describe('shouldOfferMissingPlayReport', () => {
   const close = [venue('h', 'Homecoming Circle Playground', { distanceM: 40 })];
 
   it('is off when location never ran — do not harvest GPS', () => {
-    assert.equal(
-      shouldOfferMissingPlayReport({ nearby: null, query: '', showAll: false }),
-      false,
-    );
+    assert.equal(shouldOfferMissingPlayReport({ nearby: null, query: '' }), false);
   });
 
   it('is off when a listed pad is underfoot', () => {
-    assert.equal(
-      shouldOfferMissingPlayReport({ nearby: close, query: '', showAll: false }),
-      false,
-    );
+    assert.equal(shouldOfferMissingPlayReport({ nearby: close, query: '' }), false);
   });
 
-  it('is off while searching or browsing the full list', () => {
-    assert.equal(
-      shouldOfferMissingPlayReport({ nearby: far, query: 'heroes', showAll: false }),
-      false,
-    );
-    assert.equal(
-      shouldOfferMissingPlayReport({ nearby: far, query: '', showAll: true }),
-      false,
-    );
+  it('is off while searching', () => {
+    assert.equal(shouldOfferMissingPlayReport({ nearby: far, query: 'heroes' }), false);
   });
 
   it('is on only for an honest coverage gap with a phone fix', () => {
-    assert.equal(
-      shouldOfferMissingPlayReport({ nearby: far, query: '', showAll: false }),
-      true,
-    );
-    assert.equal(
-      shouldOfferMissingPlayReport({ nearby: [], query: '', showAll: false }),
-      true,
-    );
+    assert.equal(shouldOfferMissingPlayReport({ nearby: far, query: '' }), true);
+    assert.equal(shouldOfferMissingPlayReport({ nearby: [], query: '' }), true);
   });
 });
 

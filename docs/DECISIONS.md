@@ -190,3 +190,11 @@ Satellite is a recognition layer on inventory we already trust. It is not a crow
 ## 2026-09-21 — Public domain for Privacy + Support URLs
 
 App Store needs HTTPS Privacy Policy and Support pages, separate from the Expo web demo. Draft site is `site/`. Preferred hostname **goodten.app** if available; **goodten.com** is already registered by someone else. You buy the name; we attach DNS after. Not a MisD domain.
+
+## 2026-09-23 — Nearby-only pool; Sign in with Apple in the next IPA
+
+Formal launch still needs the domain you buy plus Apple + HTTPS pages. Inventory expansion can stay parallel SQL.
+
+- Each phone sees a **local** pool (`nearby_venues` / `search_venues`, ~25 km, search limit 20). Matching is still the same `venue_id`. Here no longer downloads `venues_directory` or offers “browse all.”
+- `0010` revokes anon directory select so the anon key cannot dump the nation.
+- Sign in with Apple is wired (`expo-apple-authentication`, `usesAppleSignIn`). Demo login stays until IPA **9** and you enable Apple on the identifier + Supabase. Do not build that IPA early.

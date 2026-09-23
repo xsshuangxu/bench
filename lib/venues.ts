@@ -11,11 +11,6 @@ type DirectoryRow = {
   is_active: boolean;
 };
 
-function rankName(name: string): number {
-  if (/^(Eastvale|Ontario|Norco) Playground/.test(name)) return 2;
-  return 1;
-}
-
 function mapRow(
   row: DirectoryRow,
   extras?: { distanceM?: number; eastM?: number; northM?: number; lat?: number; lon?: number },
@@ -135,42 +130,57 @@ export async function loadNearbyVenues(
   );
 }
 
+/** Client search: 2–80 chars, no LIKE wildcards. Server repeats the same gates. */
+export function sanitizeSearchQuery(raw: string): string {
+  return raw.trim().replace(/[%_]/g, '').slice(0, 80);
+}
+
 /**
- * Load venues at runtime. Prefer Supabase so inventory can change without App Store rebuilds.
- * Falls back to bundled IE-West OSM seed when env is missing or the request fails.
+ * Name search inside the same nearby radius as the list. NYC cannot match Texas.
+ * Requires a phone fix. Does not select `venues_directory`.
+ */
+export async function searchNearbyVenues(
+  lat: number,
+  lon: number,
+  query: string,
+  radiusM = 25000,
+): Promise<Venue[]> {
+  const q = sanitizeSearchQuery(query);
+  if (q.length < 2) return [];
+
+  const supabase = getSupabase();
+  if (!supabase) return [];
+
+  const { data, error } = await supabase.rpc('search_venues', {
+    lat,
+    lon,
+    query_text: q,
+    radius_m: radiusM,
+    result_limit: 20,
+  });
+  if (error || !data?.length) return [];
+
+  return sanitizeVenues(
+    (data as NearbyRow[]).map((row) =>
+      mapRow(row, {
+        distanceM: row.distance_m,
+        eastM: row.east_m,
+        northM: row.north_m,
+      }),
+    ),
+  );
+}
+
+/**
+ * Runtime inventory is nearby / search RPCs only.
+ * Never download `venues_directory` — a Texas phone must not see New York.
+ * Local seed is the offline / no-env fallback, not a national dump.
  */
 export async function loadVenues(): Promise<VenueLoadResult> {
   if (!isSupabaseConfigured()) {
     return { venues: sanitizeVenues(MOCK_VENUES), source: 'local_seed' };
   }
-
-  const supabase = getSupabase();
-  if (!supabase) {
-    return { venues: sanitizeVenues(MOCK_VENUES), source: 'local_seed' };
-  }
-
-  // Never select `location` — coordinates stay server-side for nearby RPCs.
-  const { data, error } = await supabase
-    .from('venues_directory')
-    .select('public_id, name, venue_type, area_label, is_active')
-    .eq('is_active', true)
-    .order('name', { ascending: true });
-
-  if (error || !data?.length) {
-    return { venues: sanitizeVenues(MOCK_VENUES), source: 'local_seed' };
-  }
-
-  const venues = sanitizeVenues(
-    (data as DirectoryRow[])
-      .map((row) => mapRow(row))
-      .sort((a, b) => {
-        const r = rankName(a.name) - rankName(b.name);
-        if (r !== 0) return r;
-        return a.name.localeCompare(b.name);
-      }),
-  );
-
-  return { venues, source: 'supabase' };
+  return { venues: [], source: 'supabase' };
 }
 
 /** Server-only ops flag. Does not create or publish a venue. */

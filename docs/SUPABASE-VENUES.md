@@ -17,7 +17,7 @@ TestFlight ships a **native binary**. Bundled JS/JSON only updates when you `eas
 1. Create a Supabase project (free tier OK).  
 2. SQL editor: run `supabase/migrations/0001_init.sql` then `0002_venues_public_read.sql` (then `0003`–`0007` if this is a new project).  
 3. SQL editor: run `supabase/seeds/ie_west_venues.sql` then `ie_west_indoor.sql`.  
-   Already-live projects that ran `0006`/`0007`: also run `0008_nearby_venue_pins.sql` so MapKit can pin listed playgrounds.  
+   Already-live projects: also run `0008` (map pins), `0009` (ops review queue), and **`0010` (nearby-only search; revokes the directory dump)**.  
 4. Project Settings → API: copy **Project URL** + **anon public** key.  
 5. Put them in EAS secrets / local `.env`:
 
@@ -31,9 +31,10 @@ EXPO_PUBLIC_SUPABASE_ANON_KEY=eyJ...
 
 ## App behavior
 
-- `loadVenues()` prefers `venues_directory` (no `location` column).  
+- `loadVenues()` does **not** select `venues_directory`. A New York phone must not download Texas. Runtime list = `nearby_venues` / `search_venues` (same 25 km radius).  
 - `nearby_venues(lat, lon, radius_m)` (migration `0003`, offsets in `0005`) ranks by PostGIS; returns metadata + rounded meters + east/north offsets only. Here shows **`{n} m away`** and a local pad sketch — measured from this phone, not a guessed landmark.  
-- If URL/key missing or request fails → falls back to bundled IE-West seed JSON.  
+- `0010_search_venues.sql`: `search_venues` is the same nearby circle + name/area match, limit 20. It also **revokes** anon select on `venues_directory` and drops the metadata-wide RLS policy.  
+- If URL/key missing → bundled IE-West seed JSON (dev / web only). Configured Supabase starts from an empty pool until the phone has a fix.  
 - Coordinates stay on `venues.location` — never peer pins. The client does not select `location` today (meters + east/north only). A later native satellite picker may send **nearby public playground** WGS84 to the confirming device only — still never to peers, still never a user-created pin.
 - `0006` / `0007`: `report_missing_play` is an ops queue (coverage-gap CTA only). Duplicate drops within 80 m / 24 h collapse. It does **not** create a public venue.
 - `0008_nearby_venue_pins.sql`: public playground lat/lon to the confirming device for MapKit. Never to peers. Never a user-created pin.

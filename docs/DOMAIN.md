@@ -18,7 +18,12 @@ Avoid lookalikes that collide with other products (`goodtenent.com` is an India 
 
 Registrant should match Apple Team **SHUANG XU** (or the same legal entity). Turn on WHOIS privacy. Pay with the same person who owns App Store Connect.
 
-**Where:** [Cloudflare Registrar](https://www.cloudflare.com/products/registrar/) (at-cost) or [Porkbun](https://porkbun.com/). You complete checkout — this agent cannot pay.
+**Buy now (you pay, we cannot):**
+
+- **Porkbun checkout for goodten.app:** https://porkbun.com/checkout/search?q=goodten.app  
+- Cloudflare Registrar (at-cost, after a Cloudflare account): https://dash.cloudflare.com/?to=/:account/domains/register  
+
+You complete checkout — this agent cannot pay.
 
 After you own it, tell us the exact hostname. We point DNS to the static site below.
 

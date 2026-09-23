@@ -39,8 +39,9 @@
 | Paid Apps Agreement | Optional for free MVP | Sign later if IAP |
 | DSA / EU trader | Complete if distributing in EU | Red banner on Agreements page |
 | Legal entity | Update if Apple asks | Blue banner on Agreements |
-| Privacy policy URL | Host a public HTTPS page | **Required** before external TestFlight / Review. Draft pages: `site/privacy.html`. Domain: `docs/DOMAIN.md` |
+| Privacy policy URL | Host a public HTTPS page | **Required** before external TestFlight / Review. Draft: `site/privacy.html`. Buy: https://porkbun.com/checkout/search?q=goodten.app |
 | Support URL | Public page or form | Required for listing. Draft: `site/support.html` |
+| Sign in with Apple | Enable on `app.goodten.ios` + Supabase Apple provider | Steps: `docs/APPLE-SIGN-IN.md`. Do not build IPA 9 until this is on. |
 
 ### B. Listing assets (Distribution → 1.0 Prepare for Submission)
 
@@ -73,7 +74,7 @@ Honest for **current** build:
 ```
 GoodTen is an early demo for parents already at a play venue.
 
-Demo login: use the onboarding “Continue with email” mock path (no password).
+Demo login: use the onboarding “Continue with demo login” path (no password). Store builds use Sign in with Apple.
 Venues: open-data playground list. Foreground location (When In Use) ranks nearby sites. User must tap “I’m here” — no automatic GPS check-in. Coordinates are not shown to other users.
 Flow: Welcome → 18+ → Login → Rules → Profile → Here (pick venue) → duration + topic → Invite → Meet → Feedback.
 Empty venue: open Here and pick any site with “Quiet right now” (most OSM seeds start empty; demo peers live on a few named hubs like American Heroes Park).
@@ -140,7 +141,8 @@ Internal TestFlight is enough QA for this thin MVP; no MisD-scale batch matrix r
 
 - [x] Display name GoodTen in UI + `CFBundleDisplayName`  
 - [ ] Remove unused location purpose string until `expo-location` ships (done in companion PR if present)  
-- [ ] Privacy policy page live  
+- [ ] Privacy policy page live (`goodten.app` after you buy it)  
+- [ ] Sign in with Apple on the identifier + Supabase provider (`docs/APPLE-SIGN-IN.md`)  
 - [ ] Optional: bump `version` to `1.0.0` for store marketing version when you submit 1.0  
 
 ---
@@ -149,7 +151,7 @@ Internal TestFlight is enough QA for this thin MVP; no MisD-scale batch matrix r
 
 - User-created venues / GPS pin-drop inventory  
 - Google Maps on Android (no API key; iOS MapKit first)  
-- Apple Sign In / phone verify  
+- Phone verify  
 - Payments / entitlements enforcement  
 - External TestFlight large cohorts  
 - Venue BD / sponsorship  
