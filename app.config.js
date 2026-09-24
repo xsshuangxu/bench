@@ -24,8 +24,8 @@ const config = {
       CFBundleDisplayName: 'GoodTen',
       CFBundleName: 'GoodTen',
       ITSAppUsesNonExemptEncryption: false,
-      NSLocationWhenInUseUsageDescription:
-        'GoodTen uses your location only to find the play venue you are at. We never share exact coordinates with other adults.',
+      // Location purpose string omitted until expo-location + coarse venue ranking ship.
+      // Current builds use curated venue list + user tap confirm only (see docs/APP_STORE.md).
     },
     config: {
       usesNonExemptEncryption: false,

@@ -1,0 +1,69 @@
+import { adultsAtVenue, MOCK_VENUES } from '@/lib/mockData';
+import { getSupabase, isSupabaseConfigured } from '@/lib/supabase';
+import type { Venue, VenueType } from '@/types/bench';
+
+type DirectoryRow = {
+  public_id: string;
+  name: string;
+  venue_type: VenueType;
+  area_label: string;
+  is_active: boolean;
+};
+
+function rankName(name: string): number {
+  if (/^(Eastvale|Ontario|Norco) Playground/.test(name)) return 2;
+  return 1;
+}
+
+function mapRow(row: DirectoryRow): Venue {
+  const peers = adultsAtVenue(row.public_id).length;
+  return {
+    id: row.public_id,
+    name: row.name,
+    areaLabel: row.area_label,
+    venueType: row.venue_type,
+    openUntil: '18:00',
+    adultsPresent: peers,
+  };
+}
+
+export type VenueLoadResult = {
+  venues: Venue[];
+  source: 'supabase' | 'local_seed';
+};
+
+/**
+ * Load venues at runtime. Prefer Supabase so inventory can change without App Store rebuilds.
+ * Falls back to bundled IE-West OSM seed when env is missing or the request fails.
+ */
+export async function loadVenues(): Promise<VenueLoadResult> {
+  if (!isSupabaseConfigured()) {
+    return { venues: MOCK_VENUES, source: 'local_seed' };
+  }
+
+  const supabase = getSupabase();
+  if (!supabase) {
+    return { venues: MOCK_VENUES, source: 'local_seed' };
+  }
+
+  // Never select `location` — coordinates stay server-side for nearby RPCs.
+  const { data, error } = await supabase
+    .from('venues_directory')
+    .select('public_id, name, venue_type, area_label, is_active')
+    .eq('is_active', true)
+    .order('name', { ascending: true });
+
+  if (error || !data?.length) {
+    return { venues: MOCK_VENUES, source: 'local_seed' };
+  }
+
+  const venues = (data as DirectoryRow[])
+    .map(mapRow)
+    .sort((a, b) => {
+      const r = rankName(a.name) - rankName(b.name);
+      if (r !== 0) return r;
+      return a.name.localeCompare(b.name);
+    });
+
+  return { venues, source: 'supabase' };
+}

@@ -1,0 +1,44 @@
+# Supabase venues (runtime — no rebuild for inventory changes)
+
+## Why not rebuild every time?
+
+TestFlight ships a **native binary**. Bundled JS/JSON only updates when you `eas build` (or later EAS Update/OTA).  
+**Venue inventory must live in Supabase**, not in the IPA. After the app contains the fetch code **once**, adding Eastvale parks is a SQL seed — open the app and pull.
+
+| Change type | Needs new native build? |
+|-------------|-------------------------|
+| Add/edit venues in DB | **No** |
+| Nearby ranking SQL / RPC | **No** (server) |
+| First wire-up of Supabase client in the app | **Yes, once** |
+| New native permission / SDK bump | Yes |
+
+## One-time setup (you)
+
+1. Create a Supabase project (free tier OK).  
+2. SQL editor: run `supabase/migrations/0001_init.sql` then `0002_venues_public_read.sql`.  
+3. SQL editor: run `supabase/seeds/ie_west_venues.sql`.  
+4. Project Settings → API: copy **Project URL** + **anon public** key.  
+5. Put them in EAS secrets / local `.env`:
+
+```bash
+EXPO_PUBLIC_SUPABASE_URL=https://YOUR_PROJECT.supabase.co
+EXPO_PUBLIC_SUPABASE_ANON_KEY=eyJ...
+```
+
+6. **One** `eas build` + submit so the phone binary includes `lib/venues.ts`.  
+7. After that: change venues in Supabase → kill/reopen app (or pull-to-refresh later) → list updates. **No Mac rebuild.**
+
+## App behavior
+
+- `loadVenues()` prefers `venues_directory` (no `location` column).  
+- If URL/key missing or request fails → falls back to bundled IE-West seed JSON.  
+- Coordinates stay on `venues.location` for future nearby RPC only — never peer pins.
+
+## Local web / Expo Go (no TestFlight)
+
+```bash
+cp .env.example .env   # fill Supabase values
+npm run web
+```
+
+Faster loop than EAS while iterating UI.

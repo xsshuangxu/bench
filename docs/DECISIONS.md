@@ -112,3 +112,15 @@ Prepare iOS store path before credentials arrive: display name **GoodTen** (one 
 ## 2026-09-15 — Listing display name is GoodTen (one word)
 
 App Store / home-screen name locked as **GoodTen** (no space) — reads more like other store brands. Technical IDs stay `goodten` / `app.goodten.ios`. Spoken sense remains “good ten” (~10-minute talk).
+
+## 2026-09-17 — Store honesty: venues are confirm-by-tap (no GPS yet)
+
+Shipping TestFlight/App Store builds still use **mock curated venues** + user tap **I’m here**. There is no `expo-location` / PostGIS ranking in the binary. Product direction remains open-data venue seeds + coarse confirm (+ later nearby ranking); never peer GPS pins. Launch checklist and Review notes: `docs/APP_STORE.md`. Removed unused `NSLocationWhenInUseUsageDescription` until location is actually wired.
+
+## 2026-09-17 — First venue market: Eastvale · Ontario · Norco
+
+Start real coverage in LA metro / Inland Empire West: **Eastvale, Ontario, Norco**. Seed from OSM playgrounds (+ park-name enrichment), client JSON without coordinates, server JSON/SQL with PostGIS points. Demo peers attach to a few named hubs only; most sites honest-empty. Docs: `docs/VENUES-IE-WEST.md`. Next: Supabase nearby API + `expo-location` ranking.
+
+## 2026-09-17 — Venues load from Supabase at runtime
+
+App fetches `venues_directory` when `EXPO_PUBLIC_SUPABASE_*` is set; otherwise falls back to bundled IE-West seed. Inventory changes = SQL seed, not EAS rebuild. Native build still required once to ship the fetch client (and for true OTA later via expo-updates). Docs: `docs/SUPABASE-VENUES.md`.

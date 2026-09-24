@@ -10,6 +10,7 @@ import {
   type EntitlementUsage,
 } from '@/lib/entitlements';
 import { adultsAtVenue, MOCK_ADULTS, MOCK_VENUES, suggestedOpener } from '@/lib/mockData';
+import { loadVenues } from '@/lib/venues';
 import { analyticsService } from '@/src/services/analytics';
 import type {
   AdultProfile,
@@ -25,7 +26,7 @@ import type {
 } from '@/types/bench';
 import { formatTopicSignal, topicSignalKey } from '@/types/bench';
 
-const STORAGE_KEY = 'bench.demo.v4';
+const STORAGE_KEY = 'bench.demo.v5';
 
 type AppState = {
   onboardingStep: OnboardingStep;
@@ -147,6 +148,7 @@ function normalizeProfile(raw: unknown): UserProfile | null {
 export function AppProvider({ children }: { children: React.ReactNode }) {
   const [state, setState] = useState<AppState>(initialState);
   const [ready, setReady] = useState(false);
+  const [venues, setVenues] = useState<Venue[]>(MOCK_VENUES);
 
   useEffect(() => {
     let cancelled = false;
@@ -175,6 +177,17 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       } finally {
         if (!cancelled) setReady(true);
       }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      const result = await loadVenues();
+      if (!cancelled) setVenues(result.venues);
     })();
     return () => {
       cancelled = true;
@@ -333,7 +346,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       if (!canSendInvite(state.usage)) {
         return { ok: false, reason: 'Free invite limit reached for today.' };
       }
-      const venue = MOCK_VENUES.find((v) => v.id === peer.venueId);
+      const venue = venues.find((v) => v.id === peer.venueId);
       const topic = selected.map((s) => s.label).join(' · ');
       const connection: Connection = {
         id: `c-${Date.now()}`,
@@ -367,7 +380,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       }, 1200);
       return { ok: true, connectionId: connection.id };
     },
-    [state.blockedPeerIds, state.sessionTopics.length, state.topicSignalsByPeer, state.usage],
+    [state.blockedPeerIds, state.sessionTopics.length, state.topicSignalsByPeer, state.usage, venues],
   );
 
   const acceptInvite = useCallback((connectionId: string) => {
@@ -488,7 +501,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     () => ({
       ...state,
       ready,
-      venues: MOCK_VENUES,
+      venues,
       adultsHere,
       remainingHere: remainingHereOpens(state.usage),
       remainingInviteCount: remainingInvites(state.usage),
@@ -516,6 +529,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     [
       state,
       ready,
+      venues,
       adultsHere,
       setOnboardingStep,
       confirmAge,

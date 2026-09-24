@@ -1,50 +1,50 @@
+import ieWest from '@/data/venues/ie-west.client.json';
 import type { AdultProfile, Venue } from '@/types/bench';
 
-/** Coarse venue labels only — never lat/lng or street-level pins. */
-export const MOCK_VENUES: Venue[] = [
-  {
-    id: 'v-riverside',
-    name: 'Riverside Play Lawn',
-    areaLabel: 'Riverside · east side',
-    venueType: 'public_playground',
-    openUntil: '18:30',
-    adultsPresent: 7,
-  },
-  {
-    id: 'v-oak',
-    name: 'Oak Grove Pocket Park',
-    areaLabel: 'Oak Grove · near library',
-    venueType: 'public_playground',
-    openUntil: '19:00',
-    adultsPresent: 4,
-  },
-  {
-    id: 'v-harbor',
-    name: 'Harbor View Playground',
-    areaLabel: 'Harbor district · north gate',
-    venueType: 'public_playground',
-    openUntil: '18:00',
-    adultsPresent: 9,
-  },
-  {
-    id: 'v-maple',
-    name: 'Maple Court Indoor Play',
-    areaLabel: 'Maple Court · court side',
-    venueType: 'indoor_play_center',
-    openUntil: '17:45',
-    adultsPresent: 3,
-  },
-  {
-    id: 'v-quiet',
-    name: 'Willow Path Play Spot',
-    areaLabel: 'Willow Path · quiet corner',
-    venueType: 'public_playground',
-    openUntil: '18:15',
-    adultsPresent: 0,
-  },
-];
+type SeedVenue = {
+  id: string;
+  name: string;
+  areaLabel: string;
+  venueType: Venue['venueType'];
+  openUntil: string;
+  adultsPresent: number;
+  city?: string;
+};
 
-/** Layer-2 peers — match on topics now, not titles. */
+/** Demo hub venues — a few peers so the invite path stays clickable. */
+const DEMO_HUB_EASTVALE = 'osm-13909d1b6a52'; // American Heroes Park Playground
+const DEMO_HUB_ONTARIO = 'osm-0499da9637bc'; // Grove Playground
+const DEMO_HUB_BUTTERFIELD = 'osm-dbf0f29833ff'; // Butterfield Park Playground
+const DEMO_QUIET = 'osm-761ad04487b5'; // unnamed Norco playground — honest empty
+
+function rankName(name: string): number {
+  // Prefer park-enriched / named sites over "City Playground (n)"
+  if (/^(Eastvale|Ontario|Norco) Playground/.test(name)) return 2;
+  return 1;
+}
+
+const seedVenues = (ieWest.venues as SeedVenue[])
+  .map((v) => ({
+    id: v.id,
+    name: v.name,
+    areaLabel: v.areaLabel,
+    venueType: v.venueType,
+    openUntil: v.openUntil,
+    adultsPresent: 0,
+  }))
+  .sort((a, b) => {
+    const r = rankName(a.name) - rankName(b.name);
+    if (r !== 0) return r;
+    return a.name.localeCompare(b.name);
+  });
+
+/** Inland Empire West (Eastvale · Ontario · Norco) — OSM playground seeds. */
+export const MOCK_VENUES: Venue[] = seedVenues;
+
+export const VENUE_MARKET = ieWest.market;
+export const VENUE_ATTRIBUTION = ieWest.attribution;
+
+/** Layer-2 peers — match on topics now, not titles. Attached to real seed hubs only. */
 export const MOCK_ADULTS: AdultProfile[] = [
   {
     id: 'a-mei',
@@ -58,7 +58,7 @@ export const MOCK_ADULTS: AdultProfile[] = [
     clothingCue: 'Navy jacket, white sneakers',
     softBackground: 'Building something on the side this quarter.',
     availabilityMinutes: 28,
-    venueId: 'v-riverside',
+    venueId: DEMO_HUB_EASTVALE,
   },
   {
     id: 'a-jordan',
@@ -72,7 +72,7 @@ export const MOCK_ADULTS: AdultProfile[] = [
     clothingCue: 'Gray hoodie, ball cap',
     softBackground: 'Curious about go-to-market this week.',
     availabilityMinutes: 15,
-    venueId: 'v-riverside',
+    venueId: DEMO_HUB_EASTVALE,
   },
   {
     id: 'a-sam',
@@ -85,7 +85,7 @@ export const MOCK_ADULTS: AdultProfile[] = [
     identityChecked: true,
     clothingCue: 'Black tote, round glasses',
     availabilityMinutes: 25,
-    venueId: 'v-riverside',
+    venueId: DEMO_HUB_EASTVALE,
   },
   {
     id: 'a-priya',
@@ -93,55 +93,59 @@ export const MOCK_ADULTS: AdultProfile[] = [
     firstName: 'Priya',
     languages: ['English', 'हिन्दी'],
     willingTopics: ['Product idea', 'Fundraising'],
-    canShare: 'Cutting a roadmap when everything feels urgent',
-    wantToHear: 'How others decide what not to build',
+    canShare: 'Early customer interviews',
+    wantToHear: 'How others validate pricing without a pitch deck',
     identityChecked: true,
-    clothingCue: 'Green scarf',
-    softBackground: 'Thinking about one product bet this month.',
-    availabilityMinutes: 18,
-    venueId: 'v-oak',
+    clothingCue: 'Olive coat',
+    availabilityMinutes: 35,
+    venueId: DEMO_HUB_ONTARIO,
+  },
+  {
+    id: 'a-luis',
+    handle: 'L',
+    firstName: 'Luis',
+    languages: ['English', 'Español'],
+    willingTopics: ['Ops / systems', 'Local collabs'],
+    canShare: 'Ops checklists for small teams',
+    wantToHear: 'Who else is solving scheduling chaos',
+    identityChecked: true,
+    clothingCue: 'Red cap',
+    availabilityMinutes: 20,
+    venueId: DEMO_HUB_ONTARIO,
+  },
+  {
+    id: 'a-nina',
+    handle: 'N',
+    firstName: 'Nina',
+    languages: ['English'],
+    willingTopics: ['Parent founders', 'Hiring'],
+    canShare: 'Hiring while kids nap',
+    wantToHear: 'How others protect focus blocks',
+    identityChecked: true,
+    clothingCue: 'Denim jacket',
+    availabilityMinutes: 22,
+    venueId: DEMO_HUB_BUTTERFIELD,
   },
   {
     id: 'a-chris',
     handle: 'C',
     firstName: 'Chris',
     languages: ['English'],
-    willingTopics: ['Partnerships', 'Local collabs'],
-    canShare: 'Intro patterns that don’t feel transactional',
-    wantToHear: 'Who else is open to a local experiment',
-    identityChecked: true,
-    clothingCue: 'Olive vest',
-    availabilityMinutes: 20,
-    venueId: 'v-harbor',
-  },
-  {
-    id: 'a-lena',
-    handle: 'L',
-    firstName: 'Lena',
-    languages: ['English', '中文'],
-    willingTopics: ['Local collabs', 'Parent founders'],
-    canShare: 'Hosting small gatherings without burnout',
-    wantToHear: 'What parents actually need from a local meetup',
-    identityChecked: true,
-    clothingCue: 'Denim jacket',
-    softBackground: 'Exploring lighter ways to gather adults.',
-    availabilityMinutes: 30,
-    venueId: 'v-harbor',
-  },
-  {
-    id: 'a-owen',
-    handle: 'O',
-    firstName: 'Owen',
-    languages: ['English'],
-    willingTopics: ['Ops / systems', 'Side project'],
-    canShare: 'DX habits that keep side projects alive',
-    wantToHear: 'How others protect focus with kids around',
+    willingTopics: ['Fundraising', 'Partnerships'],
+    canShare: 'Warm intros that did not feel salesy',
     identityChecked: true,
     clothingCue: 'Blue windbreaker',
     availabilityMinutes: 15,
-    venueId: 'v-maple',
+    venueId: DEMO_HUB_BUTTERFIELD,
   },
 ];
+
+// Mark demo hubs with approximate presence for UI honesty (mock counts only).
+for (const venue of MOCK_VENUES) {
+  const n = MOCK_ADULTS.filter((a) => a.venueId === venue.id).length;
+  if (n > 0) venue.adultsPresent = n;
+  if (venue.id === DEMO_QUIET) venue.adultsPresent = 0;
+}
 
 export function adultsAtVenue(venueId: string): AdultProfile[] {
   return MOCK_ADULTS.filter((a) => a.venueId === venueId);

@@ -19,7 +19,7 @@ iOS-first Expo app for short face-to-face business conversations between adults 
 
 Welcome → 18+ → Login (demo) → Rules → Profile → Here (15/30/60 + end time) → Invite (10 min) → Meet → Feedback (meet / useful / keep in touch)
 
-Try **Willow Path Play Spot** for an honest empty venue.
+Try **American Heroes Park** (Eastvale) for demo peers nearby, or any quiet/`City Playground` row for an honest empty venue.
 
 ## Try it
 
@@ -56,6 +56,6 @@ npm test
 
 **For permanent web link:** enable GitHub Pages on `gh-pages` (see above).
 
-**For TestFlight (GoodTen):** Apple Developer + Expo/`EXPO_TOKEN` (+ ASC app). Prep checklist: [`docs/TESTFLIGHT.md`](docs/TESTFLIGHT.md). Quick deploy notes: [`docs/DEPLOY.md`](docs/DEPLOY.md).
+**For TestFlight (GoodTen):** Apple Developer + Expo/`EXPO_TOKEN` (+ ASC app). Prep checklist: [`docs/TESTFLIGHT.md`](docs/TESTFLIGHT.md). **App Store launch checklist:** [`docs/APP_STORE.md`](docs/APP_STORE.md). Quick deploy notes: [`docs/DEPLOY.md`](docs/DEPLOY.md).
 
 **For Milestone 1 backend:** Supabase URL + anon key (`.env` only, never commit secrets).
