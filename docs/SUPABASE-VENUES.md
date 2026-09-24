@@ -16,7 +16,7 @@ TestFlight ships a **native binary**. Bundled JS/JSON only updates when you `eas
 
 1. Create a Supabase project (free tier OK).  
 2. SQL editor: run `supabase/migrations/0001_init.sql` then `0002_venues_public_read.sql`.  
-3. SQL editor: run `supabase/seeds/ie_west_venues.sql`.  
+3. SQL editor: run `supabase/seeds/ie_west_venues.sql` (upsert by `public_id` — rerun anytime to refresh display names).  
 4. Project Settings → API: copy **Project URL** + **anon public** key.  
 5. Put them in EAS secrets / local `.env`:
 
