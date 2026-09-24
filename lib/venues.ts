@@ -16,7 +16,10 @@ function rankName(name: string): number {
   return 1;
 }
 
-function mapRow(row: DirectoryRow, distanceM?: number): Venue {
+function mapRow(
+  row: DirectoryRow,
+  extras?: { distanceM?: number; eastM?: number; northM?: number },
+): Venue {
   const peers = adultsAtVenue(row.public_id).length;
   const venue: Venue = {
     id: row.public_id,
@@ -26,8 +29,14 @@ function mapRow(row: DirectoryRow, distanceM?: number): Venue {
     openUntil: '18:00',
     adultsPresent: peers,
   };
-  if (typeof distanceM === 'number' && Number.isFinite(distanceM)) {
-    venue.distanceM = Math.max(0, Math.round(distanceM));
+  if (typeof extras?.distanceM === 'number' && Number.isFinite(extras.distanceM)) {
+    venue.distanceM = Math.max(0, Math.round(extras.distanceM));
+  }
+  if (typeof extras?.eastM === 'number' && Number.isFinite(extras.eastM)) {
+    venue.eastM = Math.round(extras.eastM);
+  }
+  if (typeof extras?.northM === 'number' && Number.isFinite(extras.northM)) {
+    venue.northM = Math.round(extras.northM);
   }
   return venue;
 }
@@ -37,11 +46,16 @@ export type VenueLoadResult = {
   source: 'supabase' | 'local_seed';
 };
 
-type NearbyRow = DirectoryRow & { distance_m?: number };
+type NearbyRow = DirectoryRow & {
+  distance_m?: number;
+  east_m?: number;
+  north_m?: number;
+};
 
 /**
  * Rank playgrounds near a one-shot foreground fix. RPC is security definer so
- * `venues.location` never ships to the client or to peers.
+ * `venues.location` never ships to the client or to peers. A later satellite
+ * picker may send nearby *public playground* points to this device only.
  */
 export async function loadNearbyVenues(
   lat: number,
@@ -60,7 +74,13 @@ export async function loadNearbyVenues(
   if (error || !data?.length) return [];
 
   return sanitizeVenues(
-    (data as NearbyRow[]).map((row) => mapRow(row, row.distance_m)),
+    (data as NearbyRow[]).map((row) =>
+      mapRow(row, {
+        distanceM: row.distance_m,
+        eastM: row.east_m,
+        northM: row.north_m,
+      }),
+    ),
   );
 }
 
@@ -91,7 +111,7 @@ export async function loadVenues(): Promise<VenueLoadResult> {
 
   const venues = sanitizeVenues(
     (data as DirectoryRow[])
-      .map(mapRow)
+      .map((row) => mapRow(row))
       .sort((a, b) => {
         const r = rankName(a.name) - rankName(b.name);
         if (r !== 0) return r;
@@ -100,4 +120,20 @@ export async function loadVenues(): Promise<VenueLoadResult> {
   );
 
   return { venues, source: 'supabase' };
+}
+
+/** Server-only ops flag. Does not create or publish a venue. */
+export async function reportMissingPlay(
+  lat: number,
+  lon: number,
+  note = '',
+): Promise<boolean> {
+  const supabase = getSupabase();
+  if (!supabase) return false;
+  const { error } = await supabase.rpc('report_missing_play', {
+    lat,
+    lon,
+    note: note.slice(0, 200),
+  });
+  return !error;
 }

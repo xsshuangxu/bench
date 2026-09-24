@@ -29,9 +29,10 @@ This is **not** 100% of every HOA tot-lot in the three cities — it is the publ
 ## How “accurate location” works (target)
 
 1. Device foreground location (When In Use, first Here visit) → `nearby_venues` RPC (`ST_DWithin`)  
-2. Here shows **nearby ranked** venues from that set (or the full list if denied / out of range)  
-3. User taps **I’m here** (confirm) — still required  
-4. Presence binds to `venue_id`; peers never see your coordinates  
+2. Here ranks by **meters from this phone**, keeps those meters even when searching, and sketches pads within ~500 m (relative east/north — no WGS84 to the client)  
+3. User taps **I’m here** (confirm) — still required; GPS cannot auto-pick two pads 40 m apart  
+4. Presence binds to `venue_id`; peers never see your coordinates or the sketch  
+5. **Satellite (next native, not this OTA):** Apple Maps of **listed** pads only. Tap a pin = I’m here. Users never drop a GPS point that becomes a venue. New HOA empty states stay honest and rare — ops + OSM fill them, not the person standing there.
 
 Schema already has `location geography` + `checkin_radius_m` (`supabase/migrations/0001_init.sql`).
 

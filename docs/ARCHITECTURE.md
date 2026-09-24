@@ -34,3 +34,4 @@ docs/
 - Venue-level presence only
 - No child identity fields anywhere in schema or client models
 - Exact lookup coordinates (when added) stay server-side / short-lived
+- Satellite pins (when shipped) are public playgrounds already in inventory — never a user GPS drop, never peer pins

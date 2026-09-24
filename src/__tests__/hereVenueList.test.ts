@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
-import { listVenuesForHere } from '../../lib/hereVenueList';
+import { attachNearbyMetrics, listVenuesForHere, shouldOfferMissingPlayReport } from '../../lib/hereVenueList';
 import type { Venue } from '../../types/bench';
 
-function venue(id: string, name: string): Venue {
+function venue(id: string, name: string, extra: Partial<Venue> = {}): Venue {
   return {
     id,
     name,
@@ -12,6 +12,7 @@ function venue(id: string, name: string): Venue {
     venueType: 'public_playground',
     openUntil: '18:00',
     adultsPresent: 0,
+    ...extra,
   };
 }
 
@@ -21,7 +22,10 @@ describe('listVenuesForHere', () => {
     venue('h', 'Homecoming Circle Playground'),
     venue('z', 'Faraway Park Playground'),
   ];
-  const nearby = [all[1], all[0]];
+  const nearby = [
+    venue('h', 'Homecoming Circle Playground', { distanceM: 40, eastM: 12, northM: -38 }),
+    venue('a', 'American Heroes Park Playground', { distanceM: 900, eastM: 400, northM: 800 }),
+  ];
 
   it('shows nearby only when not searching and not show-all', () => {
     const rows = listVenuesForHere({ all, nearby, query: '', showAll: false });
@@ -44,8 +48,82 @@ describe('listVenuesForHere', () => {
     );
   });
 
+  it('keeps phone meters on a search hit so Homecoming is not name-only', () => {
+    const rows = listVenuesForHere({ all, nearby, query: 'homecoming', showAll: false });
+    assert.equal(rows.length, 1);
+    assert.equal(rows[0].id, 'h');
+    assert.equal(rows[0].distanceM, 40);
+    assert.equal(rows[0].eastM, 12);
+    assert.equal(rows[0].northM, -38);
+  });
+
   it('show-all with empty query returns the full list', () => {
     const rows = listVenuesForHere({ all, nearby, query: '', showAll: true });
     assert.equal(rows.length, 3);
+    assert.equal(rows.find((v) => v.id === 'h')?.distanceM, 40);
+  });
+
+  it('does not dump the whole market when the closest listed pad is far', () => {
+    const far = [
+      venue('a', 'American Heroes Park Playground', { distanceM: 1800, eastM: 1000, northM: 1400 }),
+    ];
+    const rows = listVenuesForHere({ all, nearby: far, query: '', showAll: false });
+    assert.deepEqual(
+      rows.map((v) => v.id),
+      ['a'],
+    );
+  });
+
+  it('treats an empty nearby result as a coverage gap', () => {
+    const rows = listVenuesForHere({ all, nearby: [], query: '', showAll: false });
+    assert.equal(rows.length, 0);
+  });
+});
+
+describe('shouldOfferMissingPlayReport', () => {
+  const far = [venue('a', 'American Heroes Park Playground', { distanceM: 1800 })];
+  const close = [venue('h', 'Homecoming Circle Playground', { distanceM: 40 })];
+
+  it('is off when location never ran — do not harvest GPS', () => {
+    assert.equal(
+      shouldOfferMissingPlayReport({ nearby: null, query: '', showAll: false }),
+      false,
+    );
+  });
+
+  it('is off when a listed pad is underfoot', () => {
+    assert.equal(
+      shouldOfferMissingPlayReport({ nearby: close, query: '', showAll: false }),
+      false,
+    );
+  });
+
+  it('is off while searching or browsing the full list', () => {
+    assert.equal(
+      shouldOfferMissingPlayReport({ nearby: far, query: 'heroes', showAll: false }),
+      false,
+    );
+    assert.equal(
+      shouldOfferMissingPlayReport({ nearby: far, query: '', showAll: true }),
+      false,
+    );
+  });
+
+  it('is on only for an honest coverage gap with a phone fix', () => {
+    assert.equal(
+      shouldOfferMissingPlayReport({ nearby: far, query: '', showAll: false }),
+      true,
+    );
+    assert.equal(
+      shouldOfferMissingPlayReport({ nearby: [], query: '', showAll: false }),
+      true,
+    );
+  });
+});
+
+describe('attachNearbyMetrics', () => {
+  it('leaves rows alone when nearby is empty', () => {
+    const rows = attachNearbyMetrics([venue('a', 'A')], null);
+    assert.equal(rows[0].distanceM, undefined);
   });
 });
