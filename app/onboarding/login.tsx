@@ -16,7 +16,7 @@ export default function LoginScreen() {
       <Animated.View entering={FadeInRight.duration(450)}>
         <HeroCopy
           title="Sign in (demo)"
-          subtitle="This clickable build uses a mock backend. Tap below to continue as a demo adult."
+          subtitle="Demo login stays for this TestFlight. After you tap I’m here, GoodTen can show other open adults at the same venue when live presence is on. Sign in with Apple ships in the next native build for the store."
         />
         <View style={styles.card}>
           <Text style={styles.label}>Demo account</Text>

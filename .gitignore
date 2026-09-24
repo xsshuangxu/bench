@@ -40,5 +40,6 @@ yarn-error.*
 /ios
 /android
 
-.netlify/
-*.log
+# python
+scripts/__pycache__/
+*.pyc

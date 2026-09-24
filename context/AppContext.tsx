@@ -10,6 +10,7 @@ import {
   type EntitlementUsage,
 } from '@/lib/entitlements';
 import { adultsAtVenue, MOCK_ADULTS, MOCK_VENUES, suggestedOpener } from '@/lib/mockData';
+import { endPresence, loadLiveAdults, publishPresence } from '@/lib/presence';
 import { loadVenues } from '@/lib/venues';
 import { analyticsService } from '@/src/services/analytics';
 import type {
@@ -149,6 +150,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const [state, setState] = useState<AppState>(initialState);
   const [ready, setReady] = useState(false);
   const [venues, setVenues] = useState<Venue[]>(MOCK_VENUES);
+  const [liveAdults, setLiveAdults] = useState<AdultProfile[]>([]);
+  const [livePresence, setLivePresence] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -302,12 +305,27 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         { topics: seedTopics },
         adultsAtVenue(venueId),
       );
+      const handle = (state.profile?.handle || state.profile?.firstName || 'A').slice(0, 8);
+      void publishPresence({
+        venuePublicId: venueId,
+        minutes: state.presenceMinutes,
+        topics: seedTopics,
+        handle,
+      }).then(async (ok) => {
+        setLivePresence(ok);
+        if (!ok) {
+          setLiveAdults([]);
+          return;
+        }
+        const rows = await loadLiveAdults(venueId);
+        setLiveAdults(rows);
+      });
       return { ok: true };
     },
     [
       state.hereOpen,
       state.presenceMinutes,
-      state.profile?.willingTopics,
+      state.profile,
       state.sessionTopics,
       state.usage,
     ],
@@ -317,6 +335,9 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     analyticsService.track('presence_ended', {
       venueId: state.activeVenueId ?? undefined,
     });
+    void endPresence();
+    setLiveAdults([]);
+    setLivePresence(false);
     setState((s) => ({
       ...s,
       hereOpen: false,
@@ -492,10 +513,10 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
   const adultsHere = useMemo(() => {
     if (!state.activeVenueId) return [];
-    return adultsAtVenue(state.activeVenueId).filter(
-      (a) => !state.blockedPeerIds.includes(a.id),
-    );
-  }, [state.activeVenueId, state.blockedPeerIds]);
+    const blocked = (a: AdultProfile) => !state.blockedPeerIds.includes(a.id);
+    if (livePresence) return liveAdults.filter(blocked);
+    return adultsAtVenue(state.activeVenueId).filter(blocked);
+  }, [state.activeVenueId, state.blockedPeerIds, liveAdults, livePresence]);
 
   const value = useMemo<AppContextValue>(
     () => ({

@@ -128,3 +128,18 @@ App fetches `venues_directory` when `EXPO_PUBLIC_SUPABASE_*` is set; otherwise f
 ## 2026-09-19 — Here ranks nearby with one foreground fix
 
 First Here visit may request **When In Use** location once, call `nearby_venues` (no `location` column to the client), and still require **I’m here**. Denied/failed location keeps the searchable full list. `expo-updates` is wired so later JS can OTA on the same `0.1.0` runtime. Not in this binary: Sign in with Apple, push, ZIP-as-home, background location.
+
+## 2026-09-19 — Honest titles, indoor chains, live presence RPC
+
+Street-inferred cards use `Playground · {street}` (not a fake Maps POI). Official park names unchanged. Indoor/trampoline chains seeded for Ontario / RC / Corona — no cafés. `0004` writes presence after I’m here and lists other open adults at the same venue; mock peers remain if live publish fails. Sign in with Apple is the next native binary; anonymous auth can unlock two-device tests on this runtime.
+
+## 2026-09-20 — Locators only from tagged OSM objects
+
+HOA tot-lots stay in the list. Extra 地物 copy is allowed only when OpenStreetMap actually has the object:
+
+- named cross-street ≤ 100 m (residential / local highway, not a freeway)
+- named `leisure=park` ≤ 80 m
+- pool: `leisure=swimming_pool` or `sports_centre`+`sport=swimming`, not `access=private`, ≤ 70 m; untagged-access pools also need ≥ 120 m² so backyard basins drop out
+- court: `leisure=pitch` + a known `sport`, ≤ 50 m
+
+If OSM has no pool next to Homecoming Circle, the card does not say pool. Nearby ranking still shows rounded `distance_m` from the phone. Re-seed: `ie_west_venues.sql`. JS distance line can OTA; names update from SQL without a rebuild.

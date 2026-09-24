@@ -11,14 +11,18 @@
 | `data/venues/ie-west.server.json` | Same rows + lat/lon + `checkinRadiusM` for PostGIS |
 | `supabase/seeds/ie_west_venues.sql` | Insert/upsert into `public.venues` |
 | `scripts/fetch-osm-venues.py` | Re-fetch from OSM Overpass + park-name enrichment |
+| `scripts/enrich-osm-locators.py` | OSM map extracts → cross-street / park / on-site amenity, or skip |
+| `data/venues/ie-west.locators.json` | Per-site OSM way ids + meters for every feature we kept or skipped |
 | `lib/mockData.ts` | App loads client seed; demo peers on a few named hubs |
 
 ### Coverage snapshot (this fetch)
 
-- **Source:** OpenStreetMap `leisure=playground` (ODbL). Keep OSM `name` or nearest named `leisure=park` when present.  
-- **Unnamed sites stay in the list** (they are real tot-lots). Display name comes from Nominatim nearest **road / neighbourhood** (e.g. `Homecoming Circle Playground`) instead of `Eastvale Playground (10)`.  
-- **Counts (approx):** Eastvale ~53 · Ontario ~94 · Norco ~38  
-- **Excluded:** `access=private/no`, indoor-tagged, McDonald’s PlayPlace  
+- **Source:** OSM `leisure=playground` (ODbL). Official / park names stay as the card title.  
+- Unnamed tot-lots stay in the list. Street-only titles use **`Playground · {street}`**, or **`Playground · {street} & {cross}`** when OSM has a second named road within 100 m.  
+- On-site **pool / court / named park** appear on the card **only** when that OSM object is tagged and inside a tight meter gate. Private backyard pools are never used. Evidence: `data/venues/ie-west.locators.json`.  
+- Indoor / trampoline chains: `supabase/seeds/ie_west_indoor.sql` (Sky Zone, Kids Empire, LOL Kids Club, Get Air, iPlayology). No cafés.  
+- **Counts:** ~185 outdoor + 5 indoor. Eastvale · Ontario · Norco plus nearby RC / Corona.  
+- **Excluded:** `access=private/no`, McDonald’s PlayPlace.
 
 This is **not** 100% of every HOA tot-lot in the three cities — it is the public OSM layer for the bbox, which is the right first coverage layer without BD.
 
@@ -34,9 +38,11 @@ Schema already has `location geography` + `checkin_radius_m` (`supabase/migratio
 ## Refresh seeds
 
 ```bash
-python3 scripts/fetch-osm-venues.py              # full Overpass refetch
-python3 scripts/fetch-osm-venues.py --enrich-json  # street labels for unnamed rows; rewrites SQL
-# Then run supabase/seeds/ie_west_venues.sql in the SQL editor (upsert by public_id).
+python3 scripts/fetch-osm-venues.py
+python3 scripts/rewrite-display-names.py
+python3 scripts/enrich-osm-locators.py   # OSM map extracts; skip if a tag is missing
+python3 scripts/test_osm_locators.py
+# Then run supabase/seeds/ie_west_venues.sql and ie_west_indoor.sql (upsert by public_id).
 # Phone: kill/reopen GoodTen — no EAS rebuild.
 ```
 
