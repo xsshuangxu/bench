@@ -19,6 +19,7 @@
     "eas:submit:ios:prod": "eas submit -p ios --profile production --latest",
     "eas:update:preview": "eas update --channel preview --environment preview",
     "venues:fetch:ie-west": "python3 scripts/fetch-osm-venues.py",
+    "venues:enrich-names": "python3 scripts/fetch-osm-venues.py --enrich-json",
     "venues:rewrite-titles": "python3 scripts/rewrite-display-names.py",
     "venues:enrich-locators": "python3 scripts/enrich-osm-locators.py",
     "venues:test-locators": "python3 scripts/test_osm_locators.py"
