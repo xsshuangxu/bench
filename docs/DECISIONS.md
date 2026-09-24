@@ -123,7 +123,7 @@ Start real coverage in LA metro / Inland Empire West: **Eastvale, Ontario, Norco
 
 ## 2026-09-17 — Venues load from Supabase at runtime
 
-App fetches `venues_directory` when `EXPO_PUBLIC_SUPABASE_*` is set; otherwise falls back to bundled IE-West seed. Inventory changes = SQL seed, not EAS rebuild. Native build still required once to ship the fetch client (and for true OTA later via expo-updates). Docs: `docs/SUPABASE-VENUES.md`.
+Superseded 2026-09-23: the client no longer fetches `venues_directory`. Runtime list is `nearby_venues` / `search_venues` in a 25 km circle. Bundled IE-West seed is the no-env fallback only. Docs: `docs/SUPABASE-VENUES.md`.
 
 ## 2026-09-19 — Here ranks nearby with one foreground fix
 
@@ -206,3 +206,4 @@ Formal launch still needs Pages on goodten.app plus Apple + HTTPS pages. Invento
 - Each phone sees a **local** pool (`nearby_venues` / `search_venues`, ~25 km, search limit 20). Matching is still the same `venue_id`. Here no longer downloads `venues_directory` or offers “browse all.”
 - `0010` revokes anon directory select so the anon key cannot dump the nation.
 - Sign in with Apple is wired (`expo-apple-authentication`, `usesAppleSignIn`). Demo login stays until IPA **9** and you enable Apple on the identifier + Supabase. Do not build that IPA early.
+- Client `keepLocalPool` drops any row beyond 25 km. Here search with an empty box no longer returns a seed dump. Open Here refreshes `adults_at_venue` every 15 s (same `venue_id`, no peer pins). Invites stay local until after Apple.

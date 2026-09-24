@@ -3,7 +3,7 @@ import { VENUE_TYPE_LABEL } from '../types/bench';
 
 export function searchVenues(venues: Venue[], query: string): Venue[] {
   const q = query.trim().toLowerCase();
-  if (!q) return venues;
+  if (q.length < 2) return [];
   return venues.filter((v) => {
     const typeLabel = VENUE_TYPE_LABEL[v.venueType] ?? '';
     const hay = `${v.name} ${v.areaLabel} ${typeLabel}`.toLowerCase();

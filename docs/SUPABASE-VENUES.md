@@ -17,7 +17,7 @@ TestFlight ships a **native binary**. Bundled JS/JSON only updates when you `eas
 1. Create a Supabase project (free tier OK).  
 2. SQL editor: run `supabase/migrations/0001_init.sql` then `0002_venues_public_read.sql` (then `0003`–`0007` if this is a new project).  
 3. SQL editor: run `supabase/seeds/ie_west_venues.sql` then `ie_west_indoor.sql`.  
-   Already-live projects: also run `0008` (map pins), `0009` (ops review queue), and **`0010` (nearby-only search; revokes the directory dump)**.  
+   Already-live projects: **only `0010` is still due** (nearby-only search; revokes the directory dump). `0008` / `0009` already ran.  
 4. Project Settings → API: copy **Project URL** + **anon public** key.  
 5. Put them in EAS secrets / local `.env`:
 
@@ -31,7 +31,8 @@ EXPO_PUBLIC_SUPABASE_ANON_KEY=eyJ...
 
 ## App behavior
 
-- `loadVenues()` does **not** select `venues_directory`. A New York phone must not download Texas. Runtime list = `nearby_venues` / `search_venues` (same 25 km radius).  
+- Each phone gets its **own 25 km pool**. Matching is the same `venue_id` at that pad — not a national list. Client also drops any row whose `distance_m` is outside that circle.
+- `loadVenues()` does **not** select `venues_directory`. A New York phone must not download Texas. Runtime list = `nearby_venues` / `search_venues`.  
 - `nearby_venues(lat, lon, radius_m)` (migration `0003`, offsets in `0005`) ranks by PostGIS; returns metadata + rounded meters + east/north offsets only. Here shows **`{n} m away`** and a local pad sketch — measured from this phone, not a guessed landmark.  
 - `0010_search_venues.sql`: `search_venues` is the same nearby circle + name/area match, limit 20. It also **revokes** anon select on `venues_directory` and drops the metadata-wide RLS policy.  
 - If URL/key missing → bundled IE-West seed JSON (dev / web only). Configured Supabase starts from an empty pool until the phone has a fix.  
@@ -49,3 +50,17 @@ npm run web
 ```
 
 Faster loop than EAS while iterating UI.
+
+## Live project — only this SQL left
+
+Paste and run `supabase/migrations/0010_search_venues.sql` (already-live: skip 0001–0009).
+
+Then run this verify (last statement is the one you see):
+
+```sql
+select
+  has_table_privilege('anon', 'public.venues_directory', 'select') as anon_can_dump_directory,
+  exists(select 1 from pg_proc where proname = 'search_venues') as has_search;
+```
+
+Expect `anon_can_dump_directory = false` and `has_search = true`.

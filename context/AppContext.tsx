@@ -205,6 +205,23 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(state)).catch(() => undefined);
   }, [ready, state]);
 
+  useEffect(() => {
+    if (!state.hereOpen || !state.activeVenueId || !livePresence) return;
+    const venueId = state.activeVenueId;
+    let cancelled = false;
+    const tick = async () => {
+      const rows = await loadLiveAdults(venueId);
+      if (!cancelled) setLiveAdults(rows);
+    };
+    const id = setInterval(() => {
+      void tick();
+    }, 15_000);
+    return () => {
+      cancelled = true;
+      clearInterval(id);
+    };
+  }, [state.hereOpen, state.activeVenueId, livePresence]);
+
   const setOnboardingStep = useCallback((step: OnboardingStep) => {
     setState((s) => ({ ...s, onboardingStep: step }));
   }, []);

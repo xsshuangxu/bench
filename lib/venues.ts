@@ -1,6 +1,7 @@
 import { adultsAtVenue, MOCK_VENUES } from '@/lib/mockData';
 import { sanitizeVenues } from '@/lib/sanitizeVenues';
 import { getSupabase, isSupabaseConfigured } from '@/lib/supabase';
+import { keepLocalPool, NEARBY_RADIUS_M, SEARCH_RESULT_LIMIT } from '@/lib/venuePool';
 import type { Venue, VenueType } from '@/types/bench';
 
 type DirectoryRow = {
@@ -62,7 +63,7 @@ type PinRow = { public_id: string; lat?: number; lon?: number };
 export async function loadNearbyVenuePins(
   lat: number,
   lon: number,
-  radiusM = 25000,
+  radiusM = NEARBY_RADIUS_M,
 ): Promise<Map<string, { lat: number; lon: number }>> {
   const out = new Map<string, { lat: number; lon: number }>();
   const supabase = getSupabase();
@@ -106,7 +107,7 @@ export function mergeVenuePins(
 export async function loadNearbyVenues(
   lat: number,
   lon: number,
-  radiusM = 25000,
+  radiusM = NEARBY_RADIUS_M,
 ): Promise<Venue[]> {
   const supabase = getSupabase();
   if (!supabase) return [];
@@ -119,14 +120,17 @@ export async function loadNearbyVenues(
 
   if (error || !data?.length) return [];
 
-  return sanitizeVenues(
-    (data as NearbyRow[]).map((row) =>
-      mapRow(row, {
-        distanceM: row.distance_m,
-        eastM: row.east_m,
-        northM: row.north_m,
-      }),
+  return keepLocalPool(
+    sanitizeVenues(
+      (data as NearbyRow[]).map((row) =>
+        mapRow(row, {
+          distanceM: row.distance_m,
+          eastM: row.east_m,
+          northM: row.north_m,
+        }),
+      ),
     ),
+    radiusM,
   );
 }
 
@@ -143,7 +147,7 @@ export async function searchNearbyVenues(
   lat: number,
   lon: number,
   query: string,
-  radiusM = 25000,
+  radiusM = NEARBY_RADIUS_M,
 ): Promise<Venue[]> {
   const q = sanitizeSearchQuery(query);
   if (q.length < 2) return [];
@@ -156,18 +160,21 @@ export async function searchNearbyVenues(
     lon,
     query_text: q,
     radius_m: radiusM,
-    result_limit: 20,
+    result_limit: SEARCH_RESULT_LIMIT,
   });
   if (error || !data?.length) return [];
 
-  return sanitizeVenues(
-    (data as NearbyRow[]).map((row) =>
-      mapRow(row, {
-        distanceM: row.distance_m,
-        eastM: row.east_m,
-        northM: row.north_m,
-      }),
+  return keepLocalPool(
+    sanitizeVenues(
+      (data as NearbyRow[]).map((row) =>
+        mapRow(row, {
+          distanceM: row.distance_m,
+          eastM: row.east_m,
+          northM: row.north_m,
+        }),
+      ),
     ),
+    radiusM,
   );
 }
 

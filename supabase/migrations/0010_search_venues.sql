@@ -86,3 +86,9 @@ grant execute on function public.search_venues(double precision, double precisio
 -- Anon must not dump the national directory. Ops still use SQL Editor / service role.
 revoke select on public.venues_directory from anon, authenticated;
 drop policy if exists "venues_select_active_metadata" on public.venues;
+
+-- After this file succeeds, run these as their own statements (last result is what you see):
+--   select has_table_privilege('anon', 'public.venues_directory', 'select') as anon_can_dump_directory;
+--   Expected: false
+--   select proname from pg_proc where proname in ('search_venues', 'nearby_venues') order by 1;
+--   Expected: nearby_venues, search_venues
