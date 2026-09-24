@@ -39,8 +39,8 @@
 | Paid Apps Agreement | Optional for free MVP | Sign later if IAP |
 | DSA / EU trader | Complete if distributing in EU | Red banner on Agreements page |
 | Legal entity | Update if Apple asks | Blue banner on Agreements |
-| Privacy policy URL | Host a public HTTPS page | **Required** before external TestFlight / Review |
-| Support URL | Public page or form | Required for listing |
+| Privacy policy URL | Host a public HTTPS page | **Required** before external TestFlight / Review. Draft pages: `site/privacy.html`. Domain: `docs/DOMAIN.md` |
+| Support URL | Public page or form | Required for listing. Draft: `site/support.html` |
 
 ### B. Listing assets (Distribution → 1.0 Prepare for Submission)
 
