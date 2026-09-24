@@ -1,37 +1,83 @@
 import { router } from 'expo-router';
-import { StyleSheet, Text, View } from 'react-native';
+import { useEffect, useState } from 'react';
+import { Platform, StyleSheet, Text, View } from 'react-native';
 import Animated, { FadeInRight } from 'react-native-reanimated';
+import * as AppleAuthentication from 'expo-apple-authentication';
 
 import { Button } from '@/components/ui/Button';
 import { HeroCopy } from '@/components/ui/HeroCopy';
 import { Screen } from '@/components/ui/Screen';
 import { fonts, palette, spacing } from '@/constants/Theme';
 import { useApp } from '@/context/AppContext';
+import { isAppleAuthAvailable } from '@/lib/appleAuth';
 
 export default function LoginScreen() {
-  const { demoLogin } = useApp();
+  const { demoLogin, appleLogin } = useApp();
+  const [appleReady, setAppleReady] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    isAppleAuthAvailable().then((ok) => {
+      if (!cancelled) setAppleReady(ok);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const continueDemo = () => {
+    demoLogin();
+    router.push('/onboarding/rules');
+  };
+
+  const continueApple = async () => {
+    if (busy) return;
+    setBusy(true);
+    setError(null);
+    const result = await appleLogin();
+    setBusy(false);
+    if (result.ok) {
+      router.push('/onboarding/rules');
+      return;
+    }
+    if (result.reason) setError(result.reason);
+  };
 
   return (
     <Screen contentStyle={styles.content}>
       <Animated.View entering={FadeInRight.duration(450)}>
         <HeroCopy
-          title="Sign in (demo)"
-          subtitle="This clickable build uses a mock backend. Tap below to continue as a demo adult."
+          title="Sign in"
+          subtitle="Sign in with Apple is in this source for the next native build. Demo login stays for this TestFlight until that IPA and the Apple provider are on."
         />
         <View style={styles.card}>
-          <Text style={styles.label}>Demo account</Text>
-          <Text style={styles.email}>you@goodten.demo</Text>
-          <Text style={styles.hint}>No password · no network required</Text>
+          <Text style={styles.label}>GoodTen</Text>
+          <Text style={styles.email}>Apple ID or demo</Text>
+          <Text style={styles.hint}>
+            We do not post your Apple email on a peer card. Matching is still the same playground.
+          </Text>
         </View>
       </Animated.View>
 
       <View style={styles.footer}>
+        {error ? <Text style={styles.error}>{error}</Text> : null}
+        {Platform.OS === 'ios' && appleReady ? (
+          <AppleAuthentication.AppleAuthenticationButton
+            buttonType={AppleAuthentication.AppleAuthenticationButtonType.SIGN_IN}
+            buttonStyle={AppleAuthentication.AppleAuthenticationButtonStyle.BLACK}
+            cornerRadius={14}
+            style={styles.appleButton}
+            onPress={() => {
+              void continueApple();
+            }}
+          />
+        ) : null}
         <Button
           label="Continue with demo login"
-          onPress={() => {
-            demoLogin();
-            router.push('/onboarding/rules');
-          }}
+          variant={appleReady ? 'secondary' : 'primary'}
+          onPress={continueDemo}
         />
       </View>
     </Screen>
@@ -70,5 +116,15 @@ const styles = StyleSheet.create({
   },
   footer: {
     paddingBottom: spacing.lg,
+    gap: spacing.md,
+  },
+  appleButton: {
+    width: '100%',
+    height: 52,
+  },
+  error: {
+    fontFamily: fonts.body,
+    fontSize: 14,
+    color: palette.danger,
   },
 });

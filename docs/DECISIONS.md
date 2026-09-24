@@ -112,3 +112,98 @@ Prepare iOS store path before credentials arrive: display name **GoodTen** (one 
 ## 2026-09-15 — Listing display name is GoodTen (one word)
 
 App Store / home-screen name locked as **GoodTen** (no space) — reads more like other store brands. Technical IDs stay `goodten` / `app.goodten.ios`. Spoken sense remains “good ten” (~10-minute talk).
+
+## 2026-09-17 — Store honesty: venues are confirm-by-tap (no GPS yet)
+
+Shipping TestFlight/App Store builds still use **mock curated venues** + user tap **I’m here**. There is no `expo-location` / PostGIS ranking in the binary. Product direction remains open-data venue seeds + coarse confirm (+ later nearby ranking); never peer GPS pins. Launch checklist and Review notes: `docs/APP_STORE.md`. Removed unused `NSLocationWhenInUseUsageDescription` until location is actually wired.
+
+## 2026-09-17 — First venue market: Eastvale · Ontario · Norco
+
+Start real coverage in LA metro / Inland Empire West: **Eastvale, Ontario, Norco**. Seed from OSM playgrounds (+ park-name enrichment), client JSON without coordinates, server JSON/SQL with PostGIS points. Demo peers attach to a few named hubs only; most sites honest-empty. Docs: `docs/VENUES-IE-WEST.md`. Next: Supabase nearby API + `expo-location` ranking.
+
+## 2026-09-17 — Venues load from Supabase at runtime
+
+Superseded 2026-09-23: the client no longer fetches `venues_directory`. Runtime list is `nearby_venues` / `search_venues` in a 25 km circle. Bundled IE-West seed is the no-env fallback only. Docs: `docs/SUPABASE-VENUES.md`.
+
+## 2026-09-19 — Here ranks nearby with one foreground fix
+
+First Here visit may request **When In Use** location once, call `nearby_venues` (no `location` column to the client), and still require **I’m here**. Denied/failed location keeps the searchable full list. `expo-updates` is wired so later JS can OTA on the same `0.1.0` runtime. Not in this binary: Sign in with Apple, push, ZIP-as-home, background location.
+
+## 2026-09-19 — Honest titles, indoor chains, live presence RPC
+
+Street-inferred cards use `Playground · {street}` (not a fake Maps POI). Official park names unchanged. Indoor/trampoline chains seeded for Ontario / RC / Corona — no cafés. `0004` writes presence after I’m here and lists other open adults at the same venue; mock peers remain if live publish fails. Sign in with Apple is the next native binary; anonymous auth can unlock two-device tests on this runtime.
+
+## 2026-09-20 — Locators only from tagged OSM objects
+
+HOA tot-lots stay in the list. Extra 地物 copy is allowed only when OpenStreetMap actually has the object:
+
+- named cross-street ≤ 100 m (residential / local highway, not a freeway)
+- named `leisure=park` ≤ 80 m
+- pool: `leisure=swimming_pool` or `sports_centre`+`sport=swimming`, not `access=private`, ≤ 70 m; untagged-access pools also need ≥ 120 m² so backyard basins drop out
+- court: `leisure=pitch` + a known `sport`, ≤ 50 m
+
+If OSM has no pool next to Homecoming Circle, the card does not say pool. Nearby ranking still shows rounded `distance_m` from the phone. Re-seed: `ie_west_venues.sql`. JS distance line can OTA; names update from SQL without a rebuild.
+
+## 2026-09-20 — Place clarity is GPS + sketch, not OSM volunteers
+
+Waiting for people to map HOA pools is not a launch path. Here now:
+
+1. Rank by **meters from this phone** (`nearby_venues.distance_m`) and **keep those meters on search hits**.
+2. Draw a **local pad sketch** from `east_m` / `north_m` (relative to the fix). No WGS84 of venues is sent to the client; peers never see the sketch.
+3. Official / street titles stay; OSM amenity text is optional extra when a tag already exists.
+
+User still taps I’m here. GPS error 15–40 m cannot auto-pick two pads on the same block — the sketch + meters + tap is the honest picker. Satellite MapKit is the next **native** binary, not this OTA.
+
+If the nearest listed pad is farther than 400 m (or none in range), Here says **no listed playground here** instead of dumping Eastvale · Ontario · Norco. Report stores a server-only point (`report_missing_play`); it does not auto-publish a venue.
+
+## 2026-09-20 — Satellite recognizes listed pads; users never fill the address book
+
+Waiting on user willingness to complete the venue map (OSM volunteers, long-press pin-drop, or “save my GPS”) is the wrong launch path. GoodTen lowers **pick** cost, not **inventory** cost.
+
+**Inventory (ops, not the person standing there)**
+
+- Seed from OSM playgrounds + indoor play chains + operator SQL. Expand bbox the same way.
+- Unnamed tot-lots stay listed with `Playground · {street}` / `& {cross}` when a named road is tagged ≤ 100 m. Extra 地物 only from tagged OSM.
+- A new HOA with nothing on file is **rare and honest** — empty Here, no invented name, no Eastvale dump.
+- `user_created_venues_enabled` stays **off**. `report_missing_play` is an ops queue: offered **only** in a coverage gap (listed pad > 400 m or none), two-step confirm, 80 m / 24 h collapse. Never auto-publishes. Cafés, sidewalks, homes, and “I am standing here” are not GoodTen places.
+
+**Pick (low user cost)**
+
+1. Tap Here → nearby **listed** playgrounds (named parks keep official names).
+2. Unnamed pads: street / intersection copy + meters + local sketch (this OTA).
+3. **Next native binary:** satellite (Apple Maps on iOS via `expo-maps`, still alpha, not Expo Go, not this TestFlight). Pins are **only** those listed venues. Tap a pin = I’m here. No long-press add, no drag-to-create, no “save this location.”
+4. Public playground WGS84 may go to the **confirming user’s device** so MapKit can draw those pins. That is not a peer pin. User GPS and the sketch still never go to other people.
+
+Satellite is a recognition layer on inventory we already trust. It is not a crowd-sourced address book.
+
+## 2026-09-20 — Hybrid MapKit of listed pads; OTA stays crash-safe
+
+`expo-maps` is in the repo (Expo 57 alpha, Apple Maps on iOS, hybrid so streets stay readable). Pins come from `nearby_venue_pins` (`0008`) — public playground WGS84 to **this device only**.
+
+- Tap pin = I’m here (same as the card). `onMapClick` is a no-op. `selectionEnabled` is off. Apple POIs are hidden so a café cannot look tappable.
+- Map shows whenever a listed pin is within 1200 m, even if the nearest pad is farther than 400 m. The empty card stays honest; empty-map taps still do not create a venue. No map when nothing listed is within 1200 m.
+- TestFlight **7** does not contain `ExpoAppleMaps`. Here lazy-loads the map only after `requireOptionalNativeModule` succeeds, so preview OTA can ship sketch / presence / the gated report without crashing 0.1.0 (7).
+- Satellite appears on **0.1.0 (8)** after a native `eas build`. Android / web keep the pad sketch (no Google Maps key).
+
+`user_created_venues_enabled` stays off.
+
+## 2026-09-21 — Public domain for Privacy + Support URLs
+
+App Store needs HTTPS Privacy Policy and Support pages, separate from the Expo web demo. Draft site is `site/`. Preferred hostname **goodten.app** if available; **goodten.com** is already registered by someone else. You buy the name; we attach DNS after. Not a MisD domain.
+
+## 2026-09-23 — goodten.app purchased
+
+Cloudflare Registrar, registrant SHUANG XU. Public pages stay in `site/` on a **separate** Cloudflare Pages project (not the Expo Vercel demo). Listing URLs: `https://goodten.app/privacy` and `https://goodten.app/support` after Pages + custom domain. Mail: `hello@goodten.app` via Email Routing.
+
+## 2026-09-23 — Domain and App Privacy are live
+
+`goodten.app` serves `site/` via Cloudflare Pages. Connect has the two HTTPS URLs and published nutrition labels: precise location, user ID, other user content — App Functionality, linked to identity, not tracking. Email Routing for `hello@` is still on you. Do not submit 1.0 until Sign in with Apple + IPA 9.
+
+## 2026-09-23 — Nearby-only pool; Sign in with Apple in the next IPA
+
+Formal launch still needs Pages on goodten.app plus Apple + HTTPS pages. Inventory expansion can stay parallel SQL.
+
+- Each phone sees a **local** pool (`nearby_venues` / `search_venues`, ~25 km, search limit 20). Matching is still the same `venue_id`. Here no longer downloads `venues_directory` or offers “browse all.”
+- `0010` revokes anon directory select so the anon key cannot dump the nation.
+- Sign in with Apple is wired (`expo-apple-authentication`, `usesAppleSignIn`). Demo login stays until IPA **9** and you enable Apple on the identifier + Supabase. Do not build that IPA early.
+- Client `keepLocalPool` drops any row beyond 25 km. Here search with an empty box no longer returns a seed dump. Open Here refreshes `adults_at_venue` every 15 s (same `venue_id`, no peer pins). Invites stay local until after Apple.

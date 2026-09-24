@@ -9,7 +9,10 @@ import {
   remainingInvites,
   type EntitlementUsage,
 } from '@/lib/entitlements';
-import { adultsAtVenue, MOCK_ADULTS, MOCK_VENUES, suggestedOpener } from '@/lib/mockData';
+import { adultsAtVenue, MOCK_ADULTS, suggestedOpener } from '@/lib/mockData';
+import { endPresence, loadLiveAdults, publishPresence } from '@/lib/presence';
+import { signInWithApple } from '@/lib/appleAuth';
+import { loadVenues } from '@/lib/venues';
 import { analyticsService } from '@/src/services/analytics';
 import type {
   AdultProfile,
@@ -25,7 +28,7 @@ import type {
 } from '@/types/bench';
 import { formatTopicSignal, topicSignalKey } from '@/types/bench';
 
-const STORAGE_KEY = 'bench.demo.v4';
+const STORAGE_KEY = 'bench.demo.v5';
 
 type AppState = {
   onboardingStep: OnboardingStep;
@@ -61,6 +64,8 @@ type AppContextValue = AppState & {
   setOnboardingStep: (step: OnboardingStep) => void;
   confirmAge: () => void;
   demoLogin: () => void;
+  appleLogin: () => Promise<{ ok: boolean; reason?: string }>;
+  rememberVenues: (rows: Venue[]) => void;
   acceptRules: () => void;
   saveProfile: (profile: UserProfile) => void;
   setPresenceMinutes: (minutes: PresenceMinutes) => void;
@@ -147,6 +152,9 @@ function normalizeProfile(raw: unknown): UserProfile | null {
 export function AppProvider({ children }: { children: React.ReactNode }) {
   const [state, setState] = useState<AppState>(initialState);
   const [ready, setReady] = useState(false);
+  const [venues, setVenues] = useState<Venue[]>([]);
+  const [liveAdults, setLiveAdults] = useState<AdultProfile[]>([]);
+  const [livePresence, setLivePresence] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -182,9 +190,37 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      const result = await loadVenues();
+      if (!cancelled) setVenues(result.venues);
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  useEffect(() => {
     if (!ready) return;
     AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(state)).catch(() => undefined);
   }, [ready, state]);
+
+  useEffect(() => {
+    if (!state.hereOpen || !state.activeVenueId || !livePresence) return;
+    const venueId = state.activeVenueId;
+    let cancelled = false;
+    const tick = async () => {
+      const rows = await loadLiveAdults(venueId);
+      if (!cancelled) setLiveAdults(rows);
+    };
+    const id = setInterval(() => {
+      void tick();
+    }, 15_000);
+    return () => {
+      cancelled = true;
+      clearInterval(id);
+    };
+  }, [state.hereOpen, state.activeVenueId, livePresence]);
 
   const setOnboardingStep = useCallback((step: OnboardingStep) => {
     setState((s) => ({ ...s, onboardingStep: step }));
@@ -196,6 +232,40 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
   const demoLogin = useCallback(() => {
     setState((s) => ({ ...s, signedIn: true, onboardingStep: 'rules' }));
+  }, []);
+
+  const appleLogin = useCallback(async () => {
+    const result = await signInWithApple();
+    if (!result.ok) {
+      return { ok: false, reason: result.cancelled ? undefined : result.reason };
+    }
+    setState((s) => ({
+      ...s,
+      signedIn: true,
+      onboardingStep: 'rules',
+      profile:
+        result.firstName && !s.profile
+          ? {
+              handle: result.firstName.slice(0, 1).toUpperCase() || 'A',
+              firstName: result.firstName,
+              languages: ['English'],
+              willingTopics: [],
+            }
+          : s.profile,
+    }));
+    return { ok: true };
+  }, []);
+
+  const rememberVenues = useCallback((rows: Venue[]) => {
+    if (!rows.length) return;
+    setVenues((prev) => {
+      const byId = new Map(prev.map((venue) => [venue.id, venue]));
+      for (const row of rows) {
+        const existing = byId.get(row.id);
+        byId.set(row.id, existing ? { ...existing, ...row } : row);
+      }
+      return [...byId.values()];
+    });
   }, []);
 
   const acceptRules = useCallback(() => {
@@ -289,12 +359,27 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         { topics: seedTopics },
         adultsAtVenue(venueId),
       );
+      const handle = (state.profile?.handle || state.profile?.firstName || 'A').slice(0, 8);
+      void publishPresence({
+        venuePublicId: venueId,
+        minutes: state.presenceMinutes,
+        topics: seedTopics,
+        handle,
+      }).then(async (ok) => {
+        setLivePresence(ok);
+        if (!ok) {
+          setLiveAdults([]);
+          return;
+        }
+        const rows = await loadLiveAdults(venueId);
+        setLiveAdults(rows);
+      });
       return { ok: true };
     },
     [
       state.hereOpen,
       state.presenceMinutes,
-      state.profile?.willingTopics,
+      state.profile,
       state.sessionTopics,
       state.usage,
     ],
@@ -304,6 +389,9 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     analyticsService.track('presence_ended', {
       venueId: state.activeVenueId ?? undefined,
     });
+    void endPresence();
+    setLiveAdults([]);
+    setLivePresence(false);
     setState((s) => ({
       ...s,
       hereOpen: false,
@@ -333,7 +421,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       if (!canSendInvite(state.usage)) {
         return { ok: false, reason: 'Free invite limit reached for today.' };
       }
-      const venue = MOCK_VENUES.find((v) => v.id === peer.venueId);
+      const venue = venues.find((v) => v.id === peer.venueId);
       const topic = selected.map((s) => s.label).join(' · ');
       const connection: Connection = {
         id: `c-${Date.now()}`,
@@ -367,7 +455,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       }, 1200);
       return { ok: true, connectionId: connection.id };
     },
-    [state.blockedPeerIds, state.sessionTopics.length, state.topicSignalsByPeer, state.usage],
+    [state.blockedPeerIds, state.sessionTopics.length, state.topicSignalsByPeer, state.usage, venues],
   );
 
   const acceptInvite = useCallback((connectionId: string) => {
@@ -479,22 +567,24 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
   const adultsHere = useMemo(() => {
     if (!state.activeVenueId) return [];
-    return adultsAtVenue(state.activeVenueId).filter(
-      (a) => !state.blockedPeerIds.includes(a.id),
-    );
-  }, [state.activeVenueId, state.blockedPeerIds]);
+    const blocked = (a: AdultProfile) => !state.blockedPeerIds.includes(a.id);
+    if (livePresence) return liveAdults.filter(blocked);
+    return adultsAtVenue(state.activeVenueId).filter(blocked);
+  }, [state.activeVenueId, state.blockedPeerIds, liveAdults, livePresence]);
 
   const value = useMemo<AppContextValue>(
     () => ({
       ...state,
       ready,
-      venues: MOCK_VENUES,
+      venues,
       adultsHere,
       remainingHere: remainingHereOpens(state.usage),
       remainingInviteCount: remainingInvites(state.usage),
       setOnboardingStep,
       confirmAge,
       demoLogin,
+      appleLogin,
+      rememberVenues,
       acceptRules,
       saveProfile,
       setPresenceMinutes,
@@ -516,10 +606,13 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     [
       state,
       ready,
+      venues,
       adultsHere,
       setOnboardingStep,
       confirmAge,
       demoLogin,
+      appleLogin,
+      rememberVenues,
       acceptRules,
       saveProfile,
       setPresenceMinutes,

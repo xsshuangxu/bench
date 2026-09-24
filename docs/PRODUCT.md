@@ -72,7 +72,7 @@ The product does **not** promise a deal, lead, job, investment, or sale. It prom
 
 ### Venue coverage (MVP)
 
-Public playgrounds and parent–child play venues are listed from open/public data — **no prior BD or venue partnership required**. Adults still confirm presence at a coarse venue label. Cafés and other non–play hangouts are out of scope so Bench does not become a generic nearby social app.
+Public playgrounds and parent–child play venues are listed from open/public data — **no prior BD or venue partnership required**, and **no user pin-drop**. Adults still confirm presence at a coarse venue label. Cafés and other non–play hangouts are out of scope so Bench does not become a generic nearby social app. Satellite maps (next native binary) show **already listed** pads so the adult can recognize them; they never save the current GPS point as a venue.
 
 ### UX posture (MVP)
 
@@ -132,7 +132,7 @@ export interface EntitlementService {
 
 ### Initial feature flags (default false; `mock_location_enabled` may be true in demo)
 
-`ai_profile_normalization_enabled`, `ai_openers_enabled`, `phone_verification_enabled`, `payments_enabled`, `single_session_pass_enabled`, `annual_membership_enabled`, `venue_sponsorship_enabled`, `app_clip_entry_enabled`, `user_created_venues_enabled`
+`ai_profile_normalization_enabled`, `ai_openers_enabled`, `phone_verification_enabled`, `payments_enabled`, `single_session_pass_enabled`, `annual_membership_enabled`, `venue_sponsorship_enabled`, `app_clip_entry_enabled`, `user_created_venues_enabled`, `here_satellite_map_enabled`
 
 ### Identifiers
 

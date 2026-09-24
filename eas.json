@@ -1,7 +1,7 @@
 {
   "cli": {
     "version": ">= 16.0.0",
-    "appVersionSource": "remote"
+    "appVersionSource": "local"
   },
   "build": {
     "development": {
@@ -13,6 +13,8 @@
     },
     "preview": {
       "distribution": "store",
+      "channel": "preview",
+      "environment": "preview",
       "ios": {
         "resourceClass": "m-medium",
         "image": "latest"
@@ -22,7 +24,8 @@
       }
     },
     "production": {
-      "autoIncrement": true,
+      "channel": "production",
+      "environment": "production",
       "ios": {
         "resourceClass": "m-medium",
         "image": "latest"

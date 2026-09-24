@@ -1,5 +1,5 @@
 import { router } from 'expo-router';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import Animated, { FadeIn, FadeInDown } from 'react-native-reanimated';
 
@@ -10,7 +10,33 @@ import { StatusBadge } from '@/components/ui/StatusBadge';
 import { fonts, palette, spacing } from '@/constants/Theme';
 import { useApp } from '@/context/AppContext';
 import { isDemoUnlimited } from '@/lib/entitlements';
+import { getForegroundFix } from '@/lib/foregroundLocation';
+import { PadSketch } from '@/components/ui/PadSketch';
+import {
+  isCoverageGap,
+  listVenuesForHere,
+  ON_PAD_M,
+  pinsForSatellite,
+  searchVenues,
+  shouldOfferMissingPlayReport,
+  shouldShowSatelliteMap,
+} from '@/lib/hereVenueList';
+import { loadHereSatelliteMap } from '@/lib/loadHereSatelliteMap';
+import { hasNativeAppleMaps } from '@/lib/nativeMaps';
+import { formatDistanceM } from '@/lib/venueLocator';
+import { padsForSketch } from '@/lib/venueSketch';
 import { overlapTopics } from '@/lib/mockData';
+import { isSupabaseConfigured } from '@/lib/supabase';
+import {
+  loadNearbyVenuePins,
+  loadNearbyVenues,
+  mergeVenuePins,
+  reportMissingPlay,
+  searchNearbyVenues,
+} from '@/lib/venues';
+import { isFeatureEnabled } from '@/src/config/featureFlags';
+
+const SatelliteMap = hasNativeAppleMaps() ? loadHereSatelliteMap() : null;
 import type { AdultProfile, PresenceMinutes, Venue } from '@/types/bench';
 import { VENUE_TYPE_LABEL, WILLING_TOPIC_CHIPS } from '@/types/bench';
 
@@ -37,7 +63,7 @@ function Layer2Card({
   const overlap = overlapTopics(myTopics, adult.willingTopics);
 
   return (
-    <Animated.View entering={FadeInDown.delay(80 * index).duration(350)}>
+    <Animated.View entering={FadeInDown.delay(Math.min(index, 6) * 40).duration(280)}>
       <Pressable
         style={({ pressed }) => [styles.person, pressed && styles.personPressed]}
         onPress={() => router.push(`/invite/${adult.id}`)}
@@ -78,17 +104,15 @@ function Layer2Card({
 
 function VenueCard({
   venue,
-  index,
   onConfirm,
 }: {
   venue: Venue;
-  index: number;
   onConfirm: (venueId: string) => void;
 }) {
   const quiet = venue.adultsPresent === 0;
 
   return (
-    <Animated.View entering={FadeInDown.delay(60 * index).duration(320)}>
+    <View>
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={`Confirm ${venue.name}`}
@@ -96,11 +120,16 @@ function VenueCard({
         style={({ pressed }) => [styles.venue, pressed && styles.venuePressed]}>
         <View style={styles.venueAccent} />
         <View style={styles.venueBody}>
-          <Text style={styles.venueType}>{VENUE_TYPE_LABEL[venue.venueType]}</Text>
+          <Text style={styles.venueType}>
+            {VENUE_TYPE_LABEL[venue.venueType] ?? VENUE_TYPE_LABEL.other}
+          </Text>
           <Text style={styles.venueName}>{venue.name}</Text>
           <Text style={styles.venueArea}>{venue.areaLabel}</Text>
 
           <View style={styles.venueMetaRow}>
+            {venue.distanceM != null ? (
+              <Text style={styles.venueDistance}>{formatDistanceM(venue.distanceM)}</Text>
+            ) : null}
             <Text style={styles.venueMeta}>Open until {venue.openUntil}</Text>
             <Text style={[styles.venuePresence, quiet && styles.venuePresenceQuiet]}>
               {quiet ? 'Quiet right now' : `~${venue.adultsPresent} adults may be around`}
@@ -113,7 +142,7 @@ function VenueCard({
           </View>
         </View>
       </Pressable>
-    </Animated.View>
+    </View>
   );
 }
 
@@ -135,12 +164,19 @@ export default function HereScreen() {
     setSessionWantToHear,
     openHere,
     closeHere,
+    rememberVenues,
   } = useApp();
   const [error, setError] = useState<string | null>(null);
   const [query, setQuery] = useState('');
   const [missingNote, setMissingNote] = useState<string | null>(null);
   const [showOptional, setShowOptional] = useState(false);
   const [customDraft, setCustomDraft] = useState('');
+  const [nearby, setNearby] = useState<Venue[] | null>(null);
+  const [searchHits, setSearchHits] = useState<Venue[] | null>(null);
+  const [locNote, setLocNote] = useState<string | null>(null);
+  const [lastFix, setLastFix] = useState<{ lat: number; lon: number } | null>(null);
+  const [reporting, setReporting] = useState(false);
+  const [reportArmed, setReportArmed] = useState(false);
 
   const activeVenue = venues.find((v) => v.id === activeVenueId);
   const canBrowse = sessionTopics.length >= 1;
@@ -150,14 +186,112 @@ export default function HereScreen() {
     [sessionTopics, presetTopics],
   );
 
-  const filteredVenues = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    if (!q) return venues;
-    return venues.filter((v) => {
-      const hay = `${v.name} ${v.areaLabel} ${VENUE_TYPE_LABEL[v.venueType]}`.toLowerCase();
-      return hay.includes(q);
-    });
-  }, [venues, query]);
+  const listedVenues = useMemo(
+    () =>
+      listVenuesForHere({
+        nearby,
+        searchHits,
+        query,
+      }),
+    [nearby, searchHits, query],
+  );
+
+  const sketchPads = useMemo(() => padsForSketch(listedVenues), [listedVenues]);
+  const coverageGap = isCoverageGap(nearby) && query.trim().length < 2;
+  const offerMissingReport = shouldOfferMissingPlayReport({
+    nearby,
+    query,
+  });
+  const satellitePins = useMemo(() => pinsForSatellite(listedVenues), [listedVenues]);
+  const showSatellite = shouldShowSatelliteMap({
+    enabled: isFeatureEnabled('here_satellite_map_enabled'),
+    native: Boolean(SatelliteMap),
+    pins: satellitePins,
+  });
+
+  useEffect(() => {
+    if (hereOpen) return;
+    let cancelled = false;
+    (async () => {
+      const fix = await getForegroundFix();
+      if (cancelled) return;
+      if (!fix) {
+        setNearby(null);
+        setLastFix(null);
+        setLocNote(
+          isSupabaseConfigured()
+            ? 'Location is off — turn it on to see playgrounds near this phone. Search stays in that same nearby pool.'
+            : 'Location is off — search a park name in this demo seed. You still confirm I’m here.',
+        );
+        return;
+      }
+      setLastFix(fix);
+      const rows = await loadNearbyVenues(fix.lat, fix.lon);
+      const pins = await loadNearbyVenuePins(fix.lat, fix.lon);
+      if (cancelled) return;
+      if (rows.length) {
+        const merged = mergeVenuePins(rows, pins);
+        setNearby(merged);
+        rememberVenues(merged);
+        const nearest = rows[0]?.distanceM;
+        if (typeof nearest === 'number' && nearest > ON_PAD_M) {
+          setLocNote(
+            `No listed playground at this spot. Closest on file is ${formatDistanceM(nearest)}.`,
+          );
+        } else {
+          setLocNote(
+            'Closest pads first. Meters are from this phone. Others never see your coordinates.',
+          );
+        }
+      } else {
+        setNearby([]);
+        setLocNote('No listed playground at this spot.');
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [hereOpen, rememberVenues]);
+
+  useEffect(() => {
+    const q = query.trim();
+    if (!q) {
+      setSearchHits(null);
+      return;
+    }
+    if (q.length < 2) {
+      setSearchHits([]);
+      return;
+    }
+
+    let cancelled = false;
+    const timer = setTimeout(async () => {
+      if (lastFix && isSupabaseConfigured()) {
+        const rows = await searchNearbyVenues(lastFix.lat, lastFix.lon, q);
+        const pins = await loadNearbyVenuePins(lastFix.lat, lastFix.lon);
+        if (cancelled) return;
+        const merged = mergeVenuePins(rows, pins);
+        setSearchHits(merged);
+        rememberVenues(merged);
+        return;
+      }
+      if (!isSupabaseConfigured()) {
+        const local = searchVenues(venues, q);
+        if (!cancelled) setSearchHits(local);
+        return;
+      }
+      if (!cancelled) setSearchHits([]);
+    }, 300);
+
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
+  }, [query, lastFix, venues, rememberVenues]);
+
+  useEffect(() => {
+    if (!offerMissingReport) setReportArmed(false);
+  }, [offerMissingReport]);
 
   const toggleTopic = (topic: string) => {
     setSessionTopics(
@@ -186,6 +320,12 @@ export default function HereScreen() {
 
   const confirmVenue = (venueId: string) => {
     setMissingNote(null);
+    setReportArmed(false);
+    const hit =
+      listedVenues.find((v) => v.id === venueId) ??
+      nearby?.find((v) => v.id === venueId) ??
+      venues.find((v) => v.id === venueId);
+    if (hit) rememberVenues([hit]);
     const result = openHere(venueId);
     if (!result.ok) {
       setError(result.reason ?? 'Unable to open Here');
@@ -198,6 +338,29 @@ export default function HereScreen() {
     setError(null);
     setMissingNote(null);
     closeHere();
+  };
+
+  const submitMissingPlay = async () => {
+    if (reporting || !offerMissingReport) return;
+    if (!reportArmed) {
+      setReportArmed(true);
+      return;
+    }
+    setReporting(true);
+    const fix = lastFix ?? (await getForegroundFix());
+    if (!fix) {
+      setMissingNote('Turn on location once so we can mark this spot for review. We still will not publish a name until it is checked.');
+      setReporting(false);
+      return;
+    }
+    const ok = await reportMissingPlay(fix.lat, fix.lon);
+    setReporting(false);
+    setReportArmed(false);
+    setMissingNote(
+      ok
+        ? 'Flagged for review only. This does not list a venue. We check it against satellite / OSM — parent–child play pads only, never a café, sidewalk, or home.'
+        : 'Could not send the report. Try again in a moment.',
+    );
   };
 
   if (hereOpen && activeVenue) {
@@ -350,14 +513,14 @@ export default function HereScreen() {
     <Screen scroll contentStyle={styles.tabPad}>
       <HeroCopy
         title="Confirm your playground"
-        subtitle="Tap a venue card to confirm you’re there. Next: how long you’re open, one topic, then people nearby."
+        subtitle="Listed playgrounds near this phone first. You tap I’m here on a pin or a card. Satellite cannot save an arbitrary GPS point as a venue."
       />
 
       <Text style={styles.stepLabel}>Which venue are you at?</Text>
       <TextInput
         value={query}
         onChangeText={setQuery}
-        placeholder="Try a park name or area"
+        placeholder="Search nearby parks"
         placeholderTextColor={palette.inkMuted}
         style={styles.search}
         autoCorrect={false}
@@ -370,21 +533,60 @@ export default function HereScreen() {
           : `${remainingHere} free Here opens left today`}
       </Text>
       {error ? <Text style={styles.error}>{error}</Text> : null}
+      {locNote ? <Text style={styles.locNote}>{locNote}</Text> : null}
+      {coverageGap ? (
+        <View style={styles.emptyCard}>
+          <Text style={styles.emptyTitle}>No listed playground here</Text>
+          <Text style={styles.emptyBody}>
+            Standing here does not add a venue. If a listed pad is within about a kilometre,
+            the satellite below only pins that place — tap the pin or the card, not the grass.
+          </Text>
+          {listedVenues.length > 0 ? (
+            <Text style={styles.emptyBody}>Closest on file is below, with meters from this phone.</Text>
+          ) : null}
+        </View>
+      ) : null}
+      {showSatellite && SatelliteMap && lastFix ? (
+        <SatelliteMap
+          pins={satellitePins}
+          userLat={lastFix.lat}
+          userLon={lastFix.lon}
+          onConfirm={confirmVenue}
+        />
+      ) : sketchPads.length > 0 ? (
+        <PadSketch pads={sketchPads} />
+      ) : null}
+      {query.trim().length >= 2 && searchHits?.length === 0 ? (
+        <Text style={styles.locNote}>
+          {lastFix || !isSupabaseConfigured()
+            ? 'No listed playground matches that name near this phone.'
+            : 'Turn on location to search parks near you — not a national list.'}
+        </Text>
+      ) : null}
 
       <View style={styles.list}>
-        {filteredVenues.map((venue, index) => (
-          <VenueCard key={venue.id} venue={venue} index={index} onConfirm={confirmVenue} />
+        {listedVenues.map((venue) => (
+          <VenueCard key={venue.id} venue={venue} onConfirm={confirmVenue} />
         ))}
       </View>
 
-      <Pressable
-        onPress={() =>
-          setMissingNote(
-            'Thanks — missing play venues can be reported for review. No café hangouts; parent–child play places only.',
-          )
-        }>
-        <Text style={styles.missingLink}>Venue not listed? Report a missing play spot</Text>
-      </Pressable>
+      {offerMissingReport ? (
+        <Pressable onPress={submitMissingPlay} disabled={reporting} accessibilityRole="button">
+          <Text style={styles.missingLink}>
+            {reporting
+              ? 'Sending…'
+              : reportArmed
+                ? 'Confirm: this is a children’s play pad, not a café or sidewalk'
+                : 'This tot-lot is missing from our list'}
+          </Text>
+        </Pressable>
+      ) : null}
+      {offerMissingReport && reportArmed && !reporting ? (
+        <Text style={styles.missingBody}>
+          This only flags the block for review. Homes, sidewalks, and cafés are not GoodTen
+          places. Other people never see these coordinates.
+        </Text>
+      ) : null}
       {missingNote ? <Text style={styles.missingBody}>{missingNote}</Text> : null}
 
       <Button
@@ -565,6 +767,13 @@ const styles = StyleSheet.create({
     color: palette.leafDeep,
     marginBottom: spacing.md,
   },
+  locNote: {
+    fontFamily: fonts.body,
+    fontSize: 13,
+    lineHeight: 19,
+    color: palette.inkMuted,
+    marginBottom: spacing.sm,
+  },
   error: {
     fontFamily: fonts.body,
     color: palette.danger,
@@ -620,6 +829,11 @@ const styles = StyleSheet.create({
     fontSize: 14,
     color: palette.inkMuted,
     marginBottom: 4,
+  },
+  venueDistance: {
+    fontFamily: fonts.bodyBold,
+    fontSize: 16,
+    color: palette.leafDeep,
   },
   venueMetaRow: {
     gap: 2,

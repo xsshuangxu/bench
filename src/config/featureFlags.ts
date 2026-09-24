@@ -11,7 +11,14 @@ export const FEATURE_FLAGS = {
   annual_membership_enabled: false as boolean,
   venue_sponsorship_enabled: false as boolean,
   app_clip_entry_enabled: false as boolean,
+  /** Crowd pin-drop / “save my GPS as a venue” stays off. Inventory is OSM + ops. */
   user_created_venues_enabled: false as boolean,
+  /**
+   * Apple Maps hybrid of *listed* playgrounds only.
+   * Pins = seeded venues. Tap pin = I’m here. No long-press add.
+   * Renders only when the native expo-maps module is in the binary (IPA 8+).
+   */
+  here_satellite_map_enabled: true as boolean,
   /** Demo-only: skip real GPS and use curated venue list */
   mock_location_enabled: true as boolean,
   /**
