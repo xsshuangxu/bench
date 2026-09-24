@@ -195,6 +195,10 @@ App Store needs HTTPS Privacy Policy and Support pages, separate from the Expo w
 
 Cloudflare Registrar, registrant SHUANG XU. Public pages stay in `site/` on a **separate** Cloudflare Pages project (not the Expo Vercel demo). Listing URLs: `https://goodten.app/privacy` and `https://goodten.app/support` after Pages + custom domain. Mail: `hello@goodten.app` via Email Routing.
 
+## 2026-09-23 — Domain and App Privacy are live
+
+`goodten.app` serves `site/` via Cloudflare Pages. Connect has the two HTTPS URLs and published nutrition labels: precise location, user ID, other user content — App Functionality, linked to identity, not tracking. Email Routing for `hello@` is still on you. Do not submit 1.0 until Sign in with Apple + IPA 9.
+
 ## 2026-09-23 — Nearby-only pool; Sign in with Apple in the next IPA
 
 Formal launch still needs Pages on goodten.app plus Apple + HTTPS pages. Inventory expansion can stay parallel SQL.

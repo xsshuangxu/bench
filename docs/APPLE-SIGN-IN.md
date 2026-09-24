@@ -4,14 +4,12 @@
 Needs: Apple capability on the IPA, then you turn the provider on in dashboards.  
 **Do not** `eas build` until the Apple capability is on `app.goodten.ios`.
 
-## Domain (purchased)
-
-**goodten.app** is registered on Cloudflare. Host `site/` with Pages, then Apple gets:
+## Domain (live)
 
 - https://goodten.app/privacy  
 - https://goodten.app/support  
 
-Clicks: `docs/DOMAIN.md`. Do **not** buy `goodten.com`.
+Already pasted in App Store Connect. Nutrition labels published. Do **not** buy `goodten.com`.
 
 ## You do in Apple + Supabase (this app)
 
