@@ -32,7 +32,7 @@ This is **not** 100% of every HOA tot-lot in the three cities — it is the publ
 2. Here ranks by **meters from this phone**, keeps those meters even when searching, and sketches pads within ~500 m (relative east/north — no WGS84 to the client)  
 3. User taps **I’m here** (confirm) — still required; GPS cannot auto-pick two pads 40 m apart  
 4. Presence binds to `venue_id`; peers never see your coordinates or the sketch  
-5. **Satellite (next native, not this OTA):** Apple Maps of **listed** pads only. Tap a pin = I’m here. Users never drop a GPS point that becomes a venue. New HOA empty states stay honest and rare — ops + OSM fill them, not the person standing there.
+5. **Satellite (IPA 8 native; JS can OTA first):** Apple Maps hybrid of **listed** pads only (`nearby_venue_pins`). Tap a pin = I’m here. Users never drop a GPS point that becomes a venue. New HOA empty states stay honest and rare — ops + OSM fill them, not the person standing there.
 
 Schema already has `location geography` + `checkin_radius_m` (`supabase/migrations/0001_init.sql`).
 

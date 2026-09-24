@@ -1,7 +1,13 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
-import { attachNearbyMetrics, listVenuesForHere, shouldOfferMissingPlayReport } from '../../lib/hereVenueList';
+import {
+  attachNearbyMetrics,
+  listVenuesForHere,
+  pinsForSatellite,
+  shouldOfferMissingPlayReport,
+  shouldShowSatelliteMap,
+} from '../../lib/hereVenueList';
 import type { Venue } from '../../types/bench';
 
 function venue(id: string, name: string, extra: Partial<Venue> = {}): Venue {
@@ -117,6 +123,48 @@ describe('shouldOfferMissingPlayReport', () => {
     assert.equal(
       shouldOfferMissingPlayReport({ nearby: [], query: '', showAll: false }),
       true,
+    );
+  });
+});
+
+describe('satellite pins', () => {
+  it('keeps only listed pads with real coords inside the walk radius', () => {
+    const rows = pinsForSatellite([
+      venue('h', 'Homecoming Circle', { distanceM: 40, lat: 33.95, lon: -117.56 }),
+      venue('a', 'Far park', { distanceM: 1800, lat: 33.96, lon: -117.55 }),
+      venue('x', 'No coords', { distanceM: 20 }),
+    ]);
+    assert.deepEqual(
+      rows.map((v) => v.id),
+      ['h'],
+    );
+  });
+
+  it('shows listed pins even when the nearest pad is farther than ON_PAD_M', () => {
+    const pin = venue('e', 'Edison Avenue', { distanceM: 592, lat: 33.95, lon: -117.56 });
+    assert.equal(
+      shouldShowSatelliteMap({
+        enabled: true,
+        native: true,
+        pins: [pin],
+      }),
+      true,
+    );
+    assert.equal(
+      shouldShowSatelliteMap({
+        enabled: true,
+        native: false,
+        pins: [pin],
+      }),
+      false,
+    );
+    assert.equal(
+      shouldShowSatelliteMap({
+        enabled: true,
+        native: true,
+        pins: [],
+      }),
+      false,
     );
   });
 });

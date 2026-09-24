@@ -15,7 +15,7 @@
 | Venue list | Hard-coded mock seeds in `lib/mockData.ts` (names + coarse area labels) |
 | Selection | User searches / browses and taps **I’m here** on a card |
 | Presence | App stores that `venue_id` locally; peers are filtered by same mock venue |
-| GPS / maps | Foreground **When In Use** on Here only — ranks nearby **listed** venues. No satellite in this binary. Next native: Apple Maps pins = those venues only; tap pin = I’m here. No peer pins, no user pin-drop inventory |
+| GPS / maps | Foreground **When In Use** on Here. Ranks nearby **listed** venues. IPA 8+: Apple Maps hybrid pins = those venues only; tap pin = I’m here. No peer pins, no user pin-drop inventory |
 | Peer display | Mock adults keyed to that venue id; quiet venues show empty honestly |
 
 **Product rule (already decided, not fully built):**
@@ -147,8 +147,8 @@ Internal TestFlight is enough QA for this thin MVP; no MisD-scale batch matrix r
 
 ## 7. Out of scope for first public release
 
-- Satellite / Apple Maps picker (`expo-maps` is still alpha — next native binary)  
 - User-created venues / GPS pin-drop inventory  
+- Google Maps on Android (no API key; iOS MapKit first)  
 - Apple Sign In / phone verify  
 - Payments / entitlements enforcement  
 - External TestFlight large cohorts  

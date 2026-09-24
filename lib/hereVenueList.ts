@@ -23,6 +23,8 @@ export function attachNearbyMetrics(venues: Venue[], nearby: Venue[] | null): Ve
       distanceM: hit.distanceM,
       eastM: hit.eastM,
       northM: hit.northM,
+      lat: hit.lat,
+      lon: hit.lon,
     };
   });
 }
@@ -50,6 +52,32 @@ export function shouldOfferMissingPlayReport(opts: {
   if (opts.nearby === null) return false;
   if (opts.query.trim() || opts.showAll) return false;
   return isCoverageGap(opts.nearby);
+}
+
+/** Satellite pins: walkable listed pads only. User GPS is never a pin. */
+export const SATELLITE_PIN_M = 1200;
+
+export function pinsForSatellite(venues: Venue[], maxM = SATELLITE_PIN_M): Venue[] {
+  return venues.filter((venue) => {
+    if (typeof venue.lat !== 'number' || !Number.isFinite(venue.lat)) return false;
+    if (typeof venue.lon !== 'number' || !Number.isFinite(venue.lon)) return false;
+    if (typeof venue.distanceM !== 'number' || !Number.isFinite(venue.distanceM)) return false;
+    if (venue.distanceM > maxM) return false;
+    return venue.lat >= -90 && venue.lat <= 90 && venue.lon >= -180 && venue.lon <= 180;
+  });
+}
+
+/**
+ * Hybrid map is recognition for listed pads within SATELLITE_PIN_M.
+ * Still shown when the nearest pad is farther than ON_PAD_M — the empty card
+ * stays honest; the map does not become a pin-drop.
+ */
+export function shouldShowSatelliteMap(opts: {
+  enabled: boolean;
+  native: boolean;
+  pins: Venue[];
+}): boolean {
+  return opts.enabled && opts.native && opts.pins.length > 0;
 }
 
 /** Nearby-first when the box is empty; search always runs on the full pool. */
