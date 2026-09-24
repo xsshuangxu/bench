@@ -3,7 +3,7 @@ import { VENUE_TYPE_LABEL } from '../types/bench';
 
 export function searchVenues(venues: Venue[], query: string): Venue[] {
   const q = query.trim().toLowerCase();
-  if (!q) return venues;
+  if (q.length < 2) return [];
   return venues.filter((v) => {
     const typeLabel = VENUE_TYPE_LABEL[v.venueType] ?? '';
     const hay = `${v.name} ${v.areaLabel} ${typeLabel}`.toLowerCase();
@@ -41,16 +41,15 @@ export function isCoverageGap(nearby: Venue[] | null): boolean {
 
 /**
  * Flag-for-review is only for a real coverage gap with a phone fix.
- * Location-off (`nearby === null`) must not harvest GPS. Search / browse-all
- * must not look like “drop a pin.” Standing anywhere never creates a venue.
+ * Location-off (`nearby === null`) must not harvest GPS. Search must not look
+ * like “drop a pin.” Standing anywhere never creates a venue.
  */
 export function shouldOfferMissingPlayReport(opts: {
   nearby: Venue[] | null;
   query: string;
-  showAll: boolean;
 }): boolean {
   if (opts.nearby === null) return false;
-  if (opts.query.trim() || opts.showAll) return false;
+  if (opts.query.trim().length >= 2) return false;
   return isCoverageGap(opts.nearby);
 }
 
@@ -80,20 +79,23 @@ export function shouldShowSatelliteMap(opts: {
   return opts.enabled && opts.native && opts.pins.length > 0;
 }
 
-/** Nearby-first when the box is empty; search always runs on the full pool. */
+/**
+ * Nearby-only pool. Search uses geo-scoped hits (RPC or local seed).
+ * Never dump a nationwide / market-wide directory.
+ */
 export function listVenuesForHere(opts: {
-  all: Venue[];
   nearby: Venue[] | null;
+  searchHits: Venue[] | null;
   query: string;
-  showAll: boolean;
 }): Venue[] {
-  const all = attachNearbyMetrics(opts.all, opts.nearby);
   const q = opts.query.trim();
-  if (q) return searchVenues(all, q);
-  if (opts.nearby === null) return all;
-  if (!opts.showAll && isCoverageGap(opts.nearby)) {
+  if (q.length >= 2) {
+    const hits = opts.searchHits ?? [];
+    return attachNearbyMetrics(hits, opts.nearby);
+  }
+  if (opts.nearby === null) return [];
+  if (isCoverageGap(opts.nearby)) {
     return attachNearbyMetrics(opts.nearby, opts.nearby).slice(0, 3);
   }
-  if (opts.nearby.length && !opts.showAll) return attachNearbyMetrics(opts.nearby, opts.nearby);
-  return all;
+  return attachNearbyMetrics(opts.nearby, opts.nearby);
 }

@@ -123,7 +123,7 @@ Start real coverage in LA metro / Inland Empire West: **Eastvale, Ontario, Norco
 
 ## 2026-09-17 — Venues load from Supabase at runtime
 
-App fetches `venues_directory` when `EXPO_PUBLIC_SUPABASE_*` is set; otherwise falls back to bundled IE-West seed. Inventory changes = SQL seed, not EAS rebuild. Native build still required once to ship the fetch client (and for true OTA later via expo-updates). Docs: `docs/SUPABASE-VENUES.md`.
+Superseded 2026-09-23: the client no longer fetches `venues_directory`. Runtime list is `nearby_venues` / `search_venues` in a 25 km circle. Bundled IE-West seed is the no-env fallback only. Docs: `docs/SUPABASE-VENUES.md`.
 
 ## 2026-09-19 — Here ranks nearby with one foreground fix
 
@@ -190,3 +190,20 @@ Satellite is a recognition layer on inventory we already trust. It is not a crow
 ## 2026-09-21 — Public domain for Privacy + Support URLs
 
 App Store needs HTTPS Privacy Policy and Support pages, separate from the Expo web demo. Draft site is `site/`. Preferred hostname **goodten.app** if available; **goodten.com** is already registered by someone else. You buy the name; we attach DNS after. Not a MisD domain.
+
+## 2026-09-23 — goodten.app purchased
+
+Cloudflare Registrar, registrant SHUANG XU. Public pages stay in `site/` on a **separate** Cloudflare Pages project (not the Expo Vercel demo). Listing URLs: `https://goodten.app/privacy` and `https://goodten.app/support` after Pages + custom domain. Mail: `hello@goodten.app` via Email Routing.
+
+## 2026-09-23 — Domain and App Privacy are live
+
+`goodten.app` serves `site/` via Cloudflare Pages. Connect has the two HTTPS URLs and published nutrition labels: precise location, user ID, other user content — App Functionality, linked to identity, not tracking. Email Routing for `hello@` is still on you. Do not submit 1.0 until Sign in with Apple + IPA 9.
+
+## 2026-09-23 — Nearby-only pool; Sign in with Apple in the next IPA
+
+Formal launch still needs Pages on goodten.app plus Apple + HTTPS pages. Inventory expansion can stay parallel SQL.
+
+- Each phone sees a **local** pool (`nearby_venues` / `search_venues`, ~25 km, search limit 20). Matching is still the same `venue_id`. Here no longer downloads `venues_directory` or offers “browse all.”
+- `0010` revokes anon directory select so the anon key cannot dump the nation.
+- Sign in with Apple is wired (`expo-apple-authentication`, `usesAppleSignIn`). Demo login stays until IPA **9** and you enable Apple on the identifier + Supabase. Do not build that IPA early.
+- Client `keepLocalPool` drops any row beyond 25 km. Here search with an empty box no longer returns a seed dump. Open Here refreshes `adults_at_venue` every 15 s (same `venue_id`, no peer pins). Invites stay local until after Apple.

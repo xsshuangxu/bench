@@ -19,7 +19,8 @@ const config = {
   ios: {
     supportsTablet: true,
     bundleIdentifier: process.env.IOS_BUNDLE_ID || 'app.goodten.ios',
-    buildNumber: process.env.IOS_BUILD_NUMBER || '8',
+    buildNumber: process.env.IOS_BUILD_NUMBER || '9',
+    usesAppleSignIn: true,
     infoPlist: {
       CFBundleDisplayName: 'GoodTen',
       CFBundleName: 'GoodTen',
@@ -81,6 +82,7 @@ const config = {
           'GoodTen uses your location once to sort nearby playgrounds. You still tap I’m here to confirm. Other people never see your coordinates.',
       },
     ],
+    'expo-apple-authentication',
   ],
   experiments: {
     typedRoutes: true,

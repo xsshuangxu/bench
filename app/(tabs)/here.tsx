@@ -17,6 +17,7 @@ import {
   listVenuesForHere,
   ON_PAD_M,
   pinsForSatellite,
+  searchVenues,
   shouldOfferMissingPlayReport,
   shouldShowSatelliteMap,
 } from '@/lib/hereVenueList';
@@ -25,7 +26,14 @@ import { hasNativeAppleMaps } from '@/lib/nativeMaps';
 import { formatDistanceM } from '@/lib/venueLocator';
 import { padsForSketch } from '@/lib/venueSketch';
 import { overlapTopics } from '@/lib/mockData';
-import { loadNearbyVenuePins, loadNearbyVenues, mergeVenuePins, reportMissingPlay } from '@/lib/venues';
+import { isSupabaseConfigured } from '@/lib/supabase';
+import {
+  loadNearbyVenuePins,
+  loadNearbyVenues,
+  mergeVenuePins,
+  reportMissingPlay,
+  searchNearbyVenues,
+} from '@/lib/venues';
 import { isFeatureEnabled } from '@/src/config/featureFlags';
 
 const SatelliteMap = hasNativeAppleMaps() ? loadHereSatelliteMap() : null;
@@ -156,6 +164,7 @@ export default function HereScreen() {
     setSessionWantToHear,
     openHere,
     closeHere,
+    rememberVenues,
   } = useApp();
   const [error, setError] = useState<string | null>(null);
   const [query, setQuery] = useState('');
@@ -163,7 +172,7 @@ export default function HereScreen() {
   const [showOptional, setShowOptional] = useState(false);
   const [customDraft, setCustomDraft] = useState('');
   const [nearby, setNearby] = useState<Venue[] | null>(null);
-  const [showAllVenues, setShowAllVenues] = useState(false);
+  const [searchHits, setSearchHits] = useState<Venue[] | null>(null);
   const [locNote, setLocNote] = useState<string | null>(null);
   const [lastFix, setLastFix] = useState<{ lat: number; lon: number } | null>(null);
   const [reporting, setReporting] = useState(false);
@@ -180,20 +189,18 @@ export default function HereScreen() {
   const listedVenues = useMemo(
     () =>
       listVenuesForHere({
-        all: venues,
         nearby,
+        searchHits,
         query,
-        showAll: showAllVenues,
       }),
-    [venues, nearby, query, showAllVenues],
+    [nearby, searchHits, query],
   );
 
   const sketchPads = useMemo(() => padsForSketch(listedVenues), [listedVenues]);
-  const coverageGap = isCoverageGap(nearby) && !query.trim() && !showAllVenues;
+  const coverageGap = isCoverageGap(nearby) && query.trim().length < 2;
   const offerMissingReport = shouldOfferMissingPlayReport({
     nearby,
     query,
-    showAll: showAllVenues,
   });
   const satellitePins = useMemo(() => pinsForSatellite(listedVenues), [listedVenues]);
   const showSatellite = shouldShowSatelliteMap({
@@ -211,7 +218,11 @@ export default function HereScreen() {
       if (!fix) {
         setNearby(null);
         setLastFix(null);
-        setLocNote('Location is off — search by park name. You still confirm I’m here.');
+        setLocNote(
+          isSupabaseConfigured()
+            ? 'Location is off — turn it on to see playgrounds near this phone. Search stays in that same nearby pool.'
+            : 'Location is off — search a park name in this demo seed. You still confirm I’m here.',
+        );
         return;
       }
       setLastFix(fix);
@@ -219,7 +230,9 @@ export default function HereScreen() {
       const pins = await loadNearbyVenuePins(fix.lat, fix.lon);
       if (cancelled) return;
       if (rows.length) {
-        setNearby(mergeVenuePins(rows, pins));
+        const merged = mergeVenuePins(rows, pins);
+        setNearby(merged);
+        rememberVenues(merged);
         const nearest = rows[0]?.distanceM;
         if (typeof nearest === 'number' && nearest > ON_PAD_M) {
           setLocNote(
@@ -238,7 +251,43 @@ export default function HereScreen() {
     return () => {
       cancelled = true;
     };
-  }, [hereOpen]);
+  }, [hereOpen, rememberVenues]);
+
+  useEffect(() => {
+    const q = query.trim();
+    if (!q) {
+      setSearchHits(null);
+      return;
+    }
+    if (q.length < 2) {
+      setSearchHits([]);
+      return;
+    }
+
+    let cancelled = false;
+    const timer = setTimeout(async () => {
+      if (lastFix && isSupabaseConfigured()) {
+        const rows = await searchNearbyVenues(lastFix.lat, lastFix.lon, q);
+        const pins = await loadNearbyVenuePins(lastFix.lat, lastFix.lon);
+        if (cancelled) return;
+        const merged = mergeVenuePins(rows, pins);
+        setSearchHits(merged);
+        rememberVenues(merged);
+        return;
+      }
+      if (!isSupabaseConfigured()) {
+        const local = searchVenues(venues, q);
+        if (!cancelled) setSearchHits(local);
+        return;
+      }
+      if (!cancelled) setSearchHits([]);
+    }, 300);
+
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
+  }, [query, lastFix, venues, rememberVenues]);
 
   useEffect(() => {
     if (!offerMissingReport) setReportArmed(false);
@@ -272,6 +321,11 @@ export default function HereScreen() {
   const confirmVenue = (venueId: string) => {
     setMissingNote(null);
     setReportArmed(false);
+    const hit =
+      listedVenues.find((v) => v.id === venueId) ??
+      nearby?.find((v) => v.id === venueId) ??
+      venues.find((v) => v.id === venueId);
+    if (hit) rememberVenues([hit]);
     const result = openHere(venueId);
     if (!result.ok) {
       setError(result.reason ?? 'Unable to open Here');
@@ -466,7 +520,7 @@ export default function HereScreen() {
       <TextInput
         value={query}
         onChangeText={setQuery}
-        placeholder="Try a park name or area"
+        placeholder="Search nearby parks"
         placeholderTextColor={palette.inkMuted}
         style={styles.search}
         autoCorrect={false}
@@ -502,14 +556,12 @@ export default function HereScreen() {
       ) : sketchPads.length > 0 ? (
         <PadSketch pads={sketchPads} />
       ) : null}
-      {nearby !== null && !query.trim() ? (
-        <Pressable
-          onPress={() => setShowAllVenues((v) => !v)}
-          accessibilityRole="button">
-          <Text style={styles.missingLink}>
-            {showAllVenues ? 'Show nearby playgrounds' : 'Browse listed playgrounds'}
-          </Text>
-        </Pressable>
+      {query.trim().length >= 2 && searchHits?.length === 0 ? (
+        <Text style={styles.locNote}>
+          {lastFix || !isSupabaseConfigured()
+            ? 'No listed playground matches that name near this phone.'
+            : 'Turn on location to search parks near you — not a national list.'}
+        </Text>
       ) : null}
 
       <View style={styles.list}>
