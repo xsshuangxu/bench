@@ -18,10 +18,11 @@
 ### Coverage snapshot (this fetch)
 
 - **Source:** OSM `leisure=playground` (ODbL). Official / park names stay as the card title.  
-- Street-only tot-lots use **`Playground · {street}`**, or **`Playground · {street} & {cross}`** when OSM has a second named road within 100 m.  
+- Unnamed tot-lots stay in the list. Street-only titles use **`Playground · {street}`**, or **`Playground · {street} & {cross}`** when OSM has a second named road within 100 m.  
 - On-site **pool / court / named park** appear on the card **only** when that OSM object is tagged and inside a tight meter gate. Private backyard pools are never used. Evidence: `data/venues/ie-west.locators.json`.  
 - Indoor / trampoline chains: `supabase/seeds/ie_west_indoor.sql` (Sky Zone, Kids Empire, LOL Kids Club, Get Air, iPlayology). No cafés.  
 - **Counts:** ~185 outdoor + 5 indoor. Eastvale · Ontario · Norco plus nearby RC / Corona.  
+- **Excluded:** `access=private/no`, McDonald’s PlayPlace.
 
 This is **not** 100% of every HOA tot-lot in the three cities — it is the public OSM layer for the bbox, which is the right first coverage layer without BD.
 
@@ -42,6 +43,8 @@ python3 scripts/fetch-osm-venues.py
 python3 scripts/rewrite-display-names.py
 python3 scripts/enrich-osm-locators.py   # OSM map extracts; skip if a tag is missing
 python3 scripts/test_osm_locators.py
+# Then run supabase/seeds/ie_west_venues.sql and ie_west_indoor.sql (upsert by public_id).
+# Phone: kill/reopen GoodTen — no EAS rebuild.
 ```
 
 ## Next engineering (after this seed)
