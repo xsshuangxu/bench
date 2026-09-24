@@ -12,7 +12,11 @@
     "test": "npx tsx --test src/__tests__/**/*.test.ts",
     "lint": "tsc --noEmit",
     "export:web": "expo export --platform web",
-    "serve:web": "npx serve dist -l 3456"
+    "serve:web": "npx serve dist -l 3456",
+    "eas:build:ios": "eas build -p ios --profile preview",
+    "eas:submit:ios": "eas submit -p ios --profile preview --latest",
+    "eas:build:ios:prod": "eas build -p ios --profile production",
+    "eas:submit:ios:prod": "eas submit -p ios --profile production --latest"
   },
   "dependencies": {
     "@expo-google-fonts/fraunces": "^0.4.1",

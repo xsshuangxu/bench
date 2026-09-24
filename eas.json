@@ -13,30 +13,36 @@
     },
     "preview": {
       "distribution": "store",
-      "channel": "preview",
       "ios": {
-        "resourceClass": "m-medium"
+        "resourceClass": "m-medium",
+        "image": "latest"
+      },
+      "env": {
+        "EXPO_PUBLIC_APP_ENV": "preview"
       }
     },
     "production": {
       "autoIncrement": true,
-      "channel": "production",
       "ios": {
-        "resourceClass": "m-medium"
+        "resourceClass": "m-medium",
+        "image": "latest"
+      },
+      "env": {
+        "EXPO_PUBLIC_APP_ENV": "production"
       }
     }
   },
   "submit": {
     "preview": {
       "ios": {
-        "ascAppId": "${ASC_APP_ID}",
-        "appleTeamId": "${APPLE_TEAM_ID}"
+        "ascAppId": "6812895347",
+        "appleTeamId": "FFH3LVT64M"
       }
     },
     "production": {
       "ios": {
-        "ascAppId": "${ASC_APP_ID}",
-        "appleTeamId": "${APPLE_TEAM_ID}"
+        "ascAppId": "6812895347",
+        "appleTeamId": "FFH3LVT64M"
       }
     }
   }

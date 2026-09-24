@@ -24,7 +24,7 @@ export default function WelcomeScreen() {
         <HeroCopy
           brand
           title="While they play, you connect."
-          subtitle="Bench helps parents already at a playground start a brief face-to-face business conversation. No child profiles. No precise coordinates."
+          subtitle="GoodTen helps parents already at a playground start a brief face-to-face business conversation. No child profiles. No precise coordinates."
         />
       </Animated.View>
 

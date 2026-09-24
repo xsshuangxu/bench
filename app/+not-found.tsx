@@ -10,7 +10,7 @@ export default function NotFoundScreen() {
       <View style={styles.container}>
         <Text style={styles.title}>This screen doesn’t exist.</Text>
         <Link href="/" style={styles.link}>
-          <Text style={styles.linkText}>Back to Bench</Text>
+          <Text style={styles.linkText}>Back to GoodTen</Text>
         </Link>
       </View>
     </>

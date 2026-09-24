@@ -3,7 +3,7 @@
 **Status:** Design for next iteration — listing name tentatively chosen; mock UI rename later  
 **Date:** 2026-09-14  
 **Repo / working name:** Bench  
-**Provisional listing name:** **Good Ten**（暂定上架名）
+**Provisional listing name:** **GoodTen**（暂定上架名）
 
 ---
 
@@ -38,7 +38,7 @@ Recommendation: keep repo/code `bench` for now; pick a **listing display name** 
 
 | Candidate | EN feel | Why it fits | Watch-outs |
 |-----------|---------|-------------|------------|
-| **Good Ten** ✓ 暂定 | Clear, memorable | Names the product outcome: one useful ~10-minute face-to-face talk | Must not read as timer/fitness app; ZH needs a strong subtitle |
+| **GoodTen** ✓ 暂定 | One word, store-native | Names the outcome (~10 useful minutes) without a space; matches common App Store one-word brands | Must not read as timer/fitness; ZH needs a strong subtitle |
 | **Meanwhile** | Soft, precise | “Meanwhile, they play / you connect” — already the product beat | Soft word; needs strong icon |
 | **Sideline** | Physical | Parent stands on the sideline of play | Sports-app collisions |
 | **SideOpen** | Intent | “Open on the side” — willingness first | Slightly coined |
@@ -48,7 +48,7 @@ Recommendation: keep repo/code `bench` for now; pick a **listing display name** 
 
 | Field | Value |
 |-------|--------|
-| **EN display name** | Good Ten |
+| **EN display name** | GoodTen（一词，贴合常见 App Store 命名） |
 | **ZH subtitle (draft)** | 场边十分钟正事 / 他们玩的时候，聊十分钟 |
 | **Tagline (keep)** | While they play, you connect. / 他们玩的时候，你连接。 |
 | **Bundle / slug (draft)** | `app.goodten.ios` / `goodten` — confirm before App Store Connect |
@@ -90,7 +90,7 @@ Early full professional identity (title, company, pedigree) creates:
 - Context mismatch → today’s “正职” is the wrong costume at the playground  
 - Privacy pressure → people who want a useful talk still refuse to perform a CV  
 
-Showing nothing → idle chat, which Good Ten forbids.
+Showing nothing → idle chat, which GoodTen forbids.
 
 ### Principle
 
@@ -222,12 +222,12 @@ If intents don’t overlap, stay quiet / weak — do not invent “interesting p
 
 ## 5. Next iteration scope (suggested)
 
-1. ~~Listing name~~ → **Good Ten** tentatively chosen; trademark/store search before Connect.  
+1. ~~Listing name~~ → **GoodTen** tentatively chosen; trademark/store search before Connect.  
 2. ~~Mock Here list: Layer-2 card~~ → shipped in mock (handle · time · languages · 愿意聊 / 可以分享 / 想听听 · Identity checked).  
 3. ~~Open flow: ≥1 topic chip~~ → shipped; optional share/hear; minimize typing.  
 4. ~~Invite card: overlapping intents~~ → shipped.  
 5. ~~Accept → Layer-3 meet cues~~ → shipped; contacts after mutual keep-in-touch.  
-6. Optionally surface “Good Ten” in welcome copy while repo stays Bench.
+6. Optionally surface “GoodTen” in welcome copy while repo stays Bench.
 
 ---
 

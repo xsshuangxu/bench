@@ -56,6 +56,6 @@ npm test
 
 **For permanent web link:** enable GitHub Pages on `gh-pages` (see above).
 
-**For TestFlight:** Apple Developer + Expo/`EXPO_TOKEN` (+ ASC app). See [`docs/DEPLOY.md`](docs/DEPLOY.md).
+**For TestFlight (GoodTen):** Apple Developer + Expo/`EXPO_TOKEN` (+ ASC app). Prep checklist: [`docs/TESTFLIGHT.md`](docs/TESTFLIGHT.md). Quick deploy notes: [`docs/DEPLOY.md`](docs/DEPLOY.md).
 
 **For Milestone 1 backend:** Supabase URL + anon key (`.env` only, never commit secrets).

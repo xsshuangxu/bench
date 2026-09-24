@@ -16,7 +16,7 @@ export default function AgeGateScreen() {
       <Animated.View entering={FadeIn.duration(500)}>
         <HeroCopy
           title="Adults only (18+)"
-          subtitle="Bench is for parents and caregivers who are already at a playground. We never collect children’s identity data."
+          subtitle="GoodTen is for parents and caregivers who are already at a playground. We never collect children’s identity data."
         />
         <View style={styles.box}>
           <Text style={styles.boxText}>

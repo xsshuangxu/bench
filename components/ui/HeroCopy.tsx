@@ -12,7 +12,7 @@ type Props = {
 export function HeroCopy({ brand, title, subtitle, titleStyle }: Props) {
   return (
     <View style={styles.wrap}>
-      {brand ? <Text style={styles.brand}>Bench</Text> : null}
+      {brand ? <Text style={styles.brand}>GoodTen</Text> : null}
       <Text style={[styles.title, brand && styles.titleUnderBrand, titleStyle]}>{title}</Text>
       {subtitle ? <Text style={styles.subtitle}>{subtitle}</Text> : null}
     </View>
