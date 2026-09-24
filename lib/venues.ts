@@ -1,4 +1,5 @@
 import { adultsAtVenue, MOCK_VENUES } from '@/lib/mockData';
+import { sanitizeVenues } from '@/lib/sanitizeVenues';
 import { getSupabase, isSupabaseConfigured } from '@/lib/supabase';
 import type { Venue, VenueType } from '@/types/bench';
 
@@ -32,18 +33,43 @@ export type VenueLoadResult = {
   source: 'supabase' | 'local_seed';
 };
 
+type NearbyRow = DirectoryRow & { distance_m?: number };
+
+/**
+ * Rank playgrounds near a one-shot foreground fix. RPC is security definer so
+ * `venues.location` never ships to the client or to peers.
+ */
+export async function loadNearbyVenues(
+  lat: number,
+  lon: number,
+  radiusM = 25000,
+): Promise<Venue[]> {
+  const supabase = getSupabase();
+  if (!supabase) return [];
+
+  const { data, error } = await supabase.rpc('nearby_venues', {
+    lat,
+    lon,
+    radius_m: radiusM,
+  });
+
+  if (error || !data?.length) return [];
+
+  return sanitizeVenues((data as NearbyRow[]).map(mapRow));
+}
+
 /**
  * Load venues at runtime. Prefer Supabase so inventory can change without App Store rebuilds.
  * Falls back to bundled IE-West OSM seed when env is missing or the request fails.
  */
 export async function loadVenues(): Promise<VenueLoadResult> {
   if (!isSupabaseConfigured()) {
-    return { venues: MOCK_VENUES, source: 'local_seed' };
+    return { venues: sanitizeVenues(MOCK_VENUES), source: 'local_seed' };
   }
 
   const supabase = getSupabase();
   if (!supabase) {
-    return { venues: MOCK_VENUES, source: 'local_seed' };
+    return { venues: sanitizeVenues(MOCK_VENUES), source: 'local_seed' };
   }
 
   // Never select `location` — coordinates stay server-side for nearby RPCs.
@@ -54,16 +80,18 @@ export async function loadVenues(): Promise<VenueLoadResult> {
     .order('name', { ascending: true });
 
   if (error || !data?.length) {
-    return { venues: MOCK_VENUES, source: 'local_seed' };
+    return { venues: sanitizeVenues(MOCK_VENUES), source: 'local_seed' };
   }
 
-  const venues = (data as DirectoryRow[])
-    .map(mapRow)
-    .sort((a, b) => {
-      const r = rankName(a.name) - rankName(b.name);
-      if (r !== 0) return r;
-      return a.name.localeCompare(b.name);
-    });
+  const venues = sanitizeVenues(
+    (data as DirectoryRow[])
+      .map(mapRow)
+      .sort((a, b) => {
+        const r = rankName(a.name) - rankName(b.name);
+        if (r !== 0) return r;
+        return a.name.localeCompare(b.name);
+      }),
+  );
 
   return { venues, source: 'supabase' };
 }

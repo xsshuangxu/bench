@@ -19,13 +19,13 @@ const config = {
   ios: {
     supportsTablet: true,
     bundleIdentifier: process.env.IOS_BUNDLE_ID || 'app.goodten.ios',
-    buildNumber: process.env.IOS_BUILD_NUMBER || '2',
+    buildNumber: process.env.IOS_BUILD_NUMBER || '7',
     infoPlist: {
       CFBundleDisplayName: 'GoodTen',
       CFBundleName: 'GoodTen',
       ITSAppUsesNonExemptEncryption: false,
-      // Location purpose string omitted until expo-location + coarse venue ranking ship.
-      // Current builds use curated venue list + user tap confirm only (see docs/APP_STORE.md).
+      NSLocationWhenInUseUsageDescription:
+        'GoodTen uses your location once to sort nearby playgrounds. You still tap I’m here to confirm. Other people never see your coordinates.',
     },
     config: {
       usesNonExemptEncryption: false,
@@ -64,6 +64,15 @@ const config = {
         backgroundColor: '#E7F2EB',
       },
     ],
+    [
+      'expo-location',
+      {
+        locationWhenInUsePermission:
+          'GoodTen uses your location once to sort nearby playgrounds. You still tap I’m here to confirm. Other people never see your coordinates.',
+        isIosBackgroundLocationEnabled: false,
+        isAndroidBackgroundLocationEnabled: false,
+      },
+    ],
   ],
   experiments: {
     typedRoutes: true,
@@ -73,7 +82,9 @@ const config = {
     policy: 'appVersion',
   },
   updates: {
-    url: process.env.EAS_UPDATE_URL || undefined,
+    url:
+      process.env.EAS_UPDATE_URL ||
+      'https://u.expo.dev/4d3a6533-c82f-4567-b82a-fcfe7be64e5d',
   },
   extra: {
     eas: {

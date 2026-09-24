@@ -31,8 +31,9 @@ EXPO_PUBLIC_SUPABASE_ANON_KEY=eyJ...
 ## App behavior
 
 - `loadVenues()` prefers `venues_directory` (no `location` column).  
+- `nearby_venues(lat, lon, radius_m)` (migration `0003`) ranks by PostGIS; returns metadata + rounded meters only.  
 - If URL/key missing or request fails → falls back to bundled IE-West seed JSON.  
-- Coordinates stay on `venues.location` for future nearby RPC only — never peer pins.
+- Coordinates stay on `venues.location` — never peer pins, never selected by the client.
 
 ## Local web / Expo Go (no TestFlight)
 

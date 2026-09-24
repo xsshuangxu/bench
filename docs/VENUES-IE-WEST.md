@@ -24,8 +24,8 @@ This is **not** 100% of every HOA tot-lot in the three cities — it is the publ
 
 ## How “accurate location” works (target)
 
-1. Device foreground location (when wired) → server `ST_DWithin` against `venues.location`  
-2. Here shows **nearby ranked** venues from that set  
+1. Device foreground location (When In Use, first Here visit) → `nearby_venues` RPC (`ST_DWithin`)  
+2. Here shows **nearby ranked** venues from that set (or the full list if denied / out of range)  
 3. User taps **I’m here** (confirm) — still required  
 4. Presence binds to `venue_id`; peers never see your coordinates  
 
@@ -44,7 +44,7 @@ python3 scripts/fetch-osm-venues.py --enrich-json  # street labels for unnamed r
 
 1. Create Supabase project → run migrations + `ie_west_venues.sql` (see `docs/SUPABASE-VENUES.md`)  
 2. Set `EXPO_PUBLIC_SUPABASE_*` and ship **one** build that fetches venues at runtime  
-3. API: `nearby` RPC using `venues.location` + `expo-location` ranking  
+3. API: `nearby_venues` RPC + `expo-location` ranking (this binary)  
 4. Expand bbox / cities with `npm run venues:fetch:ie-west` then re-seed SQL — **no app rebuild** once runtime fetch is live  
 
 ## Attribution

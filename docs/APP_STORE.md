@@ -15,7 +15,7 @@
 | Venue list | Hard-coded mock seeds in `lib/mockData.ts` (names + coarse area labels) |
 | Selection | User searches / browses and taps **I’m here** on a card |
 | Presence | App stores that `venue_id` locally; peers are filtered by same mock venue |
-| GPS / maps | **Not used** — no `expo-location`, no lat/lng, no map pins |
+| GPS / maps | Foreground **When In Use** on Here only — ranks nearby venues. No map, no peer pins |
 | Peer display | Mock adults keyed to that venue id; quiet venues show empty honestly |
 
 **Product rule (already decided, not fully built):**
@@ -64,7 +64,7 @@ Honest for **current** build:
 |------|----------|---------------------|--------|
 | Name / handle | Yes (on-device mock) | Yes when accounts ship | Layer 2/3 |
 | Email / Phone | No in mock | — | |
-| Precise location | **No** | — | Venue confirm only; no GPS wired |
+| Precise location | **Yes (foreground, Here only)** | No | Ranks nearby playgrounds. Not shared with peers. User still taps I’m here. |
 | Contacts | No | — | Mutual keep-in-touch after meet only |
 | Usage / diagnostics | No (NoOp) | No | |
 
@@ -74,7 +74,7 @@ Honest for **current** build:
 GoodTen is an early demo for parents already at a play venue.
 
 Demo login: use the onboarding “Continue with email” mock path (no password).
-Venues: curated mock list — user taps “I’m here” to confirm. No automatic GPS venue detection.
+Venues: open-data playground list. Foreground location (When In Use) ranks nearby sites. User must tap “I’m here” — no automatic GPS check-in. Coordinates are not shown to other users.
 Flow: Welcome → 18+ → Login → Rules → Profile → Here (pick venue) → duration + topic → Invite → Meet → Feedback.
 Empty venue: open Here and pick any site with “Quiet right now” (most OSM seeds start empty; demo peers live on a few named hubs like American Heroes Park).
 No child profiles. No peer map pins. No real payments.
