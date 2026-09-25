@@ -28,15 +28,28 @@ Adding tens of thousands of rows grows the table. Each open of Here still return
 
 ## What you run
 
-After this PR is on `main`, paste **`supabase/seeds/us_osm_playgrounds.sql`** in the SQL editor (one file, batched inserts).  
-Do **not** re-run `ie_west_venues.sql` afterward if you only want to add the rest of the US.
+Paste these **in order** in the GoodTen Supabase **SQL Editor**. Each file is ~2.4 MB so it fits the editor.
 
-No new IPA. Kill / reopen Here after SQL.
+1. [`us_osm_playgrounds_01.sql`](https://github.com/xsshuangxu/bench/blob/main/supabase/seeds/us_osm_playgrounds_01.sql)
+2. [`us_osm_playgrounds_02.sql`](https://github.com/xsshuangxu/bench/blob/main/supabase/seeds/us_osm_playgrounds_02.sql)
+3. [`us_osm_playgrounds_03.sql`](https://github.com/xsshuangxu/bench/blob/main/supabase/seeds/us_osm_playgrounds_03.sql)
+4. [`us_osm_playgrounds_04.sql`](https://github.com/xsshuangxu/bench/blob/main/supabase/seeds/us_osm_playgrounds_04.sql)
+5. [`us_osm_playgrounds_05.sql`](https://github.com/xsshuangxu/bench/blob/main/supabase/seeds/us_osm_playgrounds_05.sql)
+6. [`us_osm_playgrounds_06.sql`](https://github.com/xsshuangxu/bench/blob/main/supabase/seeds/us_osm_playgrounds_06.sql)
+7. [`us_osm_playgrounds_07.sql`](https://github.com/xsshuangxu/bench/blob/main/supabase/seeds/us_osm_playgrounds_07.sql)
+8. [`us_osm_playgrounds_08.sql`](https://github.com/xsshuangxu/bench/blob/main/supabase/seeds/us_osm_playgrounds_08.sql)
+9. [`us_osm_playgrounds_09.sql`](https://github.com/xsshuangxu/bench/blob/main/supabase/seeds/us_osm_playgrounds_09.sql)
+
+**~150,083** public OSM playgrounds. Insert-only. Do **not** re-run `ie_west_venues.sql`.
+
+This drop is missing **New Mexico, North Carolina, Ohio** (Geofabrik download failed). Those three come in a follow-up file.
+
+No new IPA. Kill / reopen Here after the nine files succeed.
 
 ## Refresh later
 
 ```bash
-npm run venues:fetch:us
+npm run venues:import:us
 ```
 
 Tiles cache under `data/venues/us-osm-cache/` (gitignored). Delete a tile file to refetch that box.
