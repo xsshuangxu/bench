@@ -28,23 +28,26 @@ Adding tens of thousands of rows grows the table. Each open of Here still return
 
 ## What you run
 
-Paste these **in order** in the GoodTen Supabase **SQL Editor**. Each file is ~2.4 MB so it fits the editor.
+The SQL Editor rejects a 2.4 MB query (`Query is too large`). Use a **direct database connection** on your computer (recommended), or the smaller `us_osm_playgrounds_01.sql` … `_43.sql` parts (~480 KB each).
 
-1. [`us_osm_playgrounds_01.sql`](https://github.com/xsshuangxu/bench/blob/main/supabase/seeds/us_osm_playgrounds_01.sql)
-2. [`us_osm_playgrounds_02.sql`](https://github.com/xsshuangxu/bench/blob/main/supabase/seeds/us_osm_playgrounds_02.sql)
-3. [`us_osm_playgrounds_03.sql`](https://github.com/xsshuangxu/bench/blob/main/supabase/seeds/us_osm_playgrounds_03.sql)
-4. [`us_osm_playgrounds_04.sql`](https://github.com/xsshuangxu/bench/blob/main/supabase/seeds/us_osm_playgrounds_04.sql)
-5. [`us_osm_playgrounds_05.sql`](https://github.com/xsshuangxu/bench/blob/main/supabase/seeds/us_osm_playgrounds_05.sql)
-6. [`us_osm_playgrounds_06.sql`](https://github.com/xsshuangxu/bench/blob/main/supabase/seeds/us_osm_playgrounds_06.sql)
-7. [`us_osm_playgrounds_07.sql`](https://github.com/xsshuangxu/bench/blob/main/supabase/seeds/us_osm_playgrounds_07.sql)
-8. [`us_osm_playgrounds_08.sql`](https://github.com/xsshuangxu/bench/blob/main/supabase/seeds/us_osm_playgrounds_08.sql)
-9. [`us_osm_playgrounds_09.sql`](https://github.com/xsshuangxu/bench/blob/main/supabase/seeds/us_osm_playgrounds_09.sql)
+**Recommended — one pass with `psql`**
 
-**~150,083** public OSM playgrounds. Insert-only. Do **not** re-run `ie_west_venues.sql`.
+1. Clone or pull `main` (after this PR merges).  
+2. Supabase → **Project Settings → Database → Connection string** → URI, **Session** mode. Put your database password in.  
+3. Do not paste that URI in chat.
 
-This drop is missing **New Mexico, North Carolina, Ohio** (Geofabrik download failed). Those three come in a follow-up file.
+```bash
+export DATABASE_URL='postgresql://postgres....@db.<project>.supabase.co:5432/postgres'
+chmod +x scripts/load-us-osm.sh
+./scripts/load-us-osm.sh
+```
 
-No new IPA. Kill / reopen Here after the nine files succeed.
+**SQL Editor fallback:** run `_01` through `_43` in order from  
+https://github.com/xsshuangxu/bench/tree/main/supabase/seeds  
+Open the file on GitHub (logged in) → **⋯ → Download** → paste. Do not use `raw.githubusercontent.com`.
+
+**~150,083** rows. Insert-only. Do **not** re-run `ie_west_venues.sql`.  
+Missing **NM, NC, OH** (download failed). No new IPA. Kill / reopen Here after load.
 
 ## Refresh later
 
