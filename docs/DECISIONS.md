@@ -207,3 +207,12 @@ Formal launch still needs Pages on goodten.app plus Apple + HTTPS pages. Invento
 - `0010` revokes anon directory select so the anon key cannot dump the nation.
 - Sign in with Apple is wired (`expo-apple-authentication`, `usesAppleSignIn`). Demo login stays until IPA **9** and you enable Apple on the identifier + Supabase. Do not build that IPA early.
 - Client `keepLocalPool` drops any row beyond 25 km. Here search with an empty box no longer returns a seed dump. Open Here refreshes `adults_at_venue` every 15 s (same `venue_id`, no peer pins). Invites stay local until after Apple.
+
+## 2026-09-25 — US OSM inventory; isolation already shipped
+
+Nationwide `leisure=playground` is an **ops SQL** add (`supabase/seeds/us_osm_playgrounds.sql`). It does not change the IPA.
+
+- Phone path stays `nearby_venues` / `search_venues` + 25 km + GIST. Anon still cannot dump `venues_directory`. Here cannot load the US table onto one device.
+- Insert-only (`ON CONFLICT DO NOTHING`) so IE-West street-enriched titles are not overwritten.
+- First pass is thinner than IE-West locators (no 100 m road / amenity sweep, no indoor chains outside IE). Those are `docs/BACKLOG.md`. Empty OSM holes stay honest.
+- Android / Play is evaluated in `docs/ANDROID.md` and is not part of iOS 1.0.
