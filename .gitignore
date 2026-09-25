@@ -43,3 +43,4 @@ yarn-error.*
 # python
 scripts/__pycache__/
 *.pyc
+data/venues/us-osm-cache/

@@ -64,3 +64,7 @@ select
 ```
 
 Expect `anon_can_dump_directory = false` and `has_search = true`.
+
+## US OSM (after 0010)
+
+`supabase/seeds/us_osm_playgrounds.sql` — insert-only nationwide playgrounds. Does not overwrite IE-West names. No IPA. See `docs/VENUES-US.md`.
