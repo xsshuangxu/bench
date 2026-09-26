@@ -58,7 +58,7 @@ export default function InviteScreen() {
 
       <View style={styles.card}>
         <Text style={styles.metaLine}>
-          {peer.handle} · 还有{peer.availabilityMinutes}分钟 · {peer.languages.join('/')}
+          {peer.handle} · {peer.availabilityMinutes} min left · {peer.languages.join(' / ')}
         </Text>
         {peer.identityChecked ? (
           <Text style={styles.checked}>✓ Identity checked</Text>
@@ -72,7 +72,7 @@ export default function InviteScreen() {
         </Pressable>
       ) : null}
 
-      <Text style={styles.label}>愿意聊 · tip them</Text>
+      <Text style={styles.label}>Topics · tip them</Text>
       <View style={styles.chipRow}>
         {peer.willingTopics.map((label) => {
           const signal: TopicSignal = { kind: 'willing', label };
@@ -90,7 +90,7 @@ export default function InviteScreen() {
 
       {peer.canShare ? (
         <>
-          <Text style={styles.label}>可以分享 · tip them</Text>
+          <Text style={styles.label}>Can share · tip them</Text>
           <View style={styles.chipRow}>
             {(() => {
               const signal: TopicSignal = { kind: 'canShare', label: peer.canShare! };

@@ -82,7 +82,7 @@ export default function ConnectionsScreen() {
                   Tips they saw ·{' '}
                   {c.signals
                     .map((s) =>
-                      s.kind === 'willing' ? `愿意聊 · ${s.label}` : `可以分享 · ${s.label}`,
+                      s.kind === 'willing' ? `Topics · ${s.label}` : `Can share · ${s.label}`,
                     )
                     .join(' · ')}
                 </Text>

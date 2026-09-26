@@ -70,21 +70,21 @@ function Layer2Card({
         accessibilityLabel={`Invite ${adult.handle}`}>
         <View style={styles.personBody}>
           <Text style={styles.personMeta}>
-            {adult.handle} · 还有{adult.availabilityMinutes}分钟 · {adult.languages.join('/')}
+            {adult.handle} · {adult.availabilityMinutes} min left · {adult.languages.join(' / ')}
           </Text>
           <Text style={styles.personLine}>
-            <Text style={styles.personLabel}>愿意聊：</Text>
-            {adult.willingTopics.join('、')}
+            <Text style={styles.personLabel}>Topics: </Text>
+            {adult.willingTopics.join(' · ')}
           </Text>
           {adult.canShare ? (
             <Text style={styles.personLine}>
-              <Text style={styles.personLabel}>可以分享：</Text>
+              <Text style={styles.personLabel}>Can share: </Text>
               {adult.canShare}
             </Text>
           ) : null}
           {adult.wantToHear ? (
             <Text style={styles.personLine}>
-              <Text style={styles.personLabel}>想听听：</Text>
+              <Text style={styles.personLabel}>Want to hear: </Text>
               {adult.wantToHear}
             </Text>
           ) : null}
@@ -421,7 +421,7 @@ export default function HereScreen() {
           ))}
         </View>
 
-        <Text style={styles.stepLabel}>愿意聊 · pick any topics (≥1)</Text>
+        <Text style={styles.stepLabel}>Topics · pick at least one</Text>
         <View style={styles.topicWrap}>
           {[...WILLING_TOPIC_CHIPS, ...customTopicChips].map((topic) => {
             const on = sessionTopics.includes(topic);
@@ -459,12 +459,12 @@ export default function HereScreen() {
 
         <Pressable onPress={() => setShowOptional((v) => !v)}>
           <Text style={styles.optionalToggle}>
-            {showOptional ? 'Hide optional lines' : 'Optional: 可以分享 / 想听听'}
+            {showOptional ? 'Hide optional lines' : 'Optional: Can share / Want to hear'}
           </Text>
         </Pressable>
         {showOptional ? (
           <View style={styles.optionalBox}>
-            <Text style={styles.optionalLabel}>可以分享</Text>
+            <Text style={styles.optionalLabel}>Can share</Text>
             <TextInput
               value={sessionCanShare}
               onChangeText={setSessionCanShare}
@@ -473,7 +473,7 @@ export default function HereScreen() {
               style={styles.optionalInput}
               maxLength={60}
             />
-            <Text style={styles.optionalLabel}>想听听</Text>
+            <Text style={styles.optionalLabel}>Want to hear</Text>
             <TextInput
               value={sessionWantToHear}
               onChangeText={setSessionWantToHear}

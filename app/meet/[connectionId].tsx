@@ -87,7 +87,7 @@ export default function MeetScreen() {
         {(session?.signals?.length ?? connection.signals?.length) ? (
           (session?.signals ?? connection.signals).map((s) => (
             <Text key={`${s.kind}-${s.label}`} style={styles.cardBody}>
-              {s.kind === 'willing' ? '愿意聊' : '可以分享'} · {s.label}
+              {s.kind === 'willing' ? 'Topics' : 'Can share'} · {s.label}
             </Text>
           ))
         ) : (

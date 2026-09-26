@@ -3,13 +3,14 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { router } from 'expo-router';
 import * as WebBrowser from 'expo-web-browser';
 
-import { confirmChoice } from '@/lib/confirm';
-
+import { LanguagePicker } from '@/components/ui/LanguagePicker';
 import { Button } from '@/components/ui/Button';
 import { Screen } from '@/components/ui/Screen';
 import { ScreenHeader } from '@/components/ui/ScreenHeader';
 import { fonts, palette, spacing } from '@/constants/Theme';
 import { useApp } from '@/context/AppContext';
+import { confirmChoice } from '@/lib/confirm';
+import { normalizeLanguages } from '@/lib/languages';
 
 const PRIVACY_URL = 'https://goodten.app/privacy';
 const SUPPORT_URL = 'https://goodten.app/support';
@@ -78,6 +79,7 @@ export default function MeScreen() {
     presenceMinutes,
     signOut,
     deleteAccount,
+    saveProfile,
   } = useApp();
   const [deleting, setDeleting] = useState(false);
   const [signingOut, setSigningOut] = useState(false);
@@ -129,7 +131,7 @@ export default function MeScreen() {
           title={profile?.firstName ?? 'Me'}
           subtitle={
             profile
-              ? `${profile.handle} · ${(profile.languages ?? []).join(' · ') || '—'}`
+              ? `${profile.handle} · ${normalizeLanguages(profile.languages).join(' · ')}`
               : undefined
           }
         />
@@ -147,23 +149,33 @@ export default function MeScreen() {
       <SettingsBlock
         title="Account"
         rows={[
-          { label: 'Handle', value: profile?.handle ?? '—' },
+          { label: 'Initial', value: profile?.handle ?? '—' },
           { label: 'First name', value: profile?.firstName ?? '—' },
-          { label: 'Languages', value: (profile?.languages ?? []).join(' · ') || '—' },
           {
-            label: '愿意聊',
+            label: 'Topics',
             value: (profile?.willingTopics ?? []).join(' · ') || '—',
             lines: 2,
           },
           ...(profile?.canShare
-            ? [{ label: '可以分享', value: profile.canShare, lines: 2 }]
+            ? [{ label: 'Can share', value: profile.canShare, lines: 2 }]
             : []),
           ...(profile?.wantToHear
-            ? [{ label: '想听听', value: profile.wantToHear, lines: 2 }]
+            ? [{ label: 'Want to hear', value: profile.wantToHear, lines: 2 }]
             : []),
           { label: 'Blocked', value: String(blockedPeerIds.length) },
         ]}
       />
+
+      <Text style={styles.section}>Languages</Text>
+      <View style={styles.cardPad}>
+        <LanguagePicker
+          value={normalizeLanguages(profile?.languages ?? ['English'])}
+          onChange={(languages) => {
+            if (!profile) return;
+            saveProfile({ ...profile, languages });
+          }}
+        />
+      </View>
 
       <Text style={styles.section}>Settings</Text>
       <View style={styles.card}>
@@ -207,6 +219,15 @@ const styles = StyleSheet.create({
     borderColor: palette.border,
     marginBottom: spacing.md,
   },
+  cardPad: {
+    backgroundColor: palette.white,
+    borderRadius: 16,
+    paddingHorizontal: spacing.lg,
+    paddingVertical: spacing.md,
+    borderWidth: 1,
+    borderColor: palette.border,
+    marginBottom: spacing.md,
+  },
   rowItem: {
     flexDirection: 'row',
     alignItems: 'flex-start',
@@ -219,7 +240,7 @@ const styles = StyleSheet.create({
     borderBottomColor: palette.border,
   },
   rowLabel: {
-    width: 104,
+    width: 112,
     flexShrink: 0,
     fontFamily: fonts.body,
     fontSize: 15,

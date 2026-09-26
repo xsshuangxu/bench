@@ -9,6 +9,7 @@ import {
   remainingInvites,
   type EntitlementUsage,
 } from '@/lib/entitlements';
+import { normalizeLanguages } from '@/lib/languages';
 import { matchingService } from '@/lib/matching';
 import { adultsVisibleHere, findInvitePeer } from '@/lib/presenceHonesty';
 import { endPresence, loadLiveAdults, publishPresence } from '@/lib/presence';
@@ -129,7 +130,7 @@ function normalizeProfile(raw: unknown): UserProfile | null {
     return {
       handle: p.handle,
       firstName: p.firstName,
-      languages: Array.isArray(p.languages) ? (p.languages as string[]) : ['English'],
+      languages: normalizeLanguages(Array.isArray(p.languages) ? (p.languages as string[]) : ['English']),
       willingTopics: Array.isArray(p.willingTopics)
         ? (p.willingTopics as string[])
         : Array.isArray(p.topics)
@@ -277,7 +278,11 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const saveProfile = useCallback((profile: UserProfile) => {
-    setState((s) => ({ ...s, profile, onboardingStep: 'done' }));
+    setState((s) => ({
+      ...s,
+      profile: { ...profile, languages: normalizeLanguages(profile.languages) },
+      onboardingStep: 'done',
+    }));
     analyticsService.track('onboarding_completed');
   }, []);
 
@@ -317,7 +322,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         : [...current, signal];
       const notice = exists
         ? null
-        : `${peer.handle} 收到提示：有人对「${formatTopicSignal(signal)}」感兴趣`;
+        : `${peer.handle} was tipped: someone is interested in ${formatTopicSignal(signal)}`;
       return {
         ...s,
         topicSignalsByPeer: { ...s.topicSignalsByPeer, [peer.id]: next },
@@ -416,7 +421,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       if (selected.length < 1) {
         return {
           ok: false,
-          reason: 'Tap at least one 愿意聊 or 可以分享 so they know what to talk about.',
+          reason: 'Tap at least one topic or can-share line so they know what to talk about.',
         };
       }
       if (!canSendInvite(state.usage)) {
@@ -432,7 +437,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         ...s,
         connections: [connection, ...s.connections],
         usage: { ...s.usage, invitesUsed: s.usage.invitesUsed + 1 },
-        signalNotice: `${peer.handle} 会看到你点的：${selected.map(formatTopicSignal).join('、')}`,
+        signalNotice: `${peer.handle} will see: ${selected.map(formatTopicSignal).join(' · ')}`,
       }));
       analyticsService.track('invitation_sent', {
         peerId: peer.id,
