@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import {
   Modal,
+  Platform,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -8,7 +9,7 @@ import {
   TextInput,
   View,
 } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { fonts, palette, spacing } from '@/constants/Theme';
 import {
@@ -22,12 +23,22 @@ type Props = {
   onChange: (next: string[]) => void;
 };
 
+const FALLBACK_TOP = Platform.OS === 'ios' ? 54 : 24;
+
+function uniqueLanguages(rows: string[]): string[] {
+  return rows
+    .map(canonicalLanguage)
+    .filter((name, index, list) => name && list.indexOf(name) === index);
+}
+
 export function LanguagePicker({ value, onChange }: Props) {
+  const hostInsets = useSafeAreaInsets();
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
+  const [draft, setDraft] = useState<string[]>([]);
 
   const selected = useMemo(
-    () => value.map(canonicalLanguage).filter(Boolean),
+    () => uniqueLanguages(value).length ? uniqueLanguages(value) : ['English'],
     [value],
   );
   const hits = useMemo(() => searchLanguages(query), [query]);
@@ -35,24 +46,45 @@ export function LanguagePicker({ value, onChange }: Props) {
   const canAddCustom =
     custom.length > 0 &&
     !hits.some((name) => name.toLowerCase() === custom.toLowerCase()) &&
-    !selected.some((name) => name.toLowerCase() === custom.toLowerCase());
+    !draft.some((name) => name.toLowerCase() === custom.toLowerCase());
 
-  const setLanguages = (next: string[]) => {
-    const unique = next
-      .map(canonicalLanguage)
-      .filter((name, index, rows) => name && rows.indexOf(name) === index);
-    if (!unique.length) return;
-    onChange(unique);
+  const openSheet = () => {
+    setDraft(selected);
+    setQuery('');
+    setOpen(true);
   };
 
-  const toggle = (name: string) => {
+  const closeSheet = () => {
+    setOpen(false);
+    setQuery('');
+  };
+
+  const saveSheet = () => {
+    const next = uniqueLanguages(draft);
+    if (!next.length) return;
+    onChange(next);
+    closeSheet();
+  };
+
+  const toggleChip = (name: string) => {
     const canon = canonicalLanguage(name);
     if (selected.some((item) => item.toLowerCase() === canon.toLowerCase())) {
       if (selected.length === 1) return;
-      setLanguages(selected.filter((item) => item.toLowerCase() !== canon.toLowerCase()));
+      onChange(selected.filter((item) => item.toLowerCase() !== canon.toLowerCase()));
       return;
     }
-    setLanguages([...selected, canon]);
+    onChange([...selected, canon]);
+  };
+
+  const toggleDraft = (name: string) => {
+    const canon = canonicalLanguage(name);
+    setDraft((prev) => {
+      if (prev.some((item) => item.toLowerCase() === canon.toLowerCase())) {
+        if (prev.length === 1) return prev;
+        return prev.filter((item) => item.toLowerCase() !== canon.toLowerCase());
+      }
+      return [...prev, canon];
+    });
   };
 
   return (
@@ -61,7 +93,7 @@ export function LanguagePicker({ value, onChange }: Props) {
         {selected.map((lang) => (
           <Pressable
             key={lang}
-            onPress={() => toggle(lang)}
+            onPress={() => toggleChip(lang)}
             style={[styles.chip, styles.chipOn]}
             accessibilityRole="button"
             accessibilityLabel={`Remove ${lang}`}>
@@ -75,7 +107,7 @@ export function LanguagePicker({ value, onChange }: Props) {
           .map((lang) => (
             <Pressable
               key={lang}
-              onPress={() => toggle(lang)}
+              onPress={() => toggleChip(lang)}
               style={styles.chip}
               accessibilityRole="button"
               accessibilityLabel={`Add ${lang}`}>
@@ -83,61 +115,121 @@ export function LanguagePicker({ value, onChange }: Props) {
             </Pressable>
           ))}
       </View>
-      <Pressable
-        onPress={() => {
-          setQuery('');
-          setOpen(true);
-        }}
-        style={styles.more}
-        accessibilityRole="button">
+      <Pressable onPress={openSheet} style={styles.more} accessibilityRole="button">
         <Text style={styles.moreText}>More languages</Text>
       </Pressable>
 
-      <Modal visible={open} animationType="slide" onRequestClose={() => setOpen(false)}>
-        <SafeAreaView style={styles.sheet} edges={['top', 'left', 'right']}>
-          <View style={styles.sheetBar}>
-            <Text style={styles.sheetTitle}>Languages</Text>
-            <Pressable onPress={() => setOpen(false)} accessibilityRole="button">
-              <Text style={styles.done}>Done</Text>
-            </Pressable>
-          </View>
-          <Text style={styles.sheetHint}>Search any language. Keep at least one.</Text>
-          <TextInput
-            value={query}
-            onChangeText={setQuery}
-            placeholder="Search languages"
-            placeholderTextColor={palette.inkMuted}
-            style={styles.search}
-            autoCorrect={false}
-            autoCapitalize="none"
+      <Modal
+        visible={open}
+        animationType="slide"
+        presentationStyle={Platform.OS === 'ios' ? 'fullScreen' : undefined}
+        onRequestClose={closeSheet}>
+        <SafeAreaProvider>
+          <LanguageSheet
+            hostTop={hostInsets.top}
+            hostBottom={hostInsets.bottom}
+            query={query}
+            onQuery={setQuery}
+            draft={draft}
+            hits={hits}
+            canAddCustom={canAddCustom}
+            custom={custom}
+            onToggle={toggleDraft}
+            onBack={closeSheet}
+            onSave={saveSheet}
           />
-          <ScrollView keyboardShouldPersistTaps="handled">
-            {canAddCustom ? (
-              <Pressable
-                onPress={() => {
-                  toggle(custom);
-                  setQuery('');
-                }}
-                style={styles.row}>
-                <Text style={styles.rowAdd}>Add “{custom}”</Text>
-              </Pressable>
-            ) : null}
-            {hits.map((name) => {
-              const on = selected.some((item) => item.toLowerCase() === name.toLowerCase());
-              return (
-                <Pressable
-                  key={name}
-                  onPress={() => toggle(name)}
-                  style={styles.row}
-                  accessibilityRole="button">
-                  <Text style={[styles.rowName, on && styles.rowNameOn]}>{name}</Text>
-                  <Text style={styles.check}>{on ? '✓' : ''}</Text>
-                </Pressable>
-              );
-            })}
-          </ScrollView>
-        </SafeAreaView>
+        </SafeAreaProvider>
       </Modal>
+    </View>
+  );
+}
+
+function LanguageSheet({
+  hostTop,
+  hostBottom,
+  query,
+  onQuery,
+  draft,
+  hits,
+  canAddCustom,
+  custom,
+  onToggle,
+  onBack,
+  onSave,
+}: {
+  hostTop: number;
+  hostBottom: number;
+  query: string;
+  onQuery: (value: string) => void;
+  draft: string[];
+  hits: string[];
+  canAddCustom: boolean;
+  custom: string;
+  onToggle: (name: string) => void;
+  onBack: () => void;
+  onSave: () => void;
+}) {
+  const modalInsets = useSafeAreaInsets();
+  const topPad = Math.max(modalInsets.top, hostTop, FALLBACK_TOP);
+  const bottomPad = Math.max(modalInsets.bottom, hostBottom, 16);
+
+  return (
+    <View style={[styles.sheet, { paddingTop: topPad, paddingBottom: bottomPad }]}>
+      <View style={styles.nav}>
+        <Pressable
+          onPress={onBack}
+          hitSlop={12}
+          style={styles.navBtn}
+          accessibilityRole="button"
+          accessibilityLabel="Back">
+          <Text style={styles.navBtnText}>Back</Text>
+        </Pressable>
+        <Pressable
+          onPress={onSave}
+          hitSlop={12}
+          style={styles.navBtn}
+          accessibilityRole="button"
+          accessibilityLabel="Save languages">
+          <Text style={styles.navSaveText}>Save</Text>
+        </Pressable>
+      </View>
+      <Text style={styles.sheetTitle}>Languages</Text>
+      <Text style={styles.sheetHint}>Search any language. Keep at least one.</Text>
+      <TextInput
+        value={query}
+        onChangeText={onQuery}
+        placeholder="Search languages"
+        placeholderTextColor={palette.inkMuted}
+        style={styles.search}
+        autoCorrect={false}
+        autoCapitalize="none"
+      />
+      <ScrollView keyboardShouldPersistTaps="handled">
+        {canAddCustom ? (
+          <Pressable
+            onPress={() => onToggle(custom)}
+            style={styles.row}
+            accessibilityRole="button">
+            <Text style={styles.rowAdd}>Add “{custom}”</Text>
+          </Pressable>
+        ) : null}
+        {hits.map((name) => {
+          const on = draft.some((item) => item.toLowerCase() === name.toLowerCase());
+          return (
+            <Pressable
+              key={name}
+              onPress={() => onToggle(name)}
+              style={styles.row}
+              accessibilityRole="button">
+              <Text style={[styles.rowName, on && styles.rowNameOn]}>{name}</Text>
+              <Text style={styles.check}>{on ? '✓' : ''}</Text>
+            </Pressable>
+          );
+        })}
+      </ScrollView>
+      <Pressable onPress={onSave} style={styles.saveBar} accessibilityRole="button">
+        <Text style={styles.saveBarText}>Save</Text>
+      </Pressable>
     </View>
   );
 }
@@ -171,6 +263,8 @@ const styles = StyleSheet.create({
   more: {
     alignSelf: 'flex-start',
     marginTop: 10,
+    minHeight: 44,
+    justifyContent: 'center',
   },
   moreText: {
     fontFamily: fonts.bodySemi,
@@ -182,26 +276,40 @@ const styles = StyleSheet.create({
     backgroundColor: palette.cream,
     paddingHorizontal: spacing.lg,
   },
-  sheetBar: {
+  nav: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingTop: spacing.sm,
-    paddingBottom: spacing.sm,
+    minHeight: 44,
+    marginBottom: spacing.sm,
+  },
+  navBtn: {
+    minHeight: 44,
+    minWidth: 64,
+    justifyContent: 'center',
+  },
+  navBtnText: {
+    fontFamily: fonts.bodySemi,
+    fontSize: 16,
+    color: palette.inkMuted,
+  },
+  navSaveText: {
+    fontFamily: fonts.bodyBold,
+    fontSize: 16,
+    color: palette.leafDeep,
+    textAlign: 'right',
   },
   sheetTitle: {
     fontFamily: fonts.display,
     fontSize: 26,
+    lineHeight: 32,
     color: palette.ink,
-  },
-  done: {
-    fontFamily: fonts.bodyBold,
-    fontSize: 16,
-    color: palette.leafDeep,
+    marginBottom: 4,
   },
   sheetHint: {
     fontFamily: fonts.body,
     fontSize: 14,
+    lineHeight: 20,
     color: palette.inkMuted,
     marginBottom: spacing.sm,
   },
@@ -221,7 +329,8 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingVertical: 13,
+    minHeight: 48,
+    paddingVertical: 12,
     borderBottomWidth: StyleSheet.hairlineWidth,
     borderBottomColor: palette.border,
   },
@@ -243,5 +352,18 @@ const styles = StyleSheet.create({
     fontFamily: fonts.bodyBold,
     fontSize: 16,
     color: palette.leafDeep,
+  },
+  saveBar: {
+    marginTop: spacing.md,
+    minHeight: 52,
+    borderRadius: 14,
+    backgroundColor: palette.leaf,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  saveBarText: {
+    fontFamily: fonts.bodyBold,
+    fontSize: 16,
+    color: palette.white,
   },
 });

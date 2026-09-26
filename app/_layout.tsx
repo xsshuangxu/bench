@@ -15,6 +15,8 @@ import { Platform } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import 'react-native-reanimated';
 
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+
 import { AppProvider } from '@/context/AppContext';
 import { palette } from '@/constants/Theme';
 
@@ -62,6 +64,7 @@ export default function RootLayout() {
   if (!loaded) return null;
 
   return (
+    <SafeAreaProvider>
     <AppProvider>
       <StatusBar style="dark" />
       <Stack
@@ -80,5 +83,6 @@ export default function RootLayout() {
         <Stack.Screen name="feedback/[sessionId]" options={{ title: 'Feedback', presentation: 'modal' }} />
       </Stack>
     </AppProvider>
+    </SafeAreaProvider>
   );
 }
