@@ -3,13 +3,11 @@ import { useEffect, useMemo, useState } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import Animated, { FadeIn, FadeInDown } from 'react-native-reanimated';
 
-import { Button } from '@/components/ui/Button';
 import { HeroCopy } from '@/components/ui/HeroCopy';
 import { Screen } from '@/components/ui/Screen';
 import { StatusBadge } from '@/components/ui/StatusBadge';
 import { fonts, palette, spacing } from '@/constants/Theme';
 import { useApp } from '@/context/AppContext';
-import { isDemoUnlimited } from '@/lib/entitlements';
 import { getForegroundFix } from '@/lib/foregroundLocation';
 import { PadSketch } from '@/components/ui/PadSketch';
 import {
@@ -130,9 +128,8 @@ function VenueCard({
             {venue.distanceM != null ? (
               <Text style={styles.venueDistance}>{formatDistanceM(venue.distanceM)}</Text>
             ) : null}
-            <Text style={styles.venueMeta}>Open until {venue.openUntil}</Text>
             <Text style={[styles.venuePresence, quiet && styles.venuePresenceQuiet]}>
-              {quiet ? 'Quiet right now' : `~${venue.adultsPresent} adults may be around`}
+              {quiet ? 'Quiet right now' : `${venue.adultsPresent} open nearby`}
             </Text>
           </View>
 
@@ -152,7 +149,6 @@ export default function HereScreen() {
     hereOpen,
     activeVenueId,
     adultsHere,
-    remainingHere,
     presenceMinutes,
     availableUntil,
     sessionTopics,
@@ -218,11 +214,7 @@ export default function HereScreen() {
       if (!fix) {
         setNearby(null);
         setLastFix(null);
-        setLocNote(
-          isSupabaseConfigured()
-            ? 'Location is off — turn it on to see playgrounds near this phone. Search stays in that same nearby pool.'
-            : 'Location is off — search a park name in this demo seed. You still confirm I’m here.',
-        );
+        setLocNote('Turn on location to see nearby playgrounds.');
         return;
       }
       setLastFix(fix);
@@ -235,13 +227,9 @@ export default function HereScreen() {
         rememberVenues(merged);
         const nearest = rows[0]?.distanceM;
         if (typeof nearest === 'number' && nearest > ON_PAD_M) {
-          setLocNote(
-            `No listed playground at this spot. Closest on file is ${formatDistanceM(nearest)}.`,
-          );
+          setLocNote(`Closest listed playground is ${formatDistanceM(nearest)} away.`);
         } else {
-          setLocNote(
-            'Closest pads first. Meters are from this phone. Others never see your coordinates.',
-          );
+          setLocNote(null);
         }
       } else {
         setNearby([]);
@@ -358,7 +346,7 @@ export default function HereScreen() {
     setReportArmed(false);
     setMissingNote(
       ok
-        ? 'Flagged for review only. This does not list a venue. We check it against satellite / OSM — parent–child play pads only, never a café, sidewalk, or home.'
+        ? 'Report sent.'
         : 'Could not send the report. Try again in a moment.',
     );
   };
@@ -374,7 +362,7 @@ export default function HereScreen() {
           />
           <HeroCopy
             title={activeVenue.name}
-            subtitle={`${VENUE_TYPE_LABEL[activeVenue.venueType]} · ${activeVenue.areaLabel}. Match on what you’re willing to discuss now — not titles.`}
+            subtitle={`${VENUE_TYPE_LABEL[activeVenue.venueType]} · ${activeVenue.areaLabel}`}
           />
         </Animated.View>
 
@@ -475,26 +463,17 @@ export default function HereScreen() {
 
         {!canBrowse ? (
           <View style={styles.emptyCard}>
-            <StatusBadge label="Almost open" tone="pending" />
-            <Text style={styles.emptyTitle}>What are you willing to discuss today?</Text>
-            <Text style={styles.emptyBody}>
-              We match on present-tense topics — not job titles. One chip is enough.
-            </Text>
+            <Text style={styles.emptyTitle}>Pick at least one topic</Text>
+            <Text style={styles.emptyBody}>Then you can see who else is open here.</Text>
           </View>
         ) : adultsHere.length === 0 ? (
           <View style={styles.emptyCard}>
-            <StatusBadge label="Honest empty" tone="quiet" />
             <Text style={styles.emptyTitle}>Nobody else is open here right now</Text>
-            <Text style={styles.emptyBody}>
-              GoodTen never invents activity. Stay present if you like — you’ll see adults only when
-              they also open Here.
-            </Text>
+            <Text style={styles.emptyBody}>You’ll see someone when they also open Here.</Text>
           </View>
         ) : (
           <View style={styles.list}>
-            <Text style={styles.browseHint}>
-              Topics are for scanning — tip them on the Invite screen so the talk is pointed once.
-            </Text>
+            <Text style={styles.browseHint}>Tap someone to invite.</Text>
             {adultsHere.map((adult, index) => (
               <Layer2Card
                 key={adult.id}
@@ -513,7 +492,7 @@ export default function HereScreen() {
     <Screen scroll contentStyle={styles.tabPad}>
       <HeroCopy
         title="Confirm your playground"
-        subtitle="Listed playgrounds near this phone first. You tap I’m here on a pin or a card. Satellite cannot save an arbitrary GPS point as a venue."
+        subtitle="Tap a nearby playground."
       />
 
       <Text style={styles.stepLabel}>Which venue are you at?</Text>
@@ -527,22 +506,13 @@ export default function HereScreen() {
         autoCapitalize="none"
       />
 
-      <Text style={styles.quota}>
-        {isDemoUnlimited()
-          ? 'Demo mode · unlimited Here opens'
-          : `${remainingHere} free Here opens left today`}
-      </Text>
       {error ? <Text style={styles.error}>{error}</Text> : null}
       {locNote ? <Text style={styles.locNote}>{locNote}</Text> : null}
       {coverageGap ? (
         <View style={styles.emptyCard}>
           <Text style={styles.emptyTitle}>No listed playground here</Text>
-          <Text style={styles.emptyBody}>
-            Standing here does not add a venue. If a listed pad is within about a kilometre,
-            the satellite below only pins that place — tap the pin or the card, not the grass.
-          </Text>
           {listedVenues.length > 0 ? (
-            <Text style={styles.emptyBody}>Closest on file is below, with meters from this phone.</Text>
+            <Text style={styles.emptyBody}>Closest listed places are below.</Text>
           ) : null}
         </View>
       ) : null}
@@ -559,8 +529,8 @@ export default function HereScreen() {
       {query.trim().length >= 2 && searchHits?.length === 0 ? (
         <Text style={styles.locNote}>
           {lastFix || !isSupabaseConfigured()
-            ? 'No listed playground matches that name near this phone.'
-            : 'Turn on location to search parks near you — not a national list.'}
+            ? 'No nearby playground matches that name.'
+            : 'Turn on location to search nearby parks.'}
         </Text>
       ) : null}
 
@@ -576,28 +546,18 @@ export default function HereScreen() {
             {reporting
               ? 'Sending…'
               : reportArmed
-                ? 'Confirm: this is a children’s play pad, not a café or sidewalk'
-                : 'This tot-lot is missing from our list'}
+                ? 'Confirm report'
+                : 'This playground is missing'}
           </Text>
         </Pressable>
       ) : null}
       {offerMissingReport && reportArmed && !reporting ? (
         <Text style={styles.missingBody}>
-          This only flags the block for review. Homes, sidewalks, and cafés are not GoodTen
-          places. Other people never see these coordinates.
+          This sends a report. It does not add a place.
         </Text>
       ) : null}
       {missingNote ? <Text style={styles.missingBody}>{missingNote}</Text> : null}
 
-      <Button
-        label="How Here works"
-        variant="ghost"
-        onPress={() =>
-          setError(
-            'Tap a playground card → set duration → pick ≥1 topic → invite nearby adults for ~10-minute face-to-face talks.',
-          )
-        }
-      />
     </Screen>
   );
 }

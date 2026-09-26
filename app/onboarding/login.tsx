@@ -50,15 +50,8 @@ export default function LoginScreen() {
       <Animated.View entering={FadeInRight.duration(450)}>
         <HeroCopy
           title="Sign in"
-          subtitle="Sign in with Apple is in this source for the next native build. Demo login stays for this TestFlight until that IPA and the Apple provider are on."
+          subtitle="Use Apple to save your session."
         />
-        <View style={styles.card}>
-          <Text style={styles.label}>GoodTen</Text>
-          <Text style={styles.email}>Apple ID or demo</Text>
-          <Text style={styles.hint}>
-            We do not post your Apple email on a peer card. Matching is still the same playground.
-          </Text>
-        </View>
       </Animated.View>
 
       <View style={styles.footer}>
@@ -75,7 +68,7 @@ export default function LoginScreen() {
           />
         ) : null}
         <Button
-          label="Continue with demo login"
+          label="Continue without Apple"
           variant={appleReady ? 'secondary' : 'primary'}
           onPress={continueDemo}
         />
@@ -87,32 +80,6 @@ export default function LoginScreen() {
 const styles = StyleSheet.create({
   content: {
     justifyContent: 'space-between',
-  },
-  card: {
-    backgroundColor: palette.white,
-    borderRadius: 16,
-    padding: spacing.lg,
-    borderWidth: 1,
-    borderColor: palette.border,
-    gap: 4,
-  },
-  label: {
-    fontFamily: fonts.bodySemi,
-    fontSize: 13,
-    color: palette.inkMuted,
-    textTransform: 'uppercase',
-    letterSpacing: 0.8,
-  },
-  email: {
-    fontFamily: fonts.bodyBold,
-    fontSize: 20,
-    color: palette.ink,
-  },
-  hint: {
-    fontFamily: fonts.body,
-    fontSize: 14,
-    color: palette.inkMuted,
-    marginTop: 4,
   },
   footer: {
     paddingBottom: spacing.lg,

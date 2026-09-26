@@ -76,10 +76,10 @@ export default function ProfileSetupScreen() {
     <Screen scroll>
       <HeroCopy
         title="Open lightly"
-        subtitle="Handle + languages + what you’re willing to discuss. No company, title, or photo required."
+        subtitle="Handle, languages, and what you’re willing to discuss."
       />
 
-      <Text style={styles.label}>Handle (initial or nickname)</Text>
+      <Text style={styles.label}>Handle</Text>
       <TextInput
         value={handle}
         onChangeText={(t) => setHandle(t.slice(0, 12))}
@@ -89,7 +89,7 @@ export default function ProfileSetupScreen() {
         autoCapitalize="characters"
       />
 
-      <Text style={styles.label}>First name (shown only after accept)</Text>
+      <Text style={styles.label}>First name</Text>
       <TextInput
         value={firstName}
         onChangeText={setFirstName}

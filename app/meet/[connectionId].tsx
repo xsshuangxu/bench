@@ -54,7 +54,7 @@ export default function MeetScreen() {
         <StatusBadge label="Meet in progress" tone="active" style={styles.topBadge} />
         <HeroCopy
           title={`Meeting ${connection.peerFirstName}`}
-          subtitle="Layer 3 unlock — enough to find each other. Contacts stay locked until mutual keep-in-touch."
+          subtitle="Find each other near the play area."
         />
       </Animated.View>
 
@@ -76,9 +76,7 @@ export default function MeetScreen() {
         ) : (
           <Text style={styles.cardMeta}>No clothing cue shared — stay near the play area.</Text>
         )}
-        <Text style={styles.cardMeta}>
-          Meet area: {connection.venueName} (public · coarse label)
-        </Text>
+        <Text style={styles.cardMeta}>Meet at {connection.venueName}</Text>
         {session?.softBackground ? (
           <Text style={styles.cardMeta}>{session.softBackground}</Text>
         ) : null}
@@ -95,9 +93,6 @@ export default function MeetScreen() {
         ) : (
           <Text style={styles.cardBody}>{connection.topic}</Text>
         )}
-        <Text style={styles.cardMeta}>
-          These tips were sent before the meet so both sides know where to start.
-        </Text>
       </View>
 
       <View style={styles.card}>
@@ -117,8 +112,7 @@ export default function MeetScreen() {
       <View style={styles.card}>
         <Text style={styles.cardTitle}>Safety reminder</Text>
         <Text style={styles.cardBody}>
-          Stay near the play area. Adult topics only. No child details. Full name, company, and
-          LinkedIn stay private until both keep in touch.
+          Stay near the play area. Don’t share children’s details.
         </Text>
       </View>
 

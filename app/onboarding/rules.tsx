@@ -8,11 +8,11 @@ import { fonts, palette, spacing } from '@/constants/Theme';
 import { useApp } from '@/context/AppContext';
 
 const RULES = [
-  'You must already be at the venue — GoodTen is not a meetup scheduler.',
+  'You should already be at the playground.',
   'Keep talks short (~10 minutes) and face-to-face.',
-  'Never share children’s names, photos, or school details.',
-  'Only coarse venue areas are shown — no precise GPS pins.',
-  'Respect declines. No means no, immediately.',
+  'Don’t share children’s names, photos, or school details.',
+  'Other people never see your exact location.',
+  'Respect a decline immediately.',
 ];
 
 export default function RulesScreen() {
@@ -22,7 +22,7 @@ export default function RulesScreen() {
     <Screen scroll contentStyle={styles.content}>
       <HeroCopy
         title="GoodTen rules"
-        subtitle="A few norms so short business chats stay respectful around families."
+        subtitle="A few norms for short talks at the playground."
       />
 
       <View style={styles.list}>

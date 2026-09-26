@@ -43,7 +43,7 @@ export default function ConnectionsScreen() {
     <Screen scroll>
       <HeroCopy
         title="Connections"
-        subtitle="Short venue sessions and mutual keep-in-touch contacts. Face-to-face first — no chat feed."
+        subtitle="Invites and people you chose to keep in touch with."
       />
 
       <Text style={styles.section}>This visit</Text>
@@ -107,8 +107,7 @@ export default function ConnectionsScreen() {
       {contacts.length === 0 ? (
         <View style={styles.empty}>
           <Text style={styles.emptyBody}>
-            Mutual “Keep in touch” after a meet appears here. One-sided requests do not create a
-            contact.
+            People you both chose to keep in touch with will show here.
           </Text>
         </View>
       ) : (
