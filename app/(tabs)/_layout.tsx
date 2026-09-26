@@ -65,7 +65,7 @@ export default function TabLayout() {
           tabBarIcon: ({ color, focused }) => (
             <TabGlyph
               focused={focused}
-              color={String(color)}
+              color={focused ? palette.white : String(color)}
               ios="mappin.and.ellipse"
               iosOn="mappin.circle.fill"
               fallback="place"
@@ -80,7 +80,7 @@ export default function TabLayout() {
           tabBarIcon: ({ color, focused }) => (
             <TabGlyph
               focused={focused}
-              color={String(color)}
+              color={focused ? palette.white : String(color)}
               ios="person.2"
               iosOn="person.2.fill"
               fallback="group"
@@ -95,7 +95,7 @@ export default function TabLayout() {
           tabBarIcon: ({ color, focused }) => (
             <TabGlyph
               focused={focused}
-              color={String(color)}
+              color={focused ? palette.white : String(color)}
               ios="person.crop.circle"
               iosOn="person.crop.circle.fill"
               fallback="person"
@@ -116,6 +116,6 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   glyphOn: {
-    backgroundColor: palette.mistDeep,
+    backgroundColor: palette.leaf,
   },
 });

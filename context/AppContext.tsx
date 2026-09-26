@@ -545,14 +545,14 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
   const signOut = useCallback(async () => {
     void endPresence();
-    const supabase = getSupabase();
-    if (supabase) {
-      await supabase.auth.signOut();
-    }
     setLiveAdults([]);
     setLivePresence(false);
     setState(initialState);
     await AsyncStorage.removeItem(STORAGE_KEY).catch(() => undefined);
+    const supabase = getSupabase();
+    if (supabase) {
+      void supabase.auth.signOut().catch(() => undefined);
+    }
   }, []);
 
   const deleteAccount = useCallback(async () => {
@@ -560,8 +560,19 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     void endPresence();
     const supabase = getSupabase();
     if (supabase) {
-      await supabase.rpc('delete_own_account');
-      await supabase.auth.signOut();
+      try {
+        await Promise.race([
+          (async () => {
+            await supabase.rpc('delete_own_account');
+            await supabase.auth.signOut();
+          })(),
+          new Promise<void>((resolve) => {
+            setTimeout(resolve, 4000);
+          }),
+        ]);
+      } catch {
+        // Local wipe still proceeds.
+      }
     }
     setLiveAdults([]);
     setLivePresence(false);

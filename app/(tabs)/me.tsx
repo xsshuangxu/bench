@@ -1,7 +1,9 @@
 import { useState } from 'react';
-import { Alert, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { router } from 'expo-router';
 import * as WebBrowser from 'expo-web-browser';
+
+import { confirmChoice } from '@/lib/confirm';
 
 import { Button } from '@/components/ui/Button';
 import { Screen } from '@/components/ui/Screen';
@@ -82,45 +84,41 @@ export default function MeScreen() {
 
   const activeVenue = venues.find((v) => v.id === activeVenueId);
 
-  const confirmSignOut = () => {
-    Alert.alert('Sign out?', 'You can sign in again on this phone.', [
-      { text: 'Cancel', style: 'cancel' },
-      {
-        text: 'Sign out',
-        onPress: () => {
-          setSigningOut(true);
-          void signOut()
-            .catch(() => undefined)
-            .finally(() => {
-              setSigningOut(false);
-              router.replace('/onboarding/welcome');
-            });
-        },
-      },
-    ]);
+  const confirmSignOut = async () => {
+    const ok = await confirmChoice(
+      'Sign out?',
+      'You can sign in again on this phone.',
+      'Sign out',
+    );
+    if (!ok) return;
+    setSigningOut(true);
+    try {
+      await signOut();
+      router.replace('/onboarding/welcome');
+    } catch {
+      router.replace('/onboarding/welcome');
+    } finally {
+      setSigningOut(false);
+    }
   };
 
-  const confirmDelete = () => {
-    Alert.alert(
+  const confirmDelete = async () => {
+    const ok = await confirmChoice(
       'Delete account?',
       'This removes your sign-in from this phone. It cannot be undone.',
-      [
-        { text: 'Cancel', style: 'cancel' },
-        {
-          text: 'Delete',
-          style: 'destructive',
-          onPress: () => {
-            setDeleting(true);
-            void deleteAccount()
-              .catch(() => undefined)
-              .finally(() => {
-                setDeleting(false);
-                router.replace('/onboarding/welcome');
-              });
-          },
-        },
-      ],
+      'Delete',
+      true,
     );
+    if (!ok) return;
+    setDeleting(true);
+    try {
+      await deleteAccount();
+      router.replace('/onboarding/welcome');
+    } catch {
+      router.replace('/onboarding/welcome');
+    } finally {
+      setDeleting(false);
+    }
   };
 
   return (
@@ -172,7 +170,7 @@ export default function MeScreen() {
         <ActionRow
           label={signingOut ? 'Signing out…' : 'Sign out'}
           disabled={signingOut}
-          onPress={confirmSignOut}
+          onPress={() => void confirmSignOut()}
         />
         <View style={styles.rowBorder} />
         <ActionRow label="Privacy" onPress={() => void WebBrowser.openBrowserAsync(PRIVACY_URL)} />
@@ -184,7 +182,7 @@ export default function MeScreen() {
         label={deleting ? 'Deleting…' : 'Delete account'}
         variant="danger"
         disabled={deleting}
-        onPress={confirmDelete}
+        onPress={() => void confirmDelete()}
         style={styles.delete}
       />
     </Screen>
