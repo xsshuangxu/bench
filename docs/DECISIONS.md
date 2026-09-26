@@ -216,3 +216,13 @@ Nationwide `leisure=playground` is an **ops SQL** add (`supabase/seeds/us_osm_pl
 - Insert-only (`ON CONFLICT DO NOTHING`) so IE-West street-enriched titles are not overwritten.
 - First pass is thinner than IE-West locators (no 100 m road / amenity sweep, no indoor chains outside IE). Those are `docs/BACKLOG.md`. Empty OSM holes stay honest.
 - Android / Play is evaluated in `docs/ANDROID.md` and is not part of iOS 1.0.
+
+## 2026-09-26 — Lightest store-safe 1.0
+
+Do not block 1.0 on server invites, US locator quality, or Android.
+
+- When Supabase is configured, Here never falls back to mock adults. Invite resolves live `peer_id`s so a real card does not 404.
+- Nearby venue cards do not show mock “N adults may be around.”
+- `0011_delete_own_account` + Me → Delete account (Apple 5.1.1(v)).
+- Listing / Review notes must say: real OSM venues, confirm-by-tap, invite/meet is still a one-phone walkthrough.
+- Submit `0.1.0 (10)` after that SQL. Docs: `docs/APP_STORE.md`.

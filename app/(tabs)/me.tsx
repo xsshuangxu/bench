@@ -1,4 +1,5 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { useState } from 'react';
+import { Alert, StyleSheet, Text, View } from 'react-native';
 import { router } from 'expo-router';
 
 import { Button } from '@/components/ui/Button';
@@ -6,7 +7,6 @@ import { HeroCopy } from '@/components/ui/HeroCopy';
 import { Screen } from '@/components/ui/Screen';
 import { fonts, palette, spacing } from '@/constants/Theme';
 import { useApp } from '@/context/AppContext';
-import { FEATURE_FLAGS } from '@/lib/featureFlags';
 import { FREE_ENTITLEMENTS, isDemoUnlimited } from '@/lib/entitlements';
 
 type Row = { label: string; value: string; muted?: boolean };
@@ -38,10 +38,35 @@ export default function MeScreen() {
     contacts,
     blockedPeerIds,
     resetDemo,
+    deleteAccount,
     lastFeedbackAt,
   } = useApp();
 
   const unlimited = isDemoUnlimited();
+  const [deleting, setDeleting] = useState(false);
+
+  const confirmDelete = () => {
+    Alert.alert(
+      'Delete account?',
+      'This removes your GoodTen sign-in and the session on this phone. It cannot be undone.',
+      [
+        { text: 'Cancel', style: 'cancel' },
+        {
+          text: 'Delete',
+          style: 'destructive',
+          onPress: () => {
+            setDeleting(true);
+            void deleteAccount()
+              .catch(() => undefined)
+              .finally(() => {
+                setDeleting(false);
+                router.replace('/onboarding/welcome');
+              });
+          },
+        },
+      ],
+    );
+  };
 
   return (
     <Screen scroll>
@@ -80,18 +105,18 @@ export default function MeScreen() {
       />
 
       <SettingsBlock
-        title={unlimited ? 'Entitlements (demo unlimited)' : 'Free entitlements'}
+        title="This visit"
         rows={[
           {
             label: 'Here opens left',
             value: unlimited
-              ? 'Unlimited (dev)'
+              ? 'No daily cap'
               : `${remainingHere} / ${FREE_ENTITLEMENTS.dailyHereOpens}`,
           },
           {
             label: 'Invites left',
             value: unlimited
-              ? 'Unlimited (dev)'
+              ? 'No daily cap'
               : `${remainingInviteCount} / ${FREE_ENTITLEMENTS.dailyInvites}`,
           },
           {
@@ -123,25 +148,23 @@ export default function MeScreen() {
           },
           {
             label: 'Account deletion',
-            value: 'With real auth (M1)',
+            value: 'Me → Delete account',
             muted: true,
           },
         ]}
       />
 
-      <SettingsBlock
-        title="Feature flags"
-        rows={Object.entries(FEATURE_FLAGS).map(([key, value]) => ({
-          label: key,
-          value: value ? 'ON' : 'off',
-          muted: !value,
-        }))}
-      />
-
       <Text style={styles.hint}>
-        Demo entitlements are unlimited while developing. NoOp AI stays on; referral tabs and public
-        activity feeds stay out of GoodTen. Use Reset demo to clear local mock state.
+        No child data. Other people never see your coordinates. Delete account removes the Apple /
+        anonymous sign-in on our servers and clears this phone.
       </Text>
+
+      <Button
+        label={deleting ? 'Deleting…' : 'Delete account'}
+        variant="danger"
+        disabled={deleting}
+        onPress={confirmDelete}
+      />
 
       <Button
         label="Reset demo"
