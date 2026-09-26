@@ -1,47 +1,74 @@
 import { SymbolView } from 'expo-symbols';
 import { Tabs } from 'expo-router';
-import { Platform } from 'react-native';
+import { Platform, StyleSheet, View } from 'react-native';
 
-import { useClientOnlyValue } from '@/components/useClientOnlyValue';
-import { palette } from '@/constants/Theme';
+import { fonts, palette } from '@/constants/Theme';
+
+function TabGlyph({
+  focused,
+  color,
+  ios,
+  iosOn,
+  fallback,
+}: {
+  focused: boolean;
+  color: string;
+  ios: 'mappin.and.ellipse' | 'person.2' | 'person.crop.circle';
+  iosOn: 'mappin.circle.fill' | 'person.2.fill' | 'person.crop.circle.fill';
+  fallback: 'place' | 'group' | 'person';
+}) {
+  return (
+    <View style={[styles.glyph, focused && styles.glyphOn]}>
+      <SymbolView
+        name={{
+          ios: focused ? iosOn : ios,
+          android: fallback,
+          web: fallback,
+        }}
+        tintColor={color}
+        size={focused ? 26 : 24}
+        weight={focused ? 'semibold' : 'regular'}
+      />
+    </View>
+  );
+}
 
 export default function TabLayout() {
   return (
     <Tabs
       screenOptions={{
-        tabBarActiveTintColor: palette.leaf,
+        headerShown: false,
+        tabBarActiveTintColor: palette.leafDeep,
         tabBarInactiveTintColor: palette.inkMuted,
         tabBarStyle: {
           backgroundColor: palette.white,
           borderTopColor: palette.border,
           height: Platform.OS === 'web' ? 64 : Platform.OS === 'ios' ? 88 : 64,
-          paddingTop: 6,
+          paddingTop: 8,
           paddingBottom: Platform.OS === 'web' ? 8 : undefined,
         },
         sceneStyle: {
           backgroundColor: palette.cream,
         },
         tabBarLabelStyle: {
-          fontFamily: 'NunitoSans_600SemiBold',
+          fontFamily: fonts.bodySemi,
           fontSize: 12,
         },
-        headerStyle: { backgroundColor: palette.mist },
-        headerTitleStyle: {
-          fontFamily: 'Fraunces_600SemiBold',
-          color: palette.ink,
+        tabBarItemStyle: {
+          paddingTop: 2,
         },
-        headerShadowVisible: false,
-        headerShown: useClientOnlyValue(false, true),
       }}>
       <Tabs.Screen
         name="here"
         options={{
           title: 'Here',
-          tabBarIcon: ({ color }) => (
-            <SymbolView
-              name={{ ios: 'mappin.and.ellipse', android: 'place', web: 'place' }}
-              tintColor={color}
-              size={26}
+          tabBarIcon: ({ color, focused }) => (
+            <TabGlyph
+              focused={focused}
+              color={String(color)}
+              ios="mappin.and.ellipse"
+              iosOn="mappin.circle.fill"
+              fallback="place"
             />
           ),
         }}
@@ -50,11 +77,13 @@ export default function TabLayout() {
         name="connections"
         options={{
           title: 'Connections',
-          tabBarIcon: ({ color }) => (
-            <SymbolView
-              name={{ ios: 'person.2', android: 'group', web: 'group' }}
-              tintColor={color}
-              size={26}
+          tabBarIcon: ({ color, focused }) => (
+            <TabGlyph
+              focused={focused}
+              color={String(color)}
+              ios="person.2"
+              iosOn="person.2.fill"
+              fallback="group"
             />
           ),
         }}
@@ -63,11 +92,13 @@ export default function TabLayout() {
         name="me"
         options={{
           title: 'Me',
-          tabBarIcon: ({ color }) => (
-            <SymbolView
-              name={{ ios: 'person.crop.circle', android: 'person', web: 'person' }}
-              tintColor={color}
-              size={26}
+          tabBarIcon: ({ color, focused }) => (
+            <TabGlyph
+              focused={focused}
+              color={String(color)}
+              ios="person.crop.circle"
+              iosOn="person.crop.circle.fill"
+              fallback="person"
             />
           ),
         }}
@@ -75,3 +106,16 @@ export default function TabLayout() {
     </Tabs>
   );
 }
+
+const styles = StyleSheet.create({
+  glyph: {
+    width: 44,
+    height: 32,
+    borderRadius: 12,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  glyphOn: {
+    backgroundColor: palette.mistDeep,
+  },
+});

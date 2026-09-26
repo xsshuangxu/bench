@@ -88,6 +88,7 @@ type AppContextValue = AppState & {
   blockPeer: (peerId: string) => void;
   reportPeer: (peerId: string, reason: string) => void;
   resetDemo: () => void;
+  signOut: () => Promise<void>;
   deleteAccount: () => Promise<void>;
 };
 
@@ -542,6 +543,18 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     AsyncStorage.removeItem(STORAGE_KEY).catch(() => undefined);
   }, []);
 
+  const signOut = useCallback(async () => {
+    void endPresence();
+    const supabase = getSupabase();
+    if (supabase) {
+      await supabase.auth.signOut();
+    }
+    setLiveAdults([]);
+    setLivePresence(false);
+    setState(initialState);
+    await AsyncStorage.removeItem(STORAGE_KEY).catch(() => undefined);
+  }, []);
+
   const deleteAccount = useCallback(async () => {
     analyticsService.track('demo_reset');
     void endPresence();
@@ -597,6 +610,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       blockPeer,
       reportPeer,
       resetDemo,
+      signOut,
       deleteAccount,
     }),
     [
@@ -626,6 +640,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       blockPeer,
       reportPeer,
       resetDemo,
+      signOut,
       deleteAccount,
     ],
   );

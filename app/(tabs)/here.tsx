@@ -3,8 +3,8 @@ import { useEffect, useMemo, useState } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import Animated, { FadeIn, FadeInDown } from 'react-native-reanimated';
 
-import { HeroCopy } from '@/components/ui/HeroCopy';
 import { Screen } from '@/components/ui/Screen';
+import { ScreenHeader } from '@/components/ui/ScreenHeader';
 import { StatusBadge } from '@/components/ui/StatusBadge';
 import { fonts, palette, spacing } from '@/constants/Theme';
 import { useApp } from '@/context/AppContext';
@@ -119,11 +119,15 @@ function VenueCard({
         style={({ pressed }) => [styles.venue, pressed && styles.venuePressed]}>
         <View style={styles.venueAccent} />
         <View style={styles.venueBody}>
-          <Text style={styles.venueType}>
+          <Text style={styles.venueType} numberOfLines={1}>
             {VENUE_TYPE_LABEL[venue.venueType] ?? VENUE_TYPE_LABEL.other}
           </Text>
-          <Text style={styles.venueName}>{venue.name}</Text>
-          <Text style={styles.venueArea}>{venue.areaLabel}</Text>
+          <Text style={styles.venueName} numberOfLines={2}>
+            {venue.name}
+          </Text>
+          <Text style={styles.venueArea} numberOfLines={1}>
+            {venue.areaLabel}
+          </Text>
 
           <View style={styles.venueMetaRow}>
             {venue.distanceM != null ? (
@@ -373,19 +377,32 @@ export default function HereScreen() {
 
   if (hereOpen && activeVenue) {
     return (
-      <Screen scroll contentStyle={styles.tabPad}>
-        <Animated.View entering={FadeIn.duration(400)}>
-          <StatusBadge
-            label={remainingLabel(availableUntil, presenceMinutes)}
-            tone="active"
-            style={styles.topBadge}
-          />
-          <HeroCopy
-            title={activeVenue.name}
-            subtitle={`${VENUE_TYPE_LABEL[activeVenue.venueType]} · ${activeVenue.areaLabel}`}
-          />
-        </Animated.View>
-
+      <Screen
+        scroll
+        contentStyle={styles.tabPad}
+        header={
+          <Animated.View entering={FadeIn.duration(400)}>
+            <ScreenHeader
+              title={activeVenue.name}
+              subtitle={`${VENUE_TYPE_LABEL[activeVenue.venueType]} · ${activeVenue.areaLabel}`}
+              trailing={
+                <StatusBadge label={remainingLabel(availableUntil, presenceMinutes)} tone="active" />
+              }
+            />
+            <View style={styles.stickyMeta}>
+              <Text style={styles.meta} numberOfLines={1}>
+                {!canBrowse
+                  ? 'Set a topic to browse'
+                  : adultsHere.length === 0
+                    ? 'Quiet venue'
+                    : `${adultsHere.length} adults open nearby`}
+              </Text>
+              <Pressable onPress={handleChangeVenue}>
+                <Text style={styles.link}>Change venue</Text>
+              </Pressable>
+            </View>
+          </Animated.View>
+        }>
         <Text style={styles.stepLabel}>How long are you open?</Text>
         <View style={styles.presenceRow}>
           {PRESENCE_OPTIONS.map((mins) => (
@@ -468,19 +485,6 @@ export default function HereScreen() {
           </View>
         ) : null}
 
-        <View style={styles.metaRow}>
-          <Text style={styles.meta}>
-            {!canBrowse
-              ? 'Set a topic to browse'
-              : adultsHere.length === 0
-                ? 'Quiet venue'
-                : `${adultsHere.length} adults open nearby`}
-          </Text>
-          <Pressable onPress={handleChangeVenue}>
-            <Text style={styles.link}>Change venue</Text>
-          </Pressable>
-        </View>
-
         {!canBrowse ? (
           <View style={styles.emptyCard}>
             <Text style={styles.emptyTitle}>Pick at least one topic</Text>
@@ -509,34 +513,31 @@ export default function HereScreen() {
   }
 
   return (
-    <Screen scroll contentStyle={styles.tabPad}>
-      <HeroCopy
-        title="Confirm your playground"
-        subtitle="Tap a nearby playground."
-      />
-
-      <Text style={styles.stepLabel}>Which venue are you at?</Text>
-      <TextInput
-        value={query}
-        onChangeText={setQuery}
-        placeholder="Search nearby parks"
-        placeholderTextColor={palette.inkMuted}
-        style={styles.search}
-        autoCorrect={false}
-        autoCapitalize="none"
-      />
-
+    <Screen
+      scroll
+      contentStyle={styles.tabPad}
+      header={
+        <>
+          <ScreenHeader title="Nearby playgrounds" subtitle="Tap the one you’re at." />
+          <TextInput
+            value={query}
+            onChangeText={setQuery}
+            placeholder="Search nearby parks"
+            placeholderTextColor={palette.inkMuted}
+            style={styles.search}
+            autoCorrect={false}
+            autoCapitalize="none"
+          />
+        </>
+      }>
       {error ? <Text style={styles.error}>{error}</Text> : null}
       {locNote ? <Text style={styles.locNote}>{locNote}</Text> : null}
       {nearby === null && !locNote ? (
         <Text style={styles.locNote}>Finding nearby playgrounds…</Text>
       ) : null}
-      {coverageGap ? (
+      {coverageGap && listedVenues.length === 0 ? (
         <View style={styles.emptyCard}>
           <Text style={styles.emptyTitle}>No listed playground here</Text>
-          {listedVenues.length > 0 ? (
-            <Text style={styles.emptyBody}>Closest listed places are below.</Text>
-          ) : null}
         </View>
       ) : null}
       {showSatellite && SatelliteMap && lastFix ? (
@@ -589,8 +590,12 @@ const styles = StyleSheet.create({
   tabPad: {
     paddingBottom: 96,
   },
-  topBadge: {
-    marginBottom: spacing.sm,
+  stickyMeta: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    gap: spacing.sm,
+    marginTop: 4,
   },
   emptyCard: {
     backgroundColor: palette.white,
@@ -738,11 +743,10 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: palette.border,
     paddingHorizontal: spacing.md,
-    paddingVertical: 12,
+    paddingVertical: 11,
     fontFamily: fonts.body,
     fontSize: 16,
     color: palette.ink,
-    marginBottom: spacing.md,
   },
   quota: {
     fontFamily: fonts.bodySemi,
@@ -803,13 +807,13 @@ const styles = StyleSheet.create({
   },
   venueName: {
     fontFamily: fonts.display,
-    fontSize: 22,
-    lineHeight: 28,
+    fontSize: 20,
+    lineHeight: 25,
     color: palette.ink,
   },
   venueArea: {
     fontFamily: fonts.body,
-    fontSize: 14,
+    fontSize: 13,
     color: palette.inkMuted,
     marginBottom: 4,
   },
@@ -872,20 +876,13 @@ const styles = StyleSheet.create({
     lineHeight: 19,
     color: palette.inkMuted,
   },
-  metaRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    marginBottom: spacing.md,
-    marginTop: spacing.sm,
-  },
   meta: {
     fontFamily: fonts.bodySemi,
     color: palette.inkMuted,
   },
   link: {
     fontFamily: fonts.bodyBold,
-    color: palette.leaf,
+    color: palette.leafDeep,
   },
   person: {
     flexDirection: 'row',
