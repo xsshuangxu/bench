@@ -7,6 +7,8 @@
 
 Do **not** wait on: nationwide street locators, indoor chains outside IE, NM/NC/OH holes, Android, server invites, push.
 
+North-star loop and the no-rewrite adapter: `docs/MATCHING-LOOP.md`.
+
 ---
 
 ## 1. How it works today (honest)

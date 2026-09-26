@@ -1,4 +1,5 @@
 export {
+  COMMERCE_PLAN,
   entitlementService,
   FreeEntitlementService,
   FREE_LIMITS,

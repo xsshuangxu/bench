@@ -6,6 +6,7 @@ export const FEATURE_FLAGS = {
   ai_profile_normalization_enabled: false as boolean,
   ai_openers_enabled: false as boolean,
   phone_verification_enabled: false as boolean,
+  /** Off until two-sided invites are real. Do not charge demo auto-accepts. */
   payments_enabled: false as boolean,
   single_session_pass_enabled: false as boolean,
   annual_membership_enabled: false as boolean,

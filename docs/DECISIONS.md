@@ -226,3 +226,7 @@ Do not block 1.0 on server invites, US locator quality, or Android.
 - `0011_delete_own_account` + Me → Delete account (Apple 5.1.1(v)).
 - Listing / Review notes must say: real OSM venues, confirm-by-tap, invite/meet is still a one-phone walkthrough.
 - Submit `0.1.0 (10)` after that SQL. Docs: `docs/APP_STORE.md`.
+
+## 2026-09-26 — North star is two adults meeting on topics now
+
+End state: same pad → overlapping 愿意聊 → invite → accept → 10-minute face-to-face → mutual keep-in-touch. Membership only after that loop is real (named slot: 20 free mutual invites). Launch may keep a local auto-accept. The seam is `MatchingService` / `MATCHING_RPC` so Invite / Meet / Feedback are not rewritten. Do not count demo auto-accepts as paid quota. Doc: `docs/MATCHING-LOOP.md`.

@@ -32,4 +32,4 @@ The full Product Bible v0.1 text (sections 0–20) is the source of truth for mi
 5. No secrets in git
 6. Never touch MisD / `misd-alpha`
 
-See also: `docs/MVP.md`, `docs/ARCHITECTURE.md`, `docs/DECISIONS.md`, `docs/PRIVACY-DATA-MAP.md`.
+See also: `docs/MATCHING-LOOP.md` (end-state loop), `docs/MVP.md`, `docs/ARCHITECTURE.md`, `docs/DECISIONS.md`, `docs/PRIVACY-DATA-MAP.md`.
