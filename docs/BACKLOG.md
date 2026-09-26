@@ -10,8 +10,8 @@ US OSM seed is live as insert-only SQL. These are the parts that pass intentiona
 2. **On-site amenity line nationwide**  
    Pool / court / named park on the card only when a tagged OSM object is inside the existing meter gates. Do not copy IE-West amenities onto US rows by guess.
 
-3. **Indoor / trampoline chains outside IE-West**  
-   Sky Zone / Kids Empire / etc. were hand-seeded for Inland Empire only. Add other metros as operator SQL, still no cafés.
+3. **Indoor / trampoline nationwide**  
+   US seed is outdoor `leisure=playground` only, and it **skips** `indoor=yes`. Commercial parks (Big Air, Urban Air) are often **not in OSM at all**. Fill with operator SQL (`us_indoor_operator.sql`) plus later OSM `sport=trampoline` / named-chain extract (`scripts/extract-osm-indoor-play.py`). Still no cafés, no Google Places, no user pin-drop.
 
 4. **Dense-metro nearby cap**  
    `nearby_venues` returns at most **80** rows. Manhattan / LA / Chicago 25 km circles may clip. After US SQL is live, measure real hit counts; raise the cap or page if listed pads disappear. Client still filters 25 km.
