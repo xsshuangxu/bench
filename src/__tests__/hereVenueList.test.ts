@@ -6,6 +6,7 @@ import {
   listVenuesForHere,
   pinsForSatellite,
   shouldOfferMissingPlayReport,
+  shouldLoadHereNearby,
   shouldShowSatelliteMap,
 } from '../../lib/hereVenueList';
 import type { Venue } from '../../types/bench';
@@ -144,6 +145,29 @@ describe('satellite pins', () => {
         native: true,
         pins: [],
       }),
+      false,
+    );
+  });
+});
+
+describe('shouldLoadHereNearby', () => {
+  it('loads when Here is not open', () => {
+    assert.equal(
+      shouldLoadHereNearby({ hereOpen: false, activeVenueId: 'v1', venueIds: [] }),
+      true,
+    );
+  });
+
+  it('loads after a reload when I’m here was saved but the venue is not in memory', () => {
+    assert.equal(
+      shouldLoadHereNearby({ hereOpen: true, activeVenueId: 'v1', venueIds: [] }),
+      true,
+    );
+  });
+
+  it('does not refetch while an open Here session still has its venue', () => {
+    assert.equal(
+      shouldLoadHereNearby({ hereOpen: true, activeVenueId: 'v1', venueIds: ['v1'] }),
       false,
     );
   });
