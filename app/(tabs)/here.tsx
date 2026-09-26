@@ -16,6 +16,7 @@ import {
   ON_PAD_M,
   pinsForSatellite,
   searchVenues,
+  shouldLoadHereNearby,
   shouldOfferMissingPlayReport,
   shouldShowSatelliteMap,
 } from '@/lib/hereVenueList';
@@ -205,41 +206,60 @@ export default function HereScreen() {
     pins: satellitePins,
   });
 
+  const needsNearby = shouldLoadHereNearby({
+    hereOpen,
+    activeVenueId,
+    venueIds: venues.map((venue) => venue.id),
+  });
+
   useEffect(() => {
-    if (hereOpen) return;
+    if (hereOpen && needsNearby) {
+      closeHere();
+    }
+  }, [hereOpen, needsNearby, closeHere]);
+
+  useEffect(() => {
+    if (!needsNearby) return;
     let cancelled = false;
     (async () => {
-      const fix = await getForegroundFix();
-      if (cancelled) return;
-      if (!fix) {
-        setNearby(null);
-        setLastFix(null);
-        setLocNote('Turn on location to see nearby playgrounds.');
-        return;
-      }
-      setLastFix(fix);
-      const rows = await loadNearbyVenues(fix.lat, fix.lon);
-      const pins = await loadNearbyVenuePins(fix.lat, fix.lon);
-      if (cancelled) return;
-      if (rows.length) {
-        const merged = mergeVenuePins(rows, pins);
-        setNearby(merged);
-        rememberVenues(merged);
-        const nearest = rows[0]?.distanceM;
-        if (typeof nearest === 'number' && nearest > ON_PAD_M) {
-          setLocNote(`Closest listed playground is ${formatDistanceM(nearest)} away.`);
-        } else {
-          setLocNote(null);
+      try {
+        const fix = await getForegroundFix();
+        if (cancelled) return;
+        if (!fix) {
+          setNearby(null);
+          setLastFix(null);
+          setLocNote('Turn on location to see nearby playgrounds.');
+          return;
         }
-      } else {
-        setNearby([]);
-        setLocNote('No listed playground at this spot.');
+        setLastFix(fix);
+        const rows = await loadNearbyVenues(fix.lat, fix.lon);
+        const pins = await loadNearbyVenuePins(fix.lat, fix.lon);
+        if (cancelled) return;
+        if (rows.length) {
+          const merged = mergeVenuePins(rows, pins);
+          setNearby(merged);
+          rememberVenues(merged);
+          const nearest = rows[0]?.distanceM;
+          if (typeof nearest === 'number' && nearest > ON_PAD_M) {
+            setLocNote(`Closest listed playground is ${formatDistanceM(nearest)} away.`);
+          } else {
+            setLocNote(null);
+          }
+        } else {
+          setNearby([]);
+          setLocNote('No listed playground at this spot.');
+        }
+      } catch {
+        if (!cancelled) {
+          setNearby(null);
+          setLocNote('Could not load nearby playgrounds. Pull back to Here and try again.');
+        }
       }
     })();
     return () => {
       cancelled = true;
     };
-  }, [hereOpen, rememberVenues]);
+  }, [needsNearby, rememberVenues]);
 
   useEffect(() => {
     const q = query.trim();
@@ -508,6 +528,9 @@ export default function HereScreen() {
 
       {error ? <Text style={styles.error}>{error}</Text> : null}
       {locNote ? <Text style={styles.locNote}>{locNote}</Text> : null}
+      {nearby === null && !locNote ? (
+        <Text style={styles.locNote}>Finding nearby playgrounds…</Text>
+      ) : null}
       {coverageGap ? (
         <View style={styles.emptyCard}>
           <Text style={styles.emptyTitle}>No listed playground here</Text>

@@ -83,6 +83,17 @@ export function shouldShowSatelliteMap(opts: {
  * Nearby-only pool. Search uses geo-scoped hits (RPC or local seed).
  * Never dump a nationwide / market-wide directory.
  */
+/** Fetch nearby even after an OTA reload if I’m here was saved but venues are not in memory. */
+export function shouldLoadHereNearby(opts: {
+  hereOpen: boolean;
+  activeVenueId: string | null;
+  venueIds: string[];
+}): boolean {
+  if (!opts.hereOpen) return true;
+  if (!opts.activeVenueId) return true;
+  return !opts.venueIds.includes(opts.activeVenueId);
+}
+
 export function listVenuesForHere(opts: {
   nearby: Venue[] | null;
   searchHits: Venue[] | null;
