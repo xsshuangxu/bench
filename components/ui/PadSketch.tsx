@@ -11,7 +11,6 @@ export function PadSketch({ pads }: { pads: SketchPad[] }) {
 
   return (
     <View style={styles.wrap} accessibilityLabel="Nearby pads relative to this phone">
-      <Text style={styles.kicker}>From this phone · not shared</Text>
       <View style={[styles.board, { width: SIZE, height: SIZE }]}>
         <View style={styles.ring} />
         <View style={[styles.you, { left: layout.user.x - 7, top: layout.user.y - 7 }]} />
@@ -27,9 +26,6 @@ export function PadSketch({ pads }: { pads: SketchPad[] }) {
           </View>
         ))}
       </View>
-      <Text style={styles.hint}>
-        Closer on this sketch is closer to you. Tap the card for the pad you are standing on.
-      </Text>
     </View>
   );
 }

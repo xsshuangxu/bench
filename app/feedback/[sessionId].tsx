@@ -20,28 +20,23 @@ export default function FeedbackScreen() {
     <Screen scroll>
       <HeroCopy
         title="Keep in touch?"
-        subtitle={`Only if both you and ${peerName} say yes do we unlock contacts / LinkedIn-style exchange. One-sided interest stays private.`}
+        subtitle={`Only if you and ${peerName} both say yes.`}
       />
 
       <View style={styles.choices}>
         <Choice
           label="Yes — keep in touch"
-          hint="Unlocks contact exchange if they also say yes"
+          hint="If they also say yes"
           active={wantKeepInTouch === true}
           onPress={() => setWantKeepInTouch(true)}
         />
         <Choice
           label="No thanks"
-          hint="End here — no contact details shared"
+          hint="No contact details"
           active={wantKeepInTouch === false}
           onPress={() => setWantKeepInTouch(false)}
         />
       </View>
-
-      <Text style={styles.footnote}>
-        We don’t ask for ratings or notes after the talk. The only job of this screen is whether
-        both of you want a way to continue later.
-      </Text>
 
       <Button
         label="Done"

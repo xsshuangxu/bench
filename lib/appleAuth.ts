@@ -67,7 +67,7 @@ export async function signInWithApple(): Promise<AppleSignInResult> {
     if (error) {
       return {
         ok: false,
-        reason: 'Apple signed in, but the account service is not ready. Use demo login for this TestFlight.',
+        reason: 'Couldn’t finish Sign in with Apple. Try again.',
       };
     }
 

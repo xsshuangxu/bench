@@ -5,7 +5,7 @@ import Animated, { FadeInDown, FadeInUp } from 'react-native-reanimated';
 import { Button } from '@/components/ui/Button';
 import { HeroCopy } from '@/components/ui/HeroCopy';
 import { Screen } from '@/components/ui/Screen';
-import { fonts, palette, spacing } from '@/constants/Theme';
+import { palette, spacing } from '@/constants/Theme';
 import { useApp } from '@/context/AppContext';
 
 export default function WelcomeScreen() {
@@ -24,12 +24,11 @@ export default function WelcomeScreen() {
         <HeroCopy
           brand
           title="While they play, you connect."
-          subtitle="GoodTen helps parents already at a playground start a brief face-to-face business conversation. No child profiles. No precise coordinates."
+          subtitle="Already at a playground? Start a short face-to-face conversation."
         />
       </Animated.View>
 
       <Animated.View entering={FadeInUp.delay(400).duration(600)} style={styles.footer}>
-        <Text style={styles.note}>iOS-first demo · mock backend · free tier</Text>
         <Button
           label="Get started"
           onPress={() => {
@@ -87,11 +86,5 @@ const styles = StyleSheet.create({
   footer: {
     gap: spacing.md,
     paddingBottom: spacing.lg,
-  },
-  note: {
-    fontFamily: fonts.body,
-    fontSize: 13,
-    color: palette.inkMuted,
-    textAlign: 'center',
   },
 });

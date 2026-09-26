@@ -45,10 +45,6 @@ export function HereSatelliteMap({ pins, userLat, userLon, onConfirm }: HereSate
           /* Recognition only. Never drop a pin / save GPS as a venue. */
         }}
       />
-      <Text style={styles.hint}>
-        Satellite of listed playgrounds only. Tap a pin or a card — I’m here. The map cannot add a
-        place.
-      </Text>
     </View>
   );
 }

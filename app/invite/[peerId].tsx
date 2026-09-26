@@ -16,7 +16,6 @@ export default function InviteScreen() {
   const { peerId } = useLocalSearchParams<{ peerId: string }>();
   const {
     sendInvite,
-    remainingInviteCount,
     sessionTopics,
     topicSignalsByPeer,
     toggleTopicSignal,
@@ -54,7 +53,7 @@ export default function InviteScreen() {
     <Screen scroll>
       <HeroCopy
         title={`Invite ${peer.handle}`}
-        subtitle="Tap 愿意聊 / 可以分享 (multi-ok). They get the same tips so the talk is already pointed."
+        subtitle="Choose what you want to talk about."
       />
 
       <View style={styles.card}>
@@ -125,7 +124,6 @@ export default function InviteScreen() {
         <Text style={styles.softNote}>Overlap with you · {overlap.join(' · ')}</Text>
       ) : null}
 
-      <Text style={styles.quota}>{remainingInviteCount} free invites left today</Text>
       {message ? <Text style={styles.message}>{message}</Text> : null}
 
       {!sentId ? (
@@ -138,7 +136,7 @@ export default function InviteScreen() {
               return;
             }
             setSentId(result.connectionId ?? null);
-            setMessage('Invite sent with your tips. In this demo they usually accept within a second.');
+            setMessage('Invite sent.');
           }}
         />
       ) : (
@@ -154,7 +152,7 @@ export default function InviteScreen() {
           variant="ghost"
           onPress={() => {
             blockPeer(peer.id);
-            setMessage('Blocked. They won’t appear in Here for this demo.');
+            setMessage('Blocked.');
             setTimeout(() => router.replace('/(tabs)/here'), 600);
           }}
         />
@@ -162,8 +160,8 @@ export default function InviteScreen() {
           label="Report"
           variant="ghost"
           onPress={() => {
-            reportPeer(peer.id, 'demo_report');
-            setMessage('Report recorded locally for this demo. No child data is collected.');
+            reportPeer(peer.id, 'report');
+            setMessage('Reported.');
           }}
         />
       </View>
