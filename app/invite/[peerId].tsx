@@ -7,7 +7,8 @@ import { HeroCopy } from '@/components/ui/HeroCopy';
 import { Screen } from '@/components/ui/Screen';
 import { fonts, palette, spacing } from '@/constants/Theme';
 import { useApp } from '@/context/AppContext';
-import { MOCK_ADULTS, overlapTopics } from '@/lib/mockData';
+import { overlapTopics } from '@/lib/mockData';
+import { findInvitePeer } from '@/lib/presenceHonesty';
 import type { TopicSignal } from '@/types/bench';
 import { formatTopicSignal, topicSignalKey } from '@/types/bench';
 
@@ -23,8 +24,9 @@ export default function InviteScreen() {
     clearSignalNotice,
     blockPeer,
     reportPeer,
+    adultsHere,
   } = useApp();
-  const peer = useMemo(() => MOCK_ADULTS.find((a) => a.id === peerId), [peerId]);
+  const peer = useMemo(() => findInvitePeer(peerId, adultsHere), [peerId, adultsHere]);
   const overlap = useMemo(
     () => (peer ? overlapTopics(sessionTopics, peer.willingTopics) : []),
     [peer, sessionTopics],

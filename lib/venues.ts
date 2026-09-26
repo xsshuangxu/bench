@@ -1,4 +1,4 @@
-import { adultsAtVenue, MOCK_VENUES } from '@/lib/mockData';
+import { MOCK_VENUES } from '@/lib/mockData';
 import { sanitizeVenues } from '@/lib/sanitizeVenues';
 import { getSupabase, isSupabaseConfigured } from '@/lib/supabase';
 import { keepLocalPool, NEARBY_RADIUS_M, SEARCH_RESULT_LIMIT } from '@/lib/venuePool';
@@ -16,14 +16,13 @@ function mapRow(
   row: DirectoryRow,
   extras?: { distanceM?: number; eastM?: number; northM?: number; lat?: number; lon?: number },
 ): Venue {
-  const peers = adultsAtVenue(row.public_id).length;
   const venue: Venue = {
     id: row.public_id,
     name: row.name,
     areaLabel: row.area_label,
     venueType: row.venue_type,
     openUntil: '18:00',
-    adultsPresent: peers,
+    adultsPresent: 0,
   };
   if (typeof extras?.distanceM === 'number' && Number.isFinite(extras.distanceM)) {
     venue.distanceM = Math.max(0, Math.round(extras.distanceM));

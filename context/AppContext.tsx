@@ -9,9 +9,11 @@ import {
   remainingInvites,
   type EntitlementUsage,
 } from '@/lib/entitlements';
-import { adultsAtVenue, MOCK_ADULTS, suggestedOpener } from '@/lib/mockData';
+import { matchingService } from '@/lib/matching';
+import { adultsVisibleHere, findInvitePeer } from '@/lib/presenceHonesty';
 import { endPresence, loadLiveAdults, publishPresence } from '@/lib/presence';
 import { signInWithApple } from '@/lib/appleAuth';
+import { getSupabase, isSupabaseConfigured } from '@/lib/supabase';
 import { loadVenues } from '@/lib/venues';
 import { analyticsService } from '@/src/services/analytics';
 import type {
@@ -86,6 +88,7 @@ type AppContextValue = AppState & {
   blockPeer: (peerId: string) => void;
   reportPeer: (peerId: string, reason: string) => void;
   resetDemo: () => void;
+  deleteAccount: () => Promise<void>;
 };
 
 const defaultUsage: EntitlementUsage = {
@@ -355,10 +358,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         venueId,
         minutes: state.presenceMinutes,
       });
-      void suggestMatches(
-        { topics: seedTopics },
-        adultsAtVenue(venueId),
-      );
+      void suggestMatches({ topics: seedTopics }, []);
       const handle = (state.profile?.handle || state.profile?.firstName || 'A').slice(0, 8);
       void publishPresence({
         venuePublicId: venueId,
@@ -422,18 +422,11 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         return { ok: false, reason: 'Free invite limit reached for today.' };
       }
       const venue = venues.find((v) => v.id === peer.venueId);
-      const topic = selected.map((s) => s.label).join(' · ');
-      const connection: Connection = {
-        id: `c-${Date.now()}`,
-        peerId: peer.id,
-        peerHandle: peer.handle,
-        peerFirstName: peer.firstName,
-        venueName: venue?.name ?? 'Park',
-        status: 'pending',
-        topic,
+      const { connection, demoAutoAcceptMs } = matchingService.draftInvite({
+        peer,
         signals: selected,
-        createdAt: new Date().toISOString(),
-      };
+        venueName: venue?.name ?? 'Park',
+      });
       setState((s) => ({
         ...s,
         connections: [connection, ...s.connections],
@@ -444,15 +437,17 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         peerId: peer.id,
         signalCount: selected.length,
       });
-      setTimeout(() => {
-        setState((s) => ({
-          ...s,
-          connections: s.connections.map((c) =>
-            c.id === connection.id ? { ...c, status: 'accepted' } : c,
-          ),
-        }));
-        analyticsService.track('invitation_accepted', { peerId: peer.id });
-      }, 1200);
+      if (demoAutoAcceptMs) {
+        setTimeout(() => {
+          setState((s) => ({
+            ...s,
+            connections: s.connections.map((c) =>
+              c.id === connection.id ? { ...c, status: 'accepted' } : c,
+            ),
+          }));
+          analyticsService.track('invitation_accepted', { peerId: peer.id });
+        }, demoAutoAcceptMs);
+      }
       return { ok: true, connectionId: connection.id };
     },
     [state.blockedPeerIds, state.sessionTopics.length, state.topicSignalsByPeer, state.usage, venues],
@@ -471,22 +466,9 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     (connectionId: string) => {
       const connection = state.connections.find((c) => c.id === connectionId);
       if (!connection) return null;
-      const peer = MOCK_ADULTS.find((a) => a.id === connection.peerId);
-      const session: MeetSession = {
-        id: `m-${Date.now()}`,
-        connectionId,
-        peerFirstName: connection.peerFirstName,
-        venueName: connection.venueName,
-        topic: connection.topic,
-        signals: connection.signals ?? [],
-        startedAt: new Date().toISOString(),
-        durationMinutes: 10,
-        clothingCue: peer?.clothingCue,
-        softBackground: peer?.softBackground,
-        suggestedOpener: peer
-          ? suggestedOpener(connection.topic, peer)
-          : `Got ~10 minutes for ${connection.topic}?`,
-      };
+      const peer = findInvitePeer(connection.peerId, liveAdults);
+      const session = matchingService.draftMeet({ connection, peer });
+      if (!session) return null;
       setState((s) => ({
         ...s,
         meetSession: session,
@@ -495,7 +477,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       analyticsService.track('meet_confirmed', { connectionId });
       return session;
     },
-    [state.connections],
+    [state.connections, liveAdults],
   );
 
   const submitFeedback = useCallback((sessionId: string, result: FeedbackResult) => {
@@ -505,22 +487,15 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         ? s.connections.find((c) => c.id === session.connectionId)
         : null;
 
-      let contacts = s.contacts;
-      if (result.wantKeepInTouch && connection) {
-        const exists = contacts.some((c) => c.peerId === connection.peerId);
-        if (!exists) {
-          contacts = [
-            {
-              peerId: connection.peerId,
-              peerName: connection.peerFirstName,
-              venueName: connection.venueName,
-              topic: connection.topic,
-              createdAt: new Date().toISOString(),
-            },
-            ...contacts,
-          ];
-        }
-      }
+      const contacts =
+        session && connection
+          ? matchingService.applyKeepInTouch({
+              session,
+              connection,
+              result,
+              existing: s.contacts,
+            }).contacts
+          : s.contacts;
 
       return {
         ...s,
@@ -561,16 +536,36 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
   const resetDemo = useCallback(() => {
     analyticsService.track('demo_reset');
+    setLiveAdults([]);
+    setLivePresence(false);
     setState(initialState);
     AsyncStorage.removeItem(STORAGE_KEY).catch(() => undefined);
   }, []);
 
-  const adultsHere = useMemo(() => {
-    if (!state.activeVenueId) return [];
-    const blocked = (a: AdultProfile) => !state.blockedPeerIds.includes(a.id);
-    if (livePresence) return liveAdults.filter(blocked);
-    return adultsAtVenue(state.activeVenueId).filter(blocked);
-  }, [state.activeVenueId, state.blockedPeerIds, liveAdults, livePresence]);
+  const deleteAccount = useCallback(async () => {
+    analyticsService.track('demo_reset');
+    void endPresence();
+    const supabase = getSupabase();
+    if (supabase) {
+      await supabase.rpc('delete_own_account');
+      await supabase.auth.signOut();
+    }
+    setLiveAdults([]);
+    setLivePresence(false);
+    setState(initialState);
+    await AsyncStorage.removeItem(STORAGE_KEY).catch(() => undefined);
+  }, []);
+
+  const adultsHere = useMemo(
+    () =>
+      adultsVisibleHere({
+        supabaseConfigured: isSupabaseConfigured(),
+        venueId: state.activeVenueId,
+        liveAdults,
+        blockedPeerIds: state.blockedPeerIds,
+      }),
+    [state.activeVenueId, state.blockedPeerIds, liveAdults],
+  );
 
   const value = useMemo<AppContextValue>(
     () => ({
@@ -602,6 +597,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       blockPeer,
       reportPeer,
       resetDemo,
+      deleteAccount,
     }),
     [
       state,
@@ -630,6 +626,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       blockPeer,
       reportPeer,
       resetDemo,
+      deleteAccount,
     ],
   );
 

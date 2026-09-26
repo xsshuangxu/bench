@@ -26,6 +26,10 @@ US OSM seed is live as insert-only SQL. These are the parts that pass intentiona
 
 See `docs/ANDROID.md`. Not required for iOS 1.0.
 
+## Two-device matching (after 1.0)
+
+Server invite / accept / meet + push. One-phone walkthrough stays for Review. Do not fake nearby adults if presence is down.
+
 ## Still out of scope
 
 - User-created venues / save-my-GPS  

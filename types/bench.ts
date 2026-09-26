@@ -57,7 +57,13 @@ export type AdultProfile = {
   venueId: string;
 };
 
-export type ConnectionStatus = 'pending' | 'accepted' | 'declined' | 'completed';
+export type ConnectionStatus =
+  | 'pending'
+  | 'accepted'
+  | 'declined'
+  | 'cancelled'
+  | 'expired'
+  | 'completed';
 
 /** Tap on a peer’s 愿意聊 / 可以分享 — multi-select talk anchors before invite. */
 export type TopicSignalKind = 'willing' | 'canShare';
@@ -80,6 +86,8 @@ export type Connection = {
   peerId: string;
   peerHandle: string;
   peerFirstName: string;
+  /** `venues.public_id` — required when `send_invite` is live. */
+  venuePublicId?: string;
   venueName: string;
   status: ConnectionStatus;
   /** Primary label for lists (first signal or fallback). */

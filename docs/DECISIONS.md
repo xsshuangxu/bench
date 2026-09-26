@@ -216,3 +216,17 @@ Nationwide `leisure=playground` is an **ops SQL** add (`supabase/seeds/us_osm_pl
 - Insert-only (`ON CONFLICT DO NOTHING`) so IE-West street-enriched titles are not overwritten.
 - First pass is thinner than IE-West locators (no 100 m road / amenity sweep, no indoor chains outside IE). Those are `docs/BACKLOG.md`. Empty OSM holes stay honest.
 - Android / Play is evaluated in `docs/ANDROID.md` and is not part of iOS 1.0.
+
+## 2026-09-26 — Lightest store-safe 1.0
+
+Do not block 1.0 on server invites, US locator quality, or Android.
+
+- When Supabase is configured, Here never falls back to mock adults. Invite resolves live `peer_id`s so a real card does not 404.
+- Nearby venue cards do not show mock “N adults may be around.”
+- `0011_delete_own_account` + Me → Delete account (Apple 5.1.1(v)).
+- Listing / Review notes must say: real OSM venues, confirm-by-tap, invite/meet is still a one-phone walkthrough.
+- Submit `0.1.0 (10)` after that SQL. Docs: `docs/APP_STORE.md`.
+
+## 2026-09-26 — North star is two adults meeting on topics now
+
+End state: same pad → overlapping 愿意聊 → invite → accept → 10-minute face-to-face → mutual keep-in-touch. Membership only after that loop is real (named slot: 20 free mutual invites). Launch may keep a local auto-accept. The seam is `MatchingService` / `MATCHING_RPC` so Invite / Meet / Feedback are not rewritten. Do not count demo auto-accepts as paid quota. Doc: `docs/MATCHING-LOOP.md`.

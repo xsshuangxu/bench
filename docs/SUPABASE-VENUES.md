@@ -53,17 +53,13 @@ Faster loop than EAS while iterating UI.
 
 ## Live project — only this SQL left
 
-Paste and run `supabase/migrations/0010_search_venues.sql` (already-live: skip 0001–0009).
-
-Then run this verify (last statement is the one you see):
+`0010` and the US OSM seeds are already applied. Paste and run `supabase/migrations/0011_delete_own_account.sql`.
 
 ```sql
-select
-  has_table_privilege('anon', 'public.venues_directory', 'select') as anon_can_dump_directory,
-  exists(select 1 from pg_proc where proname = 'search_venues') as has_search;
+select exists(select 1 from pg_proc where proname = 'delete_own_account') as has_delete;
 ```
 
-Expect `anon_can_dump_directory = false` and `has_search = true`.
+Expect `has_delete = true`.
 
 ## US OSM (after 0010)
 

@@ -16,5 +16,10 @@ src/domains/
   entitlements/
 ```
 
-Until Supabase lands, the clickable shell uses `context/AppContext.tsx` +
-`lib/mockData.ts`. Do not invent features outside the MVP while filling these in.
+Matching loop (invite → accept → meet → keep-in-touch) lives behind
+`src/services/matching.ts`. Launch uses `LocalMatchingService`. Next fill
+`invitations/` + `connections/` with the same `MATCHING_RPC` names — do not
+rewrite the Invite / Meet / Feedback screens.
+
+Here / venue / presence already talk to Supabase. Do not invent a second
+product while filling the remaining domains.

@@ -17,6 +17,15 @@ export const FREE_LIMITS = {
   concurrentMeets: 1,
 } as const;
 
+/**
+ * Named later gate. Do not enforce until matching is two-sided.
+ * Count **completed mutual invites** from `send_invite` / `accept_invite`,
+ * never local demo auto-accepts.
+ */
+export const COMMERCE_PLAN = {
+  freeMutualInvitesBeforeMembership: 20,
+} as const;
+
 export class FreeEntitlementService implements EntitlementService {
   async canStartPresence(_userId: string, _venueId: string): Promise<boolean> {
     return true;

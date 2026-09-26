@@ -1,8 +1,7 @@
-# Sign in with Apple — next native binary
+# Sign in with Apple
 
-**Client is in this repo.** It does **not** work on TestFlight `0.1.0 (8)`.  
-Needs: Apple capability on the IPA, then you turn the provider on in dashboards.  
-**Do not** `eas build` until the Apple capability is on `app.goodten.ios`.
+Live on TestFlight `0.1.0 (9)`. Next store binary is **0.1.0 (10)** (delete account).  
+Capability is already on `app.goodten.ios`.
 
 ## Domain (live)
 
@@ -18,7 +17,7 @@ Already pasted in App Store Connect. Nutrition labels published. Do **not** buy 
 3. Optional Services ID (web callback later): `app.goodten.web` with Sign in with Apple, return URL from Supabase. Not required for the native id_token path.  
 4. Supabase → Authentication → Providers → **Apple** → enable. Paste Services ID (or bundle id), Team ID, Key ID, and the `.p8` contents.  
 5. Confirm **Anonymous** stays on so TestFlight demo / presence still works if Apple is off.  
-6. Tell us when 1–4 are done. Then we `eas build` **0.1.0 (9)** (usesAppleSignIn + plugin).
+6. Apple + Anonymous are on. Next binary is **0.1.0 (10)** (delete-account + honest nearby).
 
 Never commit the `.p8` or a service_role key.
 
@@ -30,9 +29,12 @@ Never commit the `.p8` or a service_role key.
 - Existing anonymous session is not overwritten until Apple succeeds. Presence still uses the current session.  
 - Email / name from Apple stay off peer cards. Matching is still `venue_id`.
 
-## App Review note (after IPA 9)
+Account deletion: Me → Delete account (`0011_delete_own_account.sql`). Required before store Review.
+
+## App Review note
 
 ```
 Sign in with Apple is the store account path.
-Internal TestFlight may still use onboarding “Continue with demo login”.
+Reviewers may still use onboarding “Continue with demo login”.
+Delete account: Me → Delete account.
 ```
