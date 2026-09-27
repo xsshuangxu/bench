@@ -59,7 +59,9 @@ The national playground dump skips `indoor=yes` and will not show Big Air / Sky 
 4. **Refresh extract:** `python3 scripts/extract-osm-indoor-play.py` against `/tmp/geofabrik-us/*.osm.pbf`.  
 5. **Still no:** Google Places, user “save my GPS”, cafés.
 
-Holes stay operator SQL. **Before ads in a metro**, fill that metro’s independent indoor rooms the same way as Big Air Corona — do not wait for the visitor to report a miss. No IPA. Kill / reopen Here after load.
+Holes stay operator SQL. **Before ads in a metro**, fill that metro’s independent indoor rooms the same way as Big Air Corona — do not wait for the visitor to report a miss.
+
+**Greater LA (first ad metro):** `supabase/seeds/la_indoor_operator.sql` — Ventura–AV–OC–IE basin. Official Sky Zone / Urban Air / Kids Empire / Altitude geo + Nominatim of named indoor rooms + OSM indoor in the bbox. Upsert. Paste in the SQL Editor after the nationwide indoor parts. No IPA. Kill / reopen Here after load.
 
 ## Refresh later
 
