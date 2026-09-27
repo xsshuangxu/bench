@@ -10,8 +10,8 @@ US OSM seed is live as insert-only SQL. These are the parts that pass intentiona
 2. **On-site amenity line nationwide**  
    Pool / court / named park on the card only when a tagged OSM object is inside the existing meter gates. Do not copy IE-West amenities onto US rows by guess.
 
-3. **Indoor / trampoline holes**  
-   Nationwide OSM indoor layer is in `us_osm_indoor_*.sql` (trampoline + known chains). Commercial parks still missing from OSM stay operator SQL (`us_indoor_operator.sql`) as they appear. Still no cafés, no Google Places, no user pin-drop.
+3. **Indoor play before ads (first-open miss)**  
+   OSM indoor (`us_osm_indoor_*.sql`) is only the tagged/chain slice. Independent indoor rooms — ordinary, small-city, not a brand — are where GoodTen adults actually stand, and OSM usually has no POI. `report_missing_play` cannot save a first visit. Before buying exposure for a metro, operator-fill that metro’s indoor play (same path as Big Air Corona). Still no cafés, no Google Places, no user pin-drop. Decision: `docs/DECISIONS.md` (2026-09-27).
 
 4. **Dense-metro nearby cap**  
    `nearby_venues` returns at most **80** rows. Manhattan / LA / Chicago 25 km circles may clip. After US SQL is live, measure real hit counts; raise the cap or page if listed pads disappear. Client still filters 25 km.

@@ -5,7 +5,8 @@
 **Submit binary:** `0.1.0 (10)` after `0011_delete_own_account.sql`  
 **Do not reuse MisD Codemagic / MisD store assets.**
 
-Do **not** wait on: nationwide street locators, indoor chains outside IE, NM/NC/OH holes, Android, server invites, push.
+Do **not** wait on: nationwide street locators, NM/NC/OH outdoor holes, Android, server invites, push.  
+**Do wait before ads:** indoor play density in the metro you will spend on. A first-open miss at an independent indoor room is permanent churn — see `docs/DECISIONS.md` (2026-09-27). Store 1.0 can still ship as an honest demo.
 
 North-star loop and the no-rewrite adapter: `docs/MATCHING-LOOP.md`.
 
@@ -168,4 +169,5 @@ Spot-check on the phone: Apple login, demo login, Here nearby, I’m here empty,
 - User-created venues / GPS pin-drop  
 - Android / Play  
 - Phone verify / payments  
-- Nationwide street locators, indoor chains outside IE, NM/NC/OH backfill  
+- Nationwide street locators, NM/NC/OH outdoor backfill  
+- Nationwide indoor completeness (ads wait on launch-metro indoor density, not this IPA)  

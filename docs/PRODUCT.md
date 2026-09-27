@@ -72,7 +72,7 @@ The product does **not** promise a deal, lead, job, investment, or sale. It prom
 
 ### Venue coverage (MVP)
 
-Public playgrounds and parent–child play venues are listed from open/public data — **no prior BD or venue partnership required**, and **no user pin-drop**. Adults still confirm presence at a coarse venue label. Cafés and other non–play hangouts are out of scope so Bench does not become a generic nearby social app. Satellite maps (next native binary) show **already listed** pads so the adult can recognize them; they never save the current GPS point as a venue.
+Public playgrounds and parent–child play venues are listed from open/public data plus operator SQL for indoor rooms OSM never mapped — **no prior BD or venue partnership required**, and **no user pin-drop**. A venue is in-scope when parents take kids there to play long enough for an adult conversation (chain size does not matter). Adults still confirm presence at a coarse venue label. Cafés and other non–play hangouts are out of scope so Bench does not become a generic nearby social app. Paid ads wait until the spend metro’s indoor layer is dense; a first-open miss is treated as permanent churn. Satellite maps show **already listed** pads so the adult can recognize them; they never save the current GPS point as a venue.
 
 ### UX posture (MVP)
 
