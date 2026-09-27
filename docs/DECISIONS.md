@@ -230,3 +230,27 @@ Do not block 1.0 on server invites, US locator quality, or Android.
 ## 2026-09-26 — North star is two adults meeting on topics now
 
 End state: same pad → overlapping 愿意聊 → invite → accept → 10-minute face-to-face → mutual keep-in-touch. Membership only after that loop is real (named slot: 20 free mutual invites). Launch may keep a local auto-accept. The seam is `MatchingService` / `MATCHING_RPC` so Invite / Meet / Feedback are not rewritten. Do not count demo auto-accepts as paid quota. Doc: `docs/MATCHING-LOOP.md`.
+
+## 2026-09-27 — First-open miss is fatal; indoor play is the inventory that must be dense before ads
+
+GoodTen works when the adult is **already** at a place where children are occupied and other GoodTen-shaped adults are also standing there. That place is often a small indoor play room — not a chain, not a flagship, not a famous park. OSM public playgrounds were the first honest layer. They are not the demand layer.
+
+**What belongs in the library**
+
+A venue is in-scope when parents take kids there to play indoors (or trampoline / soft play) long enough for an adult conversation. Size, brand, and city fame do not matter. Cafés, schools, airports, and backyard trampolines stay out.
+
+**Why OSM + “holes as they appear” is not enough**
+
+Commercial indoor rooms are poorly mapped. Big Air Corona was a plaza with no POI. The same is true of ordinary independent indoor playgrounds. The 679-row OSM indoor extract is the tagged/chain slice, not the type. `report_missing_play` is an ops queue **after** a miss. A first-time user who opens Here and does not see the room they are standing in will not report — they will leave. Winning them back costs more than the ad that brought them.
+
+**Rule before marketing**
+
+Do not buy social / ad exposure for a geography until that geography’s **indoor play layer is dense enough that a normal Saturday visit hits a listed pad**. Outdoor OSM tot-lots can stay thinner. Page polish does not fix a missing room.
+
+Fill order, still no Google Places and no user pin-drop:
+
+1. OSM named trampoline / known chains (done: `us_osm_indoor_*.sql`).
+2. Operator SQL for parks we verify (done for IE indoor + Big Air Corona; continue as holes appear).
+3. **Launch-metro indoor pass before ads** — Inland Empire / the cities we will actually spend on. Independents get a named operator row with a real coordinate, same as Big Air. Then the next metro. Not a nationwide guess list.
+
+Nationwide ads wait on nationwide indoor density. Store 1.0 can still ship as an honest demo; **paid acquisition waits on (3) for that metro.**
