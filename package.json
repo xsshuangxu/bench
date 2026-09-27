@@ -23,7 +23,8 @@
     "venues:enrich-locators": "python3 scripts/enrich-osm-locators.py",
     "venues:test-locators": "python3 scripts/test_osm_locators.py",
     "venues:fetch:us": "python3 scripts/fetch-osm-venues-us.py",
-    "venues:import:us": "python3 scripts/import-geofabrik-us.py"
+    "venues:import:us": "python3 scripts/import-geofabrik-us.py",
+    "venues:indoor:us": "python3 scripts/extract-osm-indoor-play.py"
   },
   "dependencies": {
     "@expo-google-fonts/fraunces": "^0.4.1",
