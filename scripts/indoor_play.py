@@ -6,8 +6,6 @@ import hashlib
 import re
 from pathlib import Path
 
-import osmium
-
 ROOT = Path(__file__).resolve().parents[1]
 DL = Path("/tmp/geofabrik-us")
 SQL_DIR = ROOT / "supabase" / "seeds"
@@ -167,7 +165,7 @@ def public_id_for(osm_id: str) -> str:
     return "osm-" + hashlib.sha1(osm_id.encode()).hexdigest()[:12]
 
 
-def tags_dict(tags: osmium.osm.TagList) -> dict[str, str]:
+def tags_dict(tags) -> dict[str, str]:
     return {t.k: t.v for t in tags}
 
 
@@ -351,6 +349,8 @@ def write_sql_chunks(venues: list[dict], prefix: str) -> list[Path]:
 
 
 def extract_state(abbr: str, slug: str) -> list[dict]:
+    import osmium
+
     dest = DL / f"{slug}.osm.pbf"
     if not dest.exists() or dest.stat().st_size < 1000:
         return []
