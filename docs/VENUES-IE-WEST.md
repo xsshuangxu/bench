@@ -20,7 +20,7 @@
 - **Source:** OSM `leisure=playground` (ODbL). Official / park names stay as the card title.  
 - Street-only tot-lots use **`Playground · {street}`**, or **`Playground · {street} & {cross}`** when OSM has a second named road within 100 m.  
 - On-site **pool / court / named park** appear on the card **only** when that OSM object is tagged and inside a tight meter gate. Private backyard pools are never used. Evidence: `data/venues/ie-west.locators.json`.  
-- Indoor / trampoline: IE operator rows in `ie_west_indoor.sql` / `us_indoor_operator.sql` (Sky Zone, Kids Empire, LOL Kids Club, Get Air, iPlayology, **Big Air Corona · N Main**). Nationwide same-type OSM layer: `us_osm_indoor_*.sql`. No cafés. OSM does not map Big Air at that plaza.  
+- Indoor / trampoline: IE operator rows in `ie_west_indoor.sql` / `us_indoor_operator.sql`. Greater LA indoor pass: `la_indoor_operator.sql`. Nationwide OSM indoor: `us_osm_indoor_*.sql`. No cafés. OSM does not map Big Air at that plaza.  
 - **Counts:** ~185 outdoor + 5 indoor. Eastvale · Ontario · Norco plus nearby RC / Corona.  
 
 This is **not** 100% of every HOA tot-lot in the three cities — it is the public OSM layer for the bbox, which is the right first coverage layer without BD.

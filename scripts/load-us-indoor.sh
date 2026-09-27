@@ -13,7 +13,7 @@ if ! command -v psql >/dev/null 2>&1; then
   exit 1
 fi
 shopt -s nullglob
-files=("$ROOT"/supabase/seeds/us_indoor_operator.sql "$ROOT"/supabase/seeds/us_osm_indoor_*.sql)
+files=("$ROOT"/supabase/seeds/us_indoor_operator.sql "$ROOT"/supabase/seeds/us_osm_indoor_*.sql "$ROOT"/supabase/seeds/la_indoor_operator.sql)
 if [[ ${#files[@]} -lt 2 ]]; then
   echo "Need us_indoor_operator.sql plus us_osm_indoor_*.sql."
   exit 1
