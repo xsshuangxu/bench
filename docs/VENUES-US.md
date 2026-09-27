@@ -21,7 +21,7 @@ Adding tens of thousands of rows grows the table. Each open of Here still return
 ## What this seed is
 
 - OSM `leisure=playground` (ODbL)
-- Skip private / no access, McDonald’s PlayPlace, `indoor=yes`
+- Skip private / no access, McDonald’s PlayPlace, `indoor=yes` (indoor / trampoline is a **second** layer — see `us_indoor_operator.sql`)
 - Official / park OSM names stay; street-like OSM names become `Playground · {street}`
 - Unnamed tot-lots stay listed as `Playground` (or `Playground · {addr:street}` when OSM already has the street). They are **not** dropped.
 - Area label is `addr:city` + state when tagged; otherwise the state abbreviation
@@ -48,6 +48,14 @@ Open the file on GitHub (logged in) → **⋯ → Download** → paste. Do not u
 
 **~150,083** rows. Insert-only. Do **not** re-run `ie_west_venues.sql`.  
 Missing **NM, NC, OH** (download failed). No new IPA. Kill / reopen Here after load.
+
+## Indoor / trampoline (second layer)
+
+The national playground dump will not show Big Air / Sky Zone unless they are tagged `leisure=playground` outdoors. Many are not in OSM.
+
+1. **Operator SQL (now):** `supabase/seeds/us_indoor_operator.sql` — named parks we verified (Big Air Corona + the IE indoor five). Paste in the SQL Editor. No IPA.  
+2. **OSM extract (later):** `python3 scripts/extract-osm-indoor-play.py /tmp/geofabrik-us/california.osm.pbf CA` for `sport=trampoline` and named chains. Insert-only.  
+3. **Still no:** Google Places, user “save my GPS”, cafés.
 
 ## Refresh later
 
