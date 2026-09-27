@@ -54,7 +54,7 @@ Missing **NM, NC, OH** (download failed). No new IPA. Kill / reopen Here after l
 The national playground dump skips `indoor=yes` and will not show Big Air / Sky Zone unless OSM tagged them as an outdoor playground. Many commercial parks are not in OSM at all.
 
 1. **Operator SQL:** `supabase/seeds/us_indoor_operator.sql` — named parks we verified (Big Air Corona + the IE indoor five). Upsert by `public_id`. Paste in the SQL Editor.  
-2. **OSM extract (nationwide):** `us_osm_indoor_01.sql` … — nodes + building ways that are `sport=trampoline` / `leisure=trampoline` / named trampoline park / known indoor-play chains (Sky Zone, Urban Air, Get Air, Big Air, Kids Empire, Pump It Up, …). Insert-only.  
+2. **OSM extract (nationwide, 679 rows):** `us_osm_indoor_01.sql` + `_02.sql` — nodes + building ways that are named trampoline parks / known indoor-play chains (Sky Zone, Urban Air, Get Air, Big Air, Kids Empire, Pump It Up, …). Insert-only. 50 states + DC.  
 3. **Load:** SQL Editor — open each file on GitHub (logged in) → **⋯ → Download** → paste. Do not use `raw.githubusercontent.com`. Or `./scripts/load-us-indoor.sh` with `DATABASE_URL`.  
 4. **Refresh extract:** `python3 scripts/extract-osm-indoor-play.py` against `/tmp/geofabrik-us/*.osm.pbf`.  
 5. **Still no:** Google Places, user “save my GPS”, cafés.

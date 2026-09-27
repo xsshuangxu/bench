@@ -93,14 +93,14 @@ CHAINS = (
     "lol kids",
     "pump it up",
     "safari nation",
-    "monkey joe",
+    "monkey joe's",
+    "monkey joes",
     "we rock the spectrum",
     "rebounderz",
     "airtime trampoline",
     "high 5 trampoline",
     "high five trampoline",
     "superhero trampoline",
-    "jump street",
     "sky high trampoline",
     "skyhigh trampoline",
     "max air trampoline",
@@ -112,6 +112,18 @@ CHAINS = (
     "air hop",
     "circustrix",
 )
+
+LONG_BRANDS = (
+    "urban air",
+    "sky zone",
+    "get air",
+    "big air",
+    "bounceu",
+    "bounce u",
+    "rockin' jump",
+    "rockin jump",
+)
+SHORT_BRANDS = ("altitude", "launch", "defy")
 
 INDOOR_PHRASES = (
     "indoor play center",
@@ -140,6 +152,14 @@ BLOCK = (
     "hospital",
     "church",
     "library",
+    "burger king",
+    "roasting",
+    "corporate office",
+    "parking lot",
+    "inbound",
+    "outbound",
+    "soccer complex",
+    "urban air field",
 )
 
 
@@ -155,31 +175,70 @@ def sql_quote(value: str) -> str:
     return "'" + value.replace("'", "''") + "'"
 
 
+DEFY_BLOCK = ("pilates", "hair", "gravity", "lane", "taco", "tradition", "yoga")
+
+
+def _is_defy_park(name: str) -> bool:
+    lower = name.casefold()
+    if any(bad in lower for bad in DEFY_BLOCK):
+        return False
+    if lower in {"defy", "defy trampoline park"} or lower.startswith("defy trampoline"):
+        return True
+    if "defy extreme" in lower:
+        return True
+    if lower.startswith("defy ") and len(lower.split()) <= 4:
+        return True
+    return False
+
+
+def _is_brand_name(name: str, has_trampoline_tag: bool) -> bool:
+    lower = name.casefold()
+    for brand in LONG_BRANDS:
+        if lower == brand or lower.startswith(f"{brand} "):
+            return True
+    for brand in SHORT_BRANDS:
+        if lower == brand:
+            return has_trampoline_tag
+        if lower.startswith(f"{brand} trampoline") or lower.startswith(f"{brand} adventure"):
+            return True
+        if brand == "defy" and has_trampoline_tag and lower.startswith("defy "):
+            return True
+    return _is_defy_park(name)
+
+
 def classify(tags: dict[str, str]) -> str | None:
     """Return venue_type or None. Named trampoline / known indoor-play chains only."""
     if tags.get("access") in ("private", "no"):
         return None
     name = (tags.get("name") or "").strip()
     brand = (tags.get("brand") or "").strip()
+    if not name and not brand:
+        return None
     sport = (tags.get("sport") or "").lower()
     leisure = (tags.get("leisure") or "").lower()
     text = f"{name} {brand} {sport} {leisure}".lower()
-    if not name and "trampoline" not in sport and leisure != "trampoline":
-        return None
     if any(bad in text for bad in BLOCK):
         return None
+    display = name or brand
+    if display.casefold() in {"soft play area", "indoor playground", "indoor play", "playground"}:
+        return None
+    has_trampoline_tag = "trampoline" in sport or leisure == "trampoline"
+    jump_street = display.casefold() == "jump street" or display.casefold().startswith("jump street ")
+    chain = (
+        any(rx.search(text) for rx in CHAIN_RE)
+        or _is_brand_name(display, has_trampoline_tag)
+        or jump_street
+    )
+    indoor_phrase = any(rx.search(text) for rx in INDOOR_RE)
+    name_says_park = "trampoline" in name.lower() or "trampoline" in brand.lower()
     trampoline = (
-        "trampoline" in sport
-        or leisure == "trampoline"
+        name_says_park
         or "trampoline park" in text
         or "trampoline and adventure" in text
+        or (has_trampoline_tag and chain)
     )
-    chain = any(rx.search(text) for rx in CHAIN_RE)
-    indoor_phrase = any(rx.search(text) for rx in INDOOR_RE)
-    indoor_named = leisure == "playground" and tags.get("indoor") == "yes" and bool(name) and (
-        chain or indoor_phrase
-    )
-    if trampoline or ("trampoline" in text and chain):
+    indoor_named = leisure == "playground" and tags.get("indoor") == "yes" and (chain or indoor_phrase)
+    if trampoline:
         return "trampoline_park"
     if chain or indoor_named or indoor_phrase:
         return "indoor_play_center"
