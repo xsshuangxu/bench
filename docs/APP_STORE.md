@@ -27,18 +27,14 @@ North-star loop and the no-rewrite adapter: `docs/MATCHING-LOOP.md`.
 
 ---
 
-## 2. Ops left (small)
+## 2. Ops left (you)
 
-1. Merge this honesty PR.  
-2. SQL Editor: run `supabase/migrations/0011_delete_own_account.sql` (short).  
-3. `eas build` **0.1.0 (10)** + TestFlight. Privacy page (`site/privacy`) ships with `main` via Cloudflare Pages.  
-4. You fill Connect 1.0: screenshots, subtitle, age rating, attach build 10.
+Current ordered list: **`docs/LAUNCH.md`**.
 
-Verify delete RPC:
-
-```sql
-select exists(select 1 from pg_proc where proname = 'delete_own_account') as has_delete;
-```
+1. SQL Editor: `la_indoor_operator.sql` pass 2 (Greater LA indoor upsert).  
+2. Confirm `delete_own_account` exists (run `0011` only if it does not).  
+3. TestFlight **0.1.0 (10)** if testers are still on build 9.  
+4. Connect 1.0: screenshots, subtitle, age rating, attach build 10, Submit.
 
 ---
 
@@ -158,7 +154,7 @@ Spot-check on the phone: Apple login, demo login, Here nearby, I’m here empty,
 - [x] Nearby OSM venues + no directory dump  
 - [x] No fake nearby adults when Supabase is on  
 - [x] Delete account (Me + `0011`)  
-- [ ] Attach build **10** after `0011`  
+- [ ] Attach build **10** in Connect (see `docs/LAUNCH.md`)  
 - [ ] Optional: marketing version `1.0.0` later  
 
 ---
