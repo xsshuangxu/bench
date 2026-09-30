@@ -13,7 +13,7 @@ The iPhone never downloads the national table.
 | `nearby_venues` | 25 km default, **limit 80** |
 | `search_venues` | same circle, **limit 20**, 2+ character query |
 | `0010` | anon cannot `SELECT` `venues_directory` |
-| `0012` | RLS on every public table (PostGIS `spatial_ref_sys`); anon cannot CRUD tables — only nearby RPCs |
+| `0012` | RLS on owned public tables; skip PostGIS `spatial_ref_sys` (false-positive mail). Anon cannot CRUD app tables — only nearby RPCs |
 | Client `keepLocalPool` | drops any row beyond 25 km |
 | Overpass | ops laptop only — **not** called from the app |
 
