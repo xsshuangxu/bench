@@ -254,3 +254,9 @@ Fill order, still no Google Places and no user pin-drop:
 3. **Launch-metro indoor pass before ads** — Inland Empire / the cities we will actually spend on. Independents get a named operator row with a real coordinate, same as Big Air. Then the next metro. Not a nationwide guess list.
 
 Nationwide ads wait on nationwide indoor density. Store 1.0 can still ship as an honest demo; **paid acquisition waits on (3) for that metro.**
+
+## 2026-09-30 — Greater LA indoor pass 2; store submit is the remaining work
+
+The first LA operator file missed live Sky Zone parks whose slugs 403'd (Alhambra, Pico Rivera, Mission Viejo, Thousand Oaks, Ventura) and independents whose suite-level Nominatim failed. Pass 2 adds those with official JSON-LD or street-level Nominatim (87 rows). Palmdale Rockin' Jump is Sky Zone Palmdale (same plaza). Pump It Up Van Nuys and Castle & Crown stay out — no coordinate. Culver City / Moreno Valley Sky Zone pages 404.
+
+Formal launch = App Store 1.0 as an honest demo. Ordered ops: `docs/LAUNCH.md`. Do not block submit on two-device invites or a nationwide indoor sweep.

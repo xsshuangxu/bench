@@ -62,7 +62,7 @@ The national playground dump skips `indoor=yes` and will not show Big Air / Sky 
 
 Holes stay operator SQL. **Before ads in a metro**, fill that metro’s independent indoor rooms the same way as Big Air Corona — do not wait for the visitor to report a miss.
 
-**Greater LA (first ad metro):** `supabase/seeds/la_indoor_operator.sql` — Ventura–AV–OC–IE basin. Official Sky Zone / Urban Air / Kids Empire / Altitude geo + Nominatim of named indoor rooms + OSM indoor in the bbox. Upsert. Paste in the SQL Editor after the nationwide indoor parts. No IPA. Kill / reopen Here after load.
+**Greater LA (launch metro):** `supabase/seeds/la_indoor_operator.sql` — Ventura–AV–OC–IE basin, **87** rows after pass 2 (official Sky Zone holes + independents that failed first-pass Nominatim). Palmdale Rockin' Jump is the same plaza as Sky Zone Palmdale. Upsert. Paste in the SQL Editor. No IPA. Kill / reopen Here after load. Still no cafés, no Google Places. Pump It Up Van Nuys and Castle & Crown stay out until they have a real coordinate.
 
 ## Refresh later
 
