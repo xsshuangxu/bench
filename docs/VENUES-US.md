@@ -50,6 +50,19 @@ Open the file on GitHub (logged in) → **⋯ → Download** → paste. Do not u
 **~150,083** rows. Insert-only. Do **not** re-run `ie_west_venues.sql`.  
 Missing **NM, NC, OH** (download failed). No new IPA. Kill / reopen Here after load.
 
+## Street locators (unnamed tot-lots)
+
+US first pass left pads without `name` / `addr:street` as **Playground** + state. Here then shows three identical cards. Same 100 m OSM named-road gate as IE-West: `Playground · {street}` or `{street} & {cross}`. Does not invent streets. SQL only updates rows still titled `Playground`.
+
+| State | File | Rows |
+|-------|------|------|
+| MA | `us_osm_street_locators_ma.sql` | 2,291 |
+| TX | `us_osm_street_locators_tx_01.sql` then `_02.sql` | 7,966 |
+
+SQL Editor: GitHub (logged in) → **⋯ → Download** → paste. Do not use `raw.githubusercontent.com`. Kill / reopen Here.
+
+Other states later: add the Geofabrik slug in `scripts/enrich-us-street-locators.py` and run `npm run venues:enrich:us-streets -- XX`.
+
 ## Indoor / trampoline (second layer)
 
 The national playground dump skips `indoor=yes` and will not show Big Air / Sky Zone unless OSM tagged them as an outdoor playground. Many commercial parks are not in OSM at all.

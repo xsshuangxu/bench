@@ -5,7 +5,7 @@ US OSM seed is live as insert-only SQL. These are the parts that pass intentiona
 ## Venue quality (keep US Here at IE-West honesty)
 
 1. **100 m named-road locators nationwide**  
-   IE-West unnamed pads use `Playground · {street}` / `& {cross}` from tagged OSM roads ≤ 100 m. The US first pass only uses OSM `name` / `addr:street`. Do the same locator pass per metro (reuse `scripts/osm_locators.py`). Do not invent streets.
+   IE-West unnamed pads use `Playground · {street}` / `& {cross}` from tagged OSM roads ≤ 100 m. MA + TX done (`us_osm_street_locators_*.sql`). Other states: `python3 scripts/enrich-us-street-locators.py XX` after adding the Geofabrik slug. Do not invent streets.
 
 2. **On-site amenity line nationwide**  
    Pool / court / named park on the card only when a tagged OSM object is inside the existing meter gates. Do not copy IE-West amenities onto US rows by guess.

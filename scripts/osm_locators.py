@@ -300,6 +300,45 @@ def pick_locator(
     }
 
 
+def pick_nearest_named_road(
+    roads: list[tuple[float, str, str]],
+) -> dict[str, Any] | None:
+    """Nearest OSM-named road within CROSS_MAX_M. Preferred highway types first.
+
+    roads: (distance_m, name, highway). Does not invent a street.
+    """
+    best: dict[str, tuple[float, str, str]] = {}
+    for dist, name, highway in roads:
+        if dist > CROSS_MAX_M:
+            continue
+        label = name.strip()
+        if not label:
+            continue
+        if highway in SKIP_HIGHWAY:
+            continue
+        if highway not in PREFERRED_HIGHWAY and highway not in FALLBACK_HIGHWAY:
+            continue
+        key = label.casefold()
+        if key not in best or dist < best[key][0]:
+            best[key] = (dist, label, highway)
+    if not best:
+        return None
+    preferred = [row for row in best.values() if row[2] in PREFERRED_HIGHWAY]
+    pool = preferred or list(best.values())
+    pool.sort(key=lambda row: row[0])
+    primary_dist, primary, _hw = pool[0]
+    cross = None
+    for dist, label, _hw in pool[1:]:
+        if label.casefold() != primary.casefold():
+            cross = {"name": label, "distanceM": int(round(dist))}
+            break
+    return {
+        "name": primary,
+        "distanceM": int(round(primary_dist)),
+        "crossStreet": cross,
+    }
+
+
 def display_name(street: str, locator: dict[str, Any]) -> str:
     cross = (locator.get("crossStreet") or {}).get("name")
     if cross:
