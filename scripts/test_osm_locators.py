@@ -139,5 +139,36 @@ class LocatorTests(unittest.TestCase):
         self.assertIsNone(loc["crossStreet"])
 
 
+class NearestRoadTests(unittest.TestCase):
+    def test_unnamed_pad_takes_nearest_residential(self):
+        from osm_locators import pick_nearest_named_road
+
+        picked = pick_nearest_named_road(
+            [
+                (40.0, "Oak Street", "residential"),
+                (90.0, "Pine Avenue", "residential"),
+                (20.0, "Interstate 10", "motorway"),
+            ]
+        )
+        self.assertIsNotNone(picked)
+        assert picked is not None
+        self.assertEqual(picked["name"], "Oak Street")
+        self.assertEqual(picked["crossStreet"]["name"], "Pine Avenue")
+
+    def test_road_beyond_100m_is_omitted(self):
+        from osm_locators import pick_nearest_named_road
+
+        self.assertIsNone(pick_nearest_named_road([(140.0, "Far Street", "residential")]))
+
+    def test_primary_used_only_if_no_residential(self):
+        from osm_locators import pick_nearest_named_road
+
+        picked = pick_nearest_named_road([(80.0, "Main Street", "primary")])
+        self.assertIsNotNone(picked)
+        assert picked is not None
+        self.assertEqual(picked["name"], "Main Street")
+        self.assertIsNone(picked["crossStreet"])
+
+
 if __name__ == "__main__":
     unittest.main()

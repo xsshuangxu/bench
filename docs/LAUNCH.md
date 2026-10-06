@@ -25,24 +25,17 @@ Greater LA indoor is the launch metro. Outdoor OSM is already national. Do not w
 
 ## You run (order)
 
-### 1. SQL — LA indoor pass 2 (no IPA)
+### 1. SQL — unnamed tot-lot streets in MA + TX (no IPA)
+
+Here in another city currently shows **Playground** + state. Paste these three files, in order, then kill / reopen Here:
 
 1. Open https://supabase.com/dashboard/project/rofffyyytsuikpukrvmh/sql/new  
-2. GitHub (logged in) → [la_indoor_operator.sql](https://github.com/xsshuangxu/bench/blob/cursor/la-launch-steps-860f/supabase/seeds/la_indoor_operator.sql) → **⋯ → Download** → paste. Do not use `raw.githubusercontent.com`.  
-3. Run. Upsert by `public_id`. Safe to re-run.
+2. GitHub (logged in) → **⋯ → Download** → paste. Do not use `raw.githubusercontent.com`.  
+   - [us_osm_street_locators_ma.sql](https://github.com/xsshuangxu/bench/blob/cursor/unnamed-playground-labels-860f/supabase/seeds/us_osm_street_locators_ma.sql)  
+   - [us_osm_street_locators_tx_01.sql](https://github.com/xsshuangxu/bench/blob/cursor/unnamed-playground-labels-860f/supabase/seeds/us_osm_street_locators_tx_01.sql)  
+   - [us_osm_street_locators_tx_02.sql](https://github.com/xsshuangxu/bench/blob/cursor/unnamed-playground-labels-860f/supabase/seeds/us_osm_street_locators_tx_02.sql)  
 
-Check (separate query):
-
-```sql
-select count(*) as la_indoor
-from public.venues
-where is_active
-  and ST_Y(location::geometry) between 33.40 and 34.82
-  and ST_X(location::geometry) between -119.30 and -117.15
-  and venue_type in ('indoor_play_center', 'trampoline_park', 'family_entertainment');
-```
-
-Expect the count to rise (pass 2 adds 16 named rooms; Palmdale Rockin' Jump becomes Sky Zone). Kill / reopen Here.
+Only rows still titled `Playground` change. Cards become `Playground · {street}`. Area may still be the state if OSM has no city.
 
 ### 2. Confirm delete RPC (if you have not)
 

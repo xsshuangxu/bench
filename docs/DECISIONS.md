@@ -260,3 +260,7 @@ Nationwide ads wait on nationwide indoor density. Store 1.0 can still ship as an
 The first LA operator file missed live Sky Zone parks whose slugs 403'd (Alhambra, Pico Rivera, Mission Viejo, Thousand Oaks, Ventura) and independents whose suite-level Nominatim failed. Pass 2 adds those with official JSON-LD or street-level Nominatim (87 rows). Palmdale Rockin' Jump is Sky Zone Palmdale (same plaza). Pump It Up Van Nuys and Castle & Crown stay out — no coordinate. Culver City / Moreno Valley Sky Zone pages 404.
 
 Formal launch = App Store 1.0 as an honest demo. Ordered ops: `docs/LAUNCH.md`. Do not block submit on two-device invites or a nationwide indoor sweep.
+
+## 2026-10-06 — Unnamed tot-lots get OSM street locators (MA + TX)
+
+Here in a non-LA city showed three cards all titled Playground + state. The US first pass had no `addr:street`. Same 100 m named-road gate as IE-West now updates those rows to `Playground · {street}` (`us_osm_street_locators_ma.sql`, `us_osm_street_locators_tx_*.sql`). Only rows still named Playground change. Other states reuse `scripts/enrich-us-street-locators.py`. Still no Google Places.
