@@ -78,7 +78,7 @@ export function topicSignalKey(signal: TopicSignal): string {
 }
 
 export function formatTopicSignal(signal: TopicSignal): string {
-  return signal.kind === 'willing' ? `愿意聊 · ${signal.label}` : `可以分享 · ${signal.label}`;
+  return signal.kind === 'willing' ? `Topics · ${signal.label}` : `Can share · ${signal.label}`;
 }
 
 export type Connection = {

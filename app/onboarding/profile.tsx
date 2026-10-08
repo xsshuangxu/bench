@@ -10,12 +10,12 @@ import {
 
 import { Button } from '@/components/ui/Button';
 import { HeroCopy } from '@/components/ui/HeroCopy';
+import { LanguagePicker } from '@/components/ui/LanguagePicker';
 import { Screen } from '@/components/ui/Screen';
 import { fonts, palette, spacing } from '@/constants/Theme';
 import { useApp } from '@/context/AppContext';
+import { normalizeLanguages } from '@/lib/languages';
 import { WILLING_TOPIC_CHIPS } from '@/types/bench';
-
-const LANG_OPTIONS = ['English', '中文', 'Español', 'Other'];
 
 export default function ProfileSetupScreen() {
   const { saveProfile } = useApp();
@@ -59,16 +59,6 @@ export default function ProfileSetupScreen() {
     setCustomDraft('');
   };
 
-  const toggleLang = (lang: string) => {
-    setLanguages((prev) => {
-      if (prev.includes(lang)) {
-        if (prev.length === 1) return prev;
-        return prev.filter((l) => l !== lang);
-      }
-      return [...prev, lang];
-    });
-  };
-
   const canContinue =
     handle.trim().length >= 1 && firstName.trim().length >= 1 && topics.length > 0;
 
@@ -76,18 +66,19 @@ export default function ProfileSetupScreen() {
     <Screen scroll>
       <HeroCopy
         title="Open lightly"
-        subtitle="Handle, languages, and what you’re willing to discuss."
+        subtitle="Initial, languages, and what you’re willing to discuss."
       />
 
-      <Text style={styles.label}>Handle</Text>
+      <Text style={styles.label}>Initial</Text>
       <TextInput
         value={handle}
         onChangeText={(t) => setHandle(t.slice(0, 12))}
         style={styles.input}
-        placeholder="M"
+        placeholder="A"
         placeholderTextColor={palette.inkMuted}
         autoCapitalize="characters"
       />
+      <Text style={styles.hint}>Shown before someone accepts. First name stays private.</Text>
 
       <Text style={styles.label}>First name</Text>
       <TextInput
@@ -98,21 +89,9 @@ export default function ProfileSetupScreen() {
       />
 
       <Text style={styles.label}>Languages</Text>
-      <View style={styles.topics}>
-        {LANG_OPTIONS.map((lang) => {
-          const on = languages.includes(lang);
-          return (
-            <Pressable
-              key={lang}
-              onPress={() => toggleLang(lang)}
-              style={[styles.topic, on && styles.topicOn]}>
-              <Text style={[styles.topicText, on && styles.topicTextOn]}>{lang}</Text>
-            </Pressable>
-          );
-        })}
-      </View>
+      <LanguagePicker value={languages} onChange={setLanguages} />
 
-      <Text style={styles.label}>愿意聊 · any topics (≥1)</Text>
+      <Text style={styles.label}>Topics · pick at least one</Text>
       <View style={styles.topics}>
         {[...WILLING_TOPIC_CHIPS, ...customTopicChips].map((topic) => {
           const on = topics.includes(topic);
@@ -147,21 +126,21 @@ export default function ProfileSetupScreen() {
 
       <Pressable onPress={() => setShowOptional((v) => !v)}>
         <Text style={styles.optionalToggle}>
-          {showOptional ? 'Hide optional' : 'Optional: 可以分享 / 想听听'}
+          {showOptional ? 'Hide optional' : 'Optional: Can share / Want to hear'}
         </Text>
       </Pressable>
       {showOptional ? (
         <>
-          <Text style={styles.label}>可以分享</Text>
+          <Text style={styles.label}>Can share</Text>
           <TextInput
             value={canShare}
             onChangeText={setCanShare}
             style={styles.input}
-            placeholder="Short perspective (skip OK)"
+            placeholder="A short perspective (skip OK)"
             placeholderTextColor={palette.inkMuted}
             maxLength={60}
           />
-          <Text style={styles.label}>想听听</Text>
+          <Text style={styles.label}>Want to hear</Text>
           <TextInput
             value={wantToHear}
             onChangeText={setWantToHear}
@@ -180,7 +159,7 @@ export default function ProfileSetupScreen() {
           saveProfile({
             handle: handle.trim(),
             firstName: firstName.trim(),
-            languages,
+            languages: normalizeLanguages(languages),
             willingTopics: topics,
             canShare: canShare.trim() || undefined,
             wantToHear: wantToHear.trim() || undefined,
@@ -200,6 +179,13 @@ const styles = StyleSheet.create({
     color: palette.inkMuted,
     marginBottom: 6,
     marginTop: spacing.md,
+  },
+  hint: {
+    marginTop: 6,
+    fontFamily: fonts.body,
+    fontSize: 13,
+    lineHeight: 18,
+    color: palette.inkMuted,
   },
   input: {
     backgroundColor: palette.white,

@@ -12,21 +12,22 @@ import { palette, spacing } from '@/constants/Theme';
 
 type Props = {
   children: React.ReactNode;
+  header?: React.ReactNode;
   scroll?: boolean;
   style?: StyleProp<ViewStyle>;
   contentStyle?: StyleProp<ViewStyle>;
 };
 
-export function Screen({ children, scroll = false, style, contentStyle }: Props) {
+export function Screen({ children, header, scroll = false, style, contentStyle }: Props) {
   const body = scroll ? (
     <ScrollView
-      contentContainerStyle={[styles.content, contentStyle]}
+      contentContainerStyle={[styles.content, header ? styles.contentUnderHeader : null, contentStyle]}
       keyboardShouldPersistTaps="handled"
       showsVerticalScrollIndicator={false}>
       {children}
     </ScrollView>
   ) : (
-    <View style={[styles.content, contentStyle]}>{children}</View>
+    <View style={[styles.content, header ? styles.contentUnderHeader : null, contentStyle]}>{children}</View>
   );
 
   return (
@@ -37,6 +38,7 @@ export function Screen({ children, scroll = false, style, contentStyle }: Props)
         style={StyleSheet.absoluteFill}
       />
       <SafeAreaView style={styles.safe} edges={['top', 'left', 'right']}>
+        {header ? <View style={styles.header}>{header}</View> : null}
         {body}
       </SafeAreaView>
     </View>
@@ -53,10 +55,20 @@ const styles = StyleSheet.create({
     flex: 1,
     minHeight: 0,
   },
+  header: {
+    paddingHorizontal: spacing.lg,
+    paddingTop: spacing.sm,
+    paddingBottom: spacing.md,
+    gap: spacing.sm,
+    backgroundColor: palette.sky,
+  },
   content: {
     flexGrow: 1,
     paddingHorizontal: spacing.lg,
     paddingBottom: spacing.xl,
     paddingTop: spacing.md,
+  },
+  contentUnderHeader: {
+    paddingTop: spacing.sm,
   },
 });
