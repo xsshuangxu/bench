@@ -28,6 +28,8 @@ describe('MatchingService seam', () => {
       declineInvite: 'decline_invite',
       startMeet: 'start_meet',
       requestKeepInTouch: 'request_keep_in_touch',
+      myInvites: 'my_invites',
+      myContacts: 'my_contacts',
     });
     assert.ok(matchingService instanceof LocalMatchingService);
   });

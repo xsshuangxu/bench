@@ -95,6 +95,8 @@ export type Connection = {
   /** Multi-select talk anchors the peer was tipped about. */
   signals: TopicSignal[];
   createdAt: string;
+  /** True when this phone is the invitee (show Accept). */
+  inbound?: boolean;
 };
 
 export type MeetSession = {

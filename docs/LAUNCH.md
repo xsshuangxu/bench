@@ -1,7 +1,7 @@
 # Launch — what is left (you push)
 
-**Product:** honest App Store 1.0. Real venues, confirm-by-tap, Apple + demo login, delete account. Invite/meet is still a **one-phone walkthrough**.  
-**Not this release:** two-device invites, payments, Android, nationwide indoor completeness, ads.
+**Product:** honest App Store 1.0. Real venues, confirm-by-tap, Apple + demo login, delete account. Two phones at the same pad can see each other and invite/accept after `0013`.  
+**Not this release:** payments, Android, nationwide indoor completeness, ads, push.
 
 Greater LA indoor is the launch metro. Outdoor OSM is already national. Do not wait on NM/NC/OH outdoor holes.
 
@@ -24,6 +24,22 @@ Greater LA indoor is the launch metro. Outdoor OSM is already national. Do not w
 ---
 
 ## You run (order)
+
+### 0. SQL — two-device invites (this is the “互相可见” step)
+
+Paste once, then both phones need the new JS (OTA or a new TestFlight).
+
+1. Open https://supabase.com/dashboard/project/rofffyyytsuikpukrvmh/sql/new  
+2. GitHub (logged in) → **⋯ → Download** → paste. Do not use `raw.githubusercontent.com`.  
+   - [`0013_live_invites.sql`](https://github.com/xsshuangxu/bench/blob/cursor/live-matching-860f/supabase/migrations/0013_live_invites.sql)
+
+Expect Success / no rows. Then ship the JS (TestFlight 10 already has Updates):
+
+```bash
+npx eas-cli update --channel preview --environment preview --message "live two-phone invites"
+```
+
+Then two phones, **same listed venue**, both **I’m here**, invite on one, **Connections → Accept** on the other. Wait up to ~15 seconds (no push).
 
 ### 1. SQL — unnamed tot-lot streets in MA + TX (no IPA)
 
@@ -67,7 +83,7 @@ https://appstoreconnect.apple.com/apps/6812895347
 - Export compliance: standard encryption only  
 - **Add for Review**
 
-Do **not** claim automatic GPS check-in, live two-phone invites, or “all 50 states complete.”
+Do **not** claim automatic GPS check-in or “all 50 states complete.” Claim two-phone invites only after a TestFlight pair at the same pad has accepted.
 
 ### 5. Cloudflare (once)
 
@@ -79,9 +95,9 @@ Do **not** claim automatic GPS check-in, live two-phone invites, or “all 50 st
 - Sign in with Apple  
 - Demo login  
 - Here nearby in a listed LA indoor room — the room is on the list  
-- I’m here → honest empty  
+- I’m here → honest empty (or the other phone if they opened Here)  
 - Me → Delete account  
-- Demo invite walkthrough  
+- Two phones, same pad: invite → Connections → Accept 
 
 ---
 
@@ -89,4 +105,4 @@ Do **not** claim automatic GPS check-in, live two-phone invites, or “all 50 st
 
 - Do not buy ads until you have stood in the rooms you will send people to.  
 - Next indoor hole: operator SQL, same as this pass. Still no Google Places, no user pin-drop.  
-- Two-device invite stays a later adapter (`docs/MATCHING-LOOP.md`).
+- Two-device invite is `0013` + this client (`docs/MATCHING-LOOP.md`). Paste SQL, then OTA / TestFlight, then two phones at the same pad.

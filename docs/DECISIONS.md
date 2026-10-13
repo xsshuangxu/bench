@@ -264,3 +264,9 @@ Formal launch = App Store 1.0 as an honest demo. Ordered ops: `docs/LAUNCH.md`. 
 ## 2026-10-06 — Unnamed tot-lots get OSM street locators (MA + TX)
 
 Here in a non-LA city showed three cards all titled Playground + state. The US first pass had no `addr:street`. Same 100 m named-road gate as IE-West now updates those rows to `Playground · {street}` (`us_osm_street_locators_ma.sql`, `us_osm_street_locators_tx_*.sql`). Only rows still named Playground change. Other states reuse `scripts/enrich-us-street-locators.py`. Still no Google Places.
+
+## 2026-10-13 — Two-device invites (no push)
+
+The remaining product gap was not venue inventory. Two phones at the same pad already see each other via `adults_at_venue`. Invite was still `LocalMatchingService` auto-accept on the sender’s phone.
+
+`0013_live_invites.sql` + `lib/invites.ts` send/accept/start/keep-in-touch with the locked `MATCHING_RPC` names. Screens stay. Poll `my_invites` / `my_contacts` every 15s. No push. Auto-accept only when Supabase is off. Paste SQL, then OTA or a new TestFlight. Doc: `docs/MATCHING-LOOP.md`.

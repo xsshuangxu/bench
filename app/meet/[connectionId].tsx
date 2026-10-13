@@ -22,7 +22,7 @@ export default function MeetScreen() {
   useEffect(() => {
     if (!connection) return;
     if (!meetSession || meetSession.connectionId !== connection.id) {
-      startMeet(connection.id);
+      void startMeet(connection.id);
     }
   }, [connection, meetSession, startMeet]);
 

@@ -17,9 +17,9 @@ src/domains/
 ```
 
 Matching loop (invite → accept → meet → keep-in-touch) lives behind
-`src/services/matching.ts`. Launch uses `LocalMatchingService`. Next fill
-`invitations/` + `connections/` with the same `MATCHING_RPC` names — do not
-rewrite the Invite / Meet / Feedback screens.
+`src/services/matching.ts` / `lib/invites.ts`. Supabase calls `MATCHING_RPC`.
+`LocalMatchingService` is the no-env walkthrough only — do not rewrite the
+Invite / Meet / Feedback screens.
 
 Here / venue / presence already talk to Supabase. Do not invent a second
 product while filling the remaining domains.
