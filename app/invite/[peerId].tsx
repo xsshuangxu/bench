@@ -37,6 +37,7 @@ export default function InviteScreen() {
   );
   const [message, setMessage] = useState<string | null>(null);
   const [sentId, setSentId] = useState<string | null>(null);
+  const [sending, setSending] = useState(false);
 
   if (!peer) {
     return (
@@ -128,15 +129,18 @@ export default function InviteScreen() {
 
       {!sentId ? (
         <Button
-          label="Invite for 10 minutes"
-          onPress={() => {
-            const result = sendInvite(peer, selected);
+          label={sending ? 'Sending…' : 'Invite for 10 minutes'}
+          disabled={sending}
+          onPress={async () => {
+            setSending(true);
+            const result = await sendInvite(peer, selected);
+            setSending(false);
             if (!result.ok) {
               setMessage(result.reason ?? 'Could not send');
               return;
             }
             setSentId(result.connectionId ?? null);
-            setMessage('Invite sent.');
+            setMessage('Invite sent. They accept on their phone.');
           }}
         />
       ) : (

@@ -1,12 +1,12 @@
 # App Store launch — GoodTen
 
-**Status:** Lightest safe 1.0 = honest early demo. Venues + Apple are live. Invite/meet stays a **single-phone walkthrough**.  
+**Status:** Lightest safe 1.0 = honest early demo. Venues + Apple are live. Two-phone invite/accept is `0013` + this client.  
 **ASC:** https://appstoreconnect.apple.com/apps/6812895347  
-**Submit binary:** `0.1.0 (10)` after `0011_delete_own_account.sql`  
+**Submit binary:** `0.1.0 (10)` after `0011_delete_own_account.sql`; OTA the invite JS after `0013`.  
 **Do not reuse MisD Codemagic / MisD store assets.**
 
-Do **not** wait on: nationwide street locators, NM/NC/OH outdoor holes, Android, server invites, push.  
-**Do wait before ads:** indoor play density in the metro you will spend on. A first-open miss at an independent indoor room is permanent churn — see `docs/DECISIONS.md` (2026-09-27). Store 1.0 can still ship as an honest demo.
+Do **not** wait on: nationwide street locators, NM/NC/OH outdoor holes, Android, push.  
+**Do wait before ads:** indoor play density in the metro you will spend on. A first-open miss at an independent indoor room is permanent churn — see `docs/DECISIONS.md` (2026-09-27). Store 1.0 can still ship; claim two-phone invites only after you have stood at a pad with two TestFlight phones.
 
 North-star loop and the no-rewrite adapter: `docs/MATCHING-LOOP.md`.
 
@@ -20,10 +20,10 @@ North-star loop and the no-rewrite adapter: `docs/MATCHING-LOOP.md`.
 | GPS / maps | Foreground **When In Use**. Apple Maps pins = listed pads only. No peer pins. No pin-drop inventory. |
 | Presence | `open_here_presence` after I’m here. Two phones at the same pad can see each other. |
 | Nearby adults | **Live rows only** when Supabase is configured. Empty stays empty. No fake demo parents. |
-| Invite → Meet | Still **on this phone**. Demo login + a few named hubs can walk the 10-minute flow. Auto-accept is local. Not a two-person product yet. |
+| Invite → Meet | Live `send_invite` / `accept_invite` after `0013`. Demo login without Supabase still auto-accepts on this phone. |
 | Account | Sign in with Apple or demo login. **Me → Delete account** removes the server user + local session. |
 
-**For App Review / marketing:** Do **not** claim automatic GPS check-in, live two-sided invites, or “all 50 states complete.”
+**For App Review / marketing:** Do **not** claim automatic GPS check-in or “all 50 states complete.” Claim two-phone invites only after a TestFlight pair at the same pad has accepted.
 
 ---
 

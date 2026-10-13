@@ -21,12 +21,12 @@ function statusTone(status: ConnectionStatus) {
   }
 }
 
-function statusLabel(status: ConnectionStatus) {
+function statusLabel(status: ConnectionStatus, inbound?: boolean) {
   switch (status) {
     case 'accepted':
       return 'Ready to meet';
     case 'pending':
-      return 'Invite pending';
+      return inbound ? 'They invited you' : 'Invite pending';
     case 'completed':
       return 'Completed';
     case 'declined':
@@ -37,7 +37,7 @@ function statusLabel(status: ConnectionStatus) {
 }
 
 export default function ConnectionsScreen() {
-  const { connections, contacts, startMeet } = useApp();
+  const { connections, contacts, acceptInvite, startMeet } = useApp();
 
   return (
     <Screen scroll>
@@ -65,7 +65,7 @@ export default function ConnectionsScreen() {
                 <Text style={styles.name}>
                   {c.status === 'pending' ? c.peerHandle : c.peerFirstName}
                 </Text>
-                <StatusBadge label={statusLabel(c.status)} tone={statusTone(c.status)} />
+                <StatusBadge label={statusLabel(c.status, c.inbound)} tone={statusTone(c.status)} />
               </View>
               <Text style={styles.meta}>
                 {c.venueName}
@@ -85,11 +85,19 @@ export default function ConnectionsScreen() {
                     .join(' · ')}
                 </Text>
               ) : null}
+              {c.status === 'pending' && c.inbound ? (
+                <Pressable style={styles.cta} onPress={() => void acceptInvite(c.id)}>
+                  <Text style={styles.ctaText}>Accept</Text>
+                </Pressable>
+              ) : null}
+              {c.status === 'pending' && !c.inbound ? (
+                <Text style={styles.done}>Waiting for them to accept on their phone</Text>
+              ) : null}
               {c.status === 'accepted' ? (
                 <Pressable
                   style={styles.cta}
-                  onPress={() => {
-                    const session = startMeet(c.id);
+                  onPress={async () => {
+                    const session = await startMeet(c.id);
                     if (session) router.push(`/meet/${c.id}`);
                   }}>
                   <Text style={styles.ctaText}>Start meet</Text>

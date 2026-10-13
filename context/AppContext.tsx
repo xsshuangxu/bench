@@ -9,6 +9,15 @@ import {
   remainingInvites,
   type EntitlementUsage,
 } from '@/lib/entitlements';
+import { isLocalDemoId, mergeLiveConnections, mergeLiveContacts } from '@/lib/inviteMap';
+import {
+  loadMyContacts,
+  loadMyInvites,
+  requestKeepInTouch,
+  sendLiveInvite,
+  acceptLiveInvite,
+  startLiveMeet,
+} from '@/lib/invites';
 import { matchingService } from '@/lib/matching';
 import { adultsVisibleHere, findInvitePeer } from '@/lib/presenceHonesty';
 import { endPresence, loadLiveAdults, publishPresence } from '@/lib/presence';
@@ -81,9 +90,9 @@ type AppContextValue = AppState & {
   sendInvite: (
     peer: AdultProfile,
     signals: TopicSignal[],
-  ) => { ok: boolean; reason?: string; connectionId?: string };
-  acceptInvite: (connectionId: string) => void;
-  startMeet: (connectionId: string) => MeetSession | null;
+  ) => Promise<{ ok: boolean; reason?: string; connectionId?: string }>;
+  acceptInvite: (connectionId: string) => Promise<void>;
+  startMeet: (connectionId: string) => Promise<MeetSession | null>;
   submitFeedback: (sessionId: string, result: FeedbackResult) => void;
   blockPeer: (peerId: string) => void;
   reportPeer: (peerId: string, reason: string) => void;
@@ -224,6 +233,35 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       clearInterval(id);
     };
   }, [state.hereOpen, state.activeVenueId, livePresence]);
+
+  useEffect(() => {
+    if (!ready || !state.signedIn || !isSupabaseConfigured()) return;
+    let cancelled = false;
+    const tick = async () => {
+      const [invites, liveContacts] = await Promise.all([
+        loadMyInvites(),
+        loadMyContacts(),
+      ]);
+      if (cancelled) return;
+      setState((s) => ({
+        ...s,
+        connections: invites
+          ? mergeLiveConnections(s.connections, invites)
+          : s.connections,
+        contacts: liveContacts
+          ? mergeLiveContacts(s.contacts, liveContacts)
+          : s.contacts,
+      }));
+    };
+    void tick();
+    const id = setInterval(() => {
+      void tick();
+    }, 15_000);
+    return () => {
+      cancelled = true;
+      clearInterval(id);
+    };
+  }, [ready, state.signedIn]);
 
   const setOnboardingStep = useCallback((step: OnboardingStep) => {
     setState((s) => ({ ...s, onboardingStep: step }));
@@ -401,7 +439,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   }, [state.activeVenueId]);
 
   const sendInvite = useCallback(
-    (peer: AdultProfile, signals: TopicSignal[]) => {
+    async (peer: AdultProfile, signals: TopicSignal[]) => {
       if (state.blockedPeerIds.includes(peer.id)) {
         return { ok: false, reason: 'You blocked this person.' };
       }
@@ -422,10 +460,45 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         return { ok: false, reason: 'Free invite limit reached for today.' };
       }
       const venue = venues.find((v) => v.id === peer.venueId);
+      const venueName = venue?.name ?? 'Park';
+
+      if (isSupabaseConfigured()) {
+        const live = await sendLiveInvite({
+          toUserId: peer.id,
+          venuePublicId: peer.venueId,
+          signals: selected,
+        });
+        if (!live.ok) return live;
+        const connection: Connection = {
+          id: live.id,
+          peerId: peer.id,
+          peerHandle: peer.handle,
+          peerFirstName: '',
+          venuePublicId: peer.venueId,
+          venueName,
+          status: 'pending',
+          topic: selected.map((s) => s.label).join(' · '),
+          signals: selected,
+          createdAt: new Date().toISOString(),
+          inbound: false,
+        };
+        setState((s) => ({
+          ...s,
+          connections: [connection, ...s.connections.filter((c) => c.id !== connection.id)],
+          usage: { ...s.usage, invitesUsed: s.usage.invitesUsed + 1 },
+          signalNotice: `${peer.handle} 会看到你点的：${selected.map(formatTopicSignal).join('、')}`,
+        }));
+        analyticsService.track('invitation_sent', {
+          peerId: peer.id,
+          signalCount: selected.length,
+        });
+        return { ok: true, connectionId: connection.id };
+      }
+
       const { connection, demoAutoAcceptMs } = matchingService.draftInvite({
         peer,
         signals: selected,
-        venueName: venue?.name ?? 'Park',
+        venueName,
       });
       setState((s) => ({
         ...s,
@@ -453,34 +526,48 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     [state.blockedPeerIds, state.sessionTopics.length, state.topicSignalsByPeer, state.usage, venues],
   );
 
-  const acceptInvite = useCallback((connectionId: string) => {
+  const acceptInvite = useCallback(async (connectionId: string) => {
+    if (isSupabaseConfigured() && !isLocalDemoId(connectionId)) {
+      const ok = await acceptLiveInvite(connectionId);
+      if (!ok) return;
+    }
     setState((s) => ({
       ...s,
       connections: s.connections.map((c) =>
         c.id === connectionId ? { ...c, status: 'accepted' } : c,
       ),
     }));
+    analyticsService.track('invitation_accepted', { connectionId });
   }, []);
 
   const startMeet = useCallback(
-    (connectionId: string) => {
+    async (connectionId: string) => {
       const connection = state.connections.find((c) => c.id === connectionId);
       if (!connection) return null;
       const peer = findInvitePeer(connection.peerId, liveAdults);
       const session = matchingService.draftMeet({ connection, peer });
       if (!session) return null;
+      let next = session;
+      if (isSupabaseConfigured() && !isLocalDemoId(connectionId)) {
+        const mid = await startLiveMeet(connectionId);
+        if (mid) next = { ...session, id: mid };
+      }
       setState((s) => ({
         ...s,
-        meetSession: session,
+        meetSession: next,
         usage: { ...s.usage, activeMeets: 1 },
       }));
       analyticsService.track('meet_confirmed', { connectionId });
-      return session;
+      return next;
     },
     [state.connections, liveAdults],
   );
 
   const submitFeedback = useCallback((sessionId: string, result: FeedbackResult) => {
+    const liveMeet = isSupabaseConfigured() && !isLocalDemoId(sessionId);
+    if (liveMeet && result.wantKeepInTouch) {
+      void requestKeepInTouch(sessionId);
+    }
     setState((s) => {
       const session = s.meetSession?.id === sessionId ? s.meetSession : null;
       const connection = session
@@ -488,14 +575,14 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         : null;
 
       const contacts =
-        session && connection
-          ? matchingService.applyKeepInTouch({
+        liveMeet || !session || !connection
+          ? s.contacts
+          : matchingService.applyKeepInTouch({
               session,
               connection,
               result,
               existing: s.contacts,
-            }).contacts
-          : s.contacts;
+            }).contacts;
 
       return {
         ...s,

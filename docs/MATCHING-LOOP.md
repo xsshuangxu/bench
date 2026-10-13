@@ -4,27 +4,30 @@
 
 Everything else (maps, OSM, Apple, delete account, Android) exists to serve this loop. Do not grow a second product around it.
 
-## Launch vs later (no rewrite)
+## Live vs walkthrough (no rewrite)
 
-| Step | Launch (allowed mock) | Next real adapter | Keep / do not rebuild |
-|------|------------------------|-------------------|------------------------|
-| Same venue | Live `nearby_venues` + I’m here | Same RPCs | Here screen |
-| See who’s open | Live `adults_at_venue` (or honest empty) | Same | Here people list |
-| Tip topics + invite | `LocalMatchingService.draftInvite` (this phone auto-accepts) | `send_invite` RPC | Invite screen |
-| Other person accepts | Simulated | Their phone: `accept_invite` | Connections |
-| 10-minute meet | Local session | `start_meet` | Meet / feedback screens |
-| Keep in touch | One tap writes a local contact | `request_keep_in_touch` only if **both** yes | Feedback copy |
-| Charge | Flag off; do not count auto-accepts | Count **completed mutual invites** then membership | `EntitlementService` |
+| Step | When Supabase is on (TestFlight / IPA) | No-env walkthrough | Keep / do not rebuild |
+|------|----------------------------------------|--------------------|------------------------|
+| Same venue | Live `nearby_venues` + I’m here | Same screens | Here screen |
+| See who’s open | Live `adults_at_venue` (or honest empty) | Mock hub adults | Here people list |
+| Tip topics + invite | `send_invite` — stays pending | `LocalMatchingService` auto-accepts | Invite screen |
+| Other person accepts | Their phone: Connections → **Accept** (`accept_invite`) | Simulated on this phone | Connections |
+| 10-minute meet | `start_meet` | Local session | Meet / feedback screens |
+| Keep in touch | `request_keep_in_touch` only if **both** yes; `my_contacts` | One tap writes a local contact | Feedback copy |
+| Charge | Flag off | Do not count auto-accepts | `EntitlementService` |
 
-Screens stay. Swap the adapter. Tables for the real path are already in `supabase/migrations/0001_init.sql`. RPC names are locked in `src/services/matching.ts` → `MATCHING_RPC`.
+Screens stay. `AppContext` calls `lib/invites.ts`. Tables are in `supabase/migrations/0001_init.sql`. Functions are in `0013_live_invites.sql`. RPC names are locked in `src/services/matching.ts` → `MATCHING_RPC`.
+
+No push yet. Each phone polls `my_invites` / `my_contacts` every 15 seconds while signed in.
 
 ## Do not
 
+- Auto-accept on the sender’s phone when Supabase is on
 - Count local auto-accepts toward a “20 free invites” quota
 - Put payments, feeds, or titles on the Here card
-- Rebuild Invite / Meet when the server lands
+- Rebuild Invite / Meet when swapping adapters
 - Ship fake nearby adults when Supabase is on (that is a different product)
 
 ## Commerce (later, after the loop is real)
 
-`FREE_LIMITS` / `COMMERCE_PLAN.freeMutualInvitesBeforeMembership` (default **20**) is the named slot. Enforce only after `send_invite` / `accept_invite` are live. Until then `demo_unlimited_entitlements_enabled` stays on.
+`FREE_LIMITS` / `COMMERCE_PLAN.freeMutualInvitesBeforeMembership` (default **20**) is the named slot. Count **completed mutual invites** only. Until then `demo_unlimited_entitlements_enabled` stays on.

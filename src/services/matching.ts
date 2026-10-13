@@ -12,11 +12,12 @@ import type {
  * North-star loop (do not invent a second product around this):
  * same venue → topic overlap → invite → accept → 10-minute meet → mutual keep-in-touch.
  *
- * Launch may use LocalMatchingService. The next adapter must keep these
- * method names and payloads so Here / Invite / Meet / Feedback do not get rewritten.
+ * Screens stay. When Supabase is on, AppContext calls these RPCs
+ * (`lib/invites.ts`). LocalMatchingService is only the no-env walkthrough.
  *
- * Planned RPCs (tables already in `0001_init.sql`):
- *   send_invite, accept_invite, decline_invite, start_meet, request_keep_in_touch
+ * RPCs (tables in `0001_init.sql`, functions in `0013_live_invites.sql`):
+ *   send_invite, accept_invite, decline_invite, start_meet,
+ *   request_keep_in_touch, my_invites, my_contacts
  */
 export const MATCHING_RPC = {
   sendInvite: 'send_invite',
@@ -24,6 +25,8 @@ export const MATCHING_RPC = {
   declineInvite: 'decline_invite',
   startMeet: 'start_meet',
   requestKeepInTouch: 'request_keep_in_touch',
+  myInvites: 'my_invites',
+  myContacts: 'my_contacts',
 } as const;
 
 export type DraftInviteInput = {
