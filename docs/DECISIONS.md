@@ -270,3 +270,7 @@ Here in a non-LA city showed three cards all titled Playground + state. The US f
 The remaining product gap was not venue inventory. Two phones at the same pad already see each other via `adults_at_venue`. Invite was still `LocalMatchingService` auto-accept on the sender’s phone.
 
 `0013_live_invites.sql` + `lib/invites.ts` send/accept/start/keep-in-touch with the locked `MATCHING_RPC` names. Screens stay. Poll `my_invites` / `my_contacts` every 15s. No push. Auto-accept only when Supabase is off. Paste SQL, then OTA or a new TestFlight. Doc: `docs/MATCHING-LOOP.md`.
+
+## 2026-10-19 — Submit kit after two-phone
+
+SQL + preview OTA + build 10 are done. The remaining human work is one Accept on two TestFlight phones, 6.7" screenshots of that loop, then Connect paste. All listing / review / age-rating blocks live in `docs/SUBMIT.md`. Do not tell Review that demo login still auto-accepts — the store IPA has Supabase on. Ads still wait on indoor density.

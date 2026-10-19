@@ -15,12 +15,12 @@ Do **not** reuse a MisD domain. Do **not** point this hostname at the Expo / Ver
 | Support URL | https://goodten.app/support | Live + pasted |
 | Homepage | https://goodten.app/ | Live |
 
-`.app` is HTTPS-only. Later site edits: push to the Pages production branch (or change Pages to `main` after merge).
+`.app` is HTTPS-only.
 
-## Still you
+## Still you (also in `docs/SUBMIT.md` §1)
 
-1. Cloudflare → **goodten.app** → **Email** → **Email Routing**: `hello@goodten.app` → your Gmail. Support page already lists that address.  
-2. After launch PRs merge, set the Pages production branch to `main` so deploys follow the default branch.
+1. Cloudflare → **goodten.app** → **Email** → **Email Routing**: `hello@goodten.app` → your inbox.  
+2. Pages project **goodten** → production branch **`main`**.
 
 ## Not this domain
 
