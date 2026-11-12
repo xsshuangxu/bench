@@ -135,7 +135,12 @@ export async function loadNearbyVenues(
 
 /** Client search: 2–80 chars, no LIKE wildcards. Server repeats the same gates. */
 export function sanitizeSearchQuery(raw: string): string {
-  return raw.trim().replace(/[%_]/g, '').slice(0, 80);
+  const q = raw.trim().replace(/[%_]/g, '').slice(0, 80);
+  const lower = q.toLowerCase();
+  if (lower === 'san francisco' || lower === 'san fran' || q === '旧金山' || q === '三藩市' || q === '三藩') {
+    return 'san francisco';
+  }
+  return q;
 }
 
 /**

@@ -11,4 +11,10 @@ describe('sanitizeSearchQuery', () => {
   it('caps length so a paste cannot become a dump', () => {
     assert.equal(sanitizeSearchQuery('x'.repeat(200)).length, 80);
   });
+
+  it('maps San Francisco city aliases so Here search is not empty', () => {
+    assert.equal(sanitizeSearchQuery('旧金山'), 'san francisco');
+    assert.equal(sanitizeSearchQuery('三藩市'), 'san francisco');
+    assert.equal(sanitizeSearchQuery('San Fran'), 'san francisco');
+  });
 });

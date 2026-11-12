@@ -519,7 +519,7 @@ export default function HereScreen() {
       <TextInput
         value={query}
         onChangeText={setQuery}
-        placeholder="Search nearby parks"
+        placeholder="Park name, not the city"
         placeholderTextColor={palette.inkMuted}
         style={styles.search}
         autoCorrect={false}
