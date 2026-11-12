@@ -25,7 +25,7 @@ Adding tens of thousands of rows grows the table. Each open of Here still return
 - Skip private / no access, McDonald’s PlayPlace, `indoor=yes` (indoor / trampoline is a **second** layer — see `us_indoor_operator.sql`)
 - Official / park OSM names stay; street-like OSM names become `Playground · {street}`
 - Unnamed tot-lots stay listed as `Playground` (or `Playground · {addr:street}` when OSM already has the street). They are **not** dropped.
-- Area label is `addr:city` + state when tagged; otherwise the state abbreviation
+- Area label is `addr:city` + state when tagged; otherwise the state abbreviation. San Francisco tot-lots were mostly `CA`, so searching the city name looked empty — `0014_sf_labels_search.sql` relabels the city bbox and maps 「旧金山」 to `san francisco`.
 
 ## What you run
 
