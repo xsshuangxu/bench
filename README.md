@@ -4,6 +4,8 @@ Eason 用的 AliExpress 美国 marketplace 招商跟进工具：商家直招 + �
 
 目标平台：微信小程序。P0 数据层默认用本地 Storage（开箱即用）；集合结构与云开发一致，开通云开发后可迁云库。
 
+**代码位置**：GitHub 分支 [`cursor/zhaoshang-mp-66e9`](https://github.com/xsshuangxu/bench/tree/cursor/zhaoshang-mp-66e9)（独立 orphan 分支，不含 Bench 主项目代码；可在该页 Code → Download ZIP。若要独立仓库，新建空仓后把本分支推过去即可。）
+
 ## 怎么打开
 
 1. 安装 [微信开发者工具](https://developers.weixin.qq.com/miniprogram/dev/devtools/download.html)
