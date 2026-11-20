@@ -1,0 +1,71 @@
+<view class="container">
+  <view class="search-box">
+    <input
+      class="input"
+      placeholder="搜索公司名或品牌"
+      value="{{keyword}}"
+      confirm-type="search"
+      bindinput="onSearch"
+    />
+  </view>
+
+  <scroll-view scroll-x class="filter-scroll">
+    <view class="chip-row nowrap">
+      <view
+        class="chip {{channel === '' ? 'active' : ''}}"
+        data-channel=""
+        bindtap="onChannel"
+      >全部渠道</view>
+      <view
+        class="chip {{channel === '直招' ? 'active' : ''}}"
+        data-channel="直招"
+        bindtap="onChannel"
+      >直招</view>
+      <view
+        class="chip {{channel === '服务商' ? 'active' : ''}}"
+        data-channel="服务商"
+        bindtap="onChannel"
+      >服务商</view>
+    </view>
+  </scroll-view>
+
+  <scroll-view scroll-x class="filter-scroll">
+    <view class="chip-row nowrap">
+      <view
+        class="chip {{status === '' ? 'active' : ''}}"
+        data-status=""
+        bindtap="onStatus"
+      >全部状态</view>
+      <view
+        class="chip {{status === item ? 'active' : ''}}"
+        wx:for="{{statuses}}"
+        wx:key="*this"
+        data-status="{{item}}"
+        bindtap="onStatus"
+      >{{item}}</view>
+    </view>
+  </scroll-view>
+
+  <view class="section">
+    <block wx:if="{{list.length}}">
+      <view
+        class="card merchant-card"
+        wx:for="{{list}}"
+        wx:key="_id"
+        data-id="{{item._id}}"
+        bindtap="goDetail"
+      >
+        <view class="row">
+          <view class="brand">{{item.brand || item.company}}</view>
+          <view class="tag">{{item.status}}</view>
+        </view>
+        <view class="muted">{{item.company}} · {{item.region}} · {{item.category}}</view>
+        <view class="muted">{{item.channel}} · {{item.source}}</view>
+      </view>
+    </block>
+    <view wx:else class="empty">没有匹配的商家</view>
+  </view>
+
+  <view class="fab" bindtap="goAdd">＋ 新增商家</view>
+  <view class="safe-bottom" style="height:120rpx"></view>
+</view>

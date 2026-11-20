@@ -1,0 +1,25 @@
+<view class="container">
+  <view class="form-item">
+    <text class="label">名称 *</text>
+    <input class="input" value="{{form.name}}" bindinput="onName" />
+  </view>
+  <view class="form-item">
+    <text class="label">语言</text>
+    <view class="chip-row">
+      <view class="chip {{form.lang === '中文' ? 'active' : ''}}" data-lang="中文" bindtap="onLang">中文</view>
+      <view class="chip {{form.lang === '英文' ? 'active' : ''}}" data-lang="英文" bindtap="onLang">英文</view>
+    </view>
+  </view>
+  <view class="form-item">
+    <text class="label">用途</text>
+    <picker mode="selector" range="{{purposes}}" value="{{purposeIndex}}" bindchange="onPurpose">
+      <view class="picker-value">{{form.purpose}}</view>
+    </picker>
+  </view>
+  <view class="form-item">
+    <text class="label">正文 *（可用 {{contact}} {{brand}} 占位）</text>
+    <textarea class="textarea tall" value="{{form.content}}" bindinput="onContent" />
+  </view>
+  <button class="btn-primary btn-block" bindtap="onSave">保存</button>
+  <button class="btn-ghost btn-block" style="margin-top:16rpx;color:#B42318;border-color:#B42318" wx:if="{{id}}" bindtap="onDelete">删除模板</button>
+</view>

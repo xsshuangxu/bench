@@ -1,0 +1,62 @@
+<view class="container">
+  <view class="form-item">
+    <text class="label">公司名 *</text>
+    <input class="input" value="{{form.company}}" data-field="company" bindinput="onInput" />
+  </view>
+  <view class="form-item">
+    <text class="label">品牌 *</text>
+    <input class="input" value="{{form.brand}}" data-field="brand" bindinput="onInput" />
+  </view>
+  <view class="form-item">
+    <text class="label">品类</text>
+    <input class="input" value="{{form.category}}" data-field="category" bindinput="onInput" />
+  </view>
+  <view class="form-item">
+    <text class="label">地区</text>
+    <picker mode="selector" range="{{regions}}" value="{{regionIndex}}" bindchange="onRegion">
+      <view class="picker-value">{{form.region || '请选择'}}</view>
+    </picker>
+  </view>
+  <view class="form-item">
+    <text class="label">联系人</text>
+    <input class="input" value="{{form.contact}}" data-field="contact" bindinput="onInput" />
+  </view>
+  <view class="form-item">
+    <text class="label">邮箱</text>
+    <input class="input" value="{{form.email}}" data-field="email" bindinput="onInput" />
+  </view>
+  <view class="form-item">
+    <text class="label">电话</text>
+    <input class="input" value="{{form.phone}}" data-field="phone" bindinput="onInput" />
+  </view>
+  <view class="form-item">
+    <text class="label">来源</text>
+    <picker mode="selector" range="{{sources}}" value="{{sourceIndex}}" bindchange="onSource">
+      <view class="picker-value">{{form.source || '请选择'}}</view>
+    </picker>
+  </view>
+  <view class="form-item">
+    <text class="label">渠道</text>
+    <view class="chip-row">
+      <view class="chip {{form.channel === '直招' ? 'active' : ''}}" data-channel="直招" bindtap="onChannel">直招</view>
+      <view class="chip {{form.channel === '服务商' ? 'active' : ''}}" data-channel="服务商" bindtap="onChannel">服务商</view>
+    </view>
+  </view>
+  <view class="form-item" wx:if="{{form.channel === '服务商'}}">
+    <text class="label">归属服务商</text>
+    <picker mode="selector" range="{{partnerNames}}" value="{{partnerIndex}}" bindchange="onPartner">
+      <view class="picker-value">{{partnerNames[partnerIndex] || '请选择'}}</view>
+    </picker>
+  </view>
+  <view class="form-item">
+    <text class="label">状态</text>
+    <picker mode="selector" range="{{statuses}}" value="{{statusIndex}}" bindchange="onStatus">
+      <view class="picker-value">{{form.status}}</view>
+    </picker>
+  </view>
+  <view class="form-item">
+    <text class="label">备注</text>
+    <textarea class="textarea" value="{{form.remark}}" data-field="remark" bindinput="onInput" />
+  </view>
+  <button class="btn-primary btn-block" bindtap="onSave">保存</button>
+</view>

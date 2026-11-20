@@ -1,0 +1,46 @@
+<view class="container" wx:if="{{merchant}}">
+  <view class="card">
+    <view class="row">
+      <view class="title">{{merchant.brand || merchant.company}}</view>
+      <view class="tag">{{merchant.status}}</view>
+    </view>
+    <view class="muted">{{merchant.company}}</view>
+    <view class="info-grid">
+      <view class="info-item"><text class="label">品类</text><text>{{merchant.category || '-'}}</text></view>
+      <view class="info-item"><text class="label">地区</text><text>{{merchant.region || '-'}}</text></view>
+      <view class="info-item"><text class="label">联系人</text><text>{{merchant.contact || '-'}}</text></view>
+      <view class="info-item"><text class="label">邮箱</text><text>{{merchant.email || '-'}}</text></view>
+      <view class="info-item"><text class="label">电话</text><text>{{merchant.phone || '-'}}</text></view>
+      <view class="info-item"><text class="label">来源</text><text>{{merchant.source || '-'}}</text></view>
+      <view class="info-item"><text class="label">渠道</text><text>{{merchant.channel || '-'}}</text></view>
+      <view class="info-item" wx:if="{{partnerName}}"><text class="label">服务商</text><text>{{partnerName}}</text></view>
+      <view class="info-item" wx:if="{{merchant.openDate}}"><text class="label">开店日期</text><text>{{merchant.openDate}}</text></view>
+    </view>
+    <view class="remark" wx:if="{{merchant.remark}}">备注：{{merchant.remark}}</view>
+    <view class="action-row">
+      <button class="btn-ghost" bindtap="goEdit">编辑档案</button>
+      <button class="btn-ghost" bindtap="onChangeStatus">改状态</button>
+      <button class="btn-ghost" bindtap="onLinkPartner">关联服务商</button>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="row" style="margin-bottom:16rpx">
+      <view class="section-title" style="margin:0">跟进记录</view>
+      <button class="btn-primary" size="mini" bindtap="goFollow">记一次跟进</button>
+    </view>
+    <block wx:if="{{follows.length}}">
+      <view class="card" wx:for="{{follows}}" wx:key="_id">
+        <view class="row">
+          <view class="muted">{{item.date}} · {{item.method}}</view>
+          <view class="muted" wx:if="{{item.nextFollowDate}}">下次 {{item.nextFollowDate}}</view>
+        </view>
+        <view class="follow-content">{{item.content}}</view>
+        <view wx:if="{{item.issueTags.length}}">
+          <text class="tag" wx:for="{{item.issueTags}}" wx:for-item="tag" wx:key="*this">{{tag}}</text>
+        </view>
+      </view>
+    </block>
+    <view wx:else class="card empty">暂无跟进记录</view>
+  </view>
+</view>

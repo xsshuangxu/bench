@@ -1,0 +1,45 @@
+.title {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.info-grid {
+  margin-top: 20rpx;
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.info-item {
+  width: 50%;
+  margin-bottom: 16rpx;
+  box-sizing: border-box;
+  padding-right: 12rpx;
+}
+
+.info-item .label {
+  display: block;
+}
+
+.remark {
+  margin-top: 8rpx;
+  padding-top: 16rpx;
+  border-top: 1rpx solid var(--color-border);
+  color: var(--color-muted);
+  font-size: 26rpx;
+}
+
+.action-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+  margin-top: 20rpx;
+}
+
+.action-row button {
+  margin: 0;
+}
+
+.follow-content {
+  margin: 10rpx 0;
+}

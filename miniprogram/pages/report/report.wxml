@@ -1,0 +1,20 @@
+<view class="container">
+  <view class="card tip">
+    <view>点「生成今日日报」自动拼出文本，可手动改字，再复制到群里。</view>
+  </view>
+
+  <button class="btn-primary btn-block" bindtap="onGenerate">生成今日日报</button>
+
+  <view class="form-item" style="margin-top:24rpx">
+    <text class="label">日报正文（可编辑）</text>
+    <textarea
+      class="textarea report-area"
+      value="{{text}}"
+      bindinput="onEdit"
+      maxlength="-1"
+    />
+  </view>
+
+  <button class="btn-primary btn-block" bindtap="onCopy" disabled="{{!text}}">复制</button>
+  <view class="muted" style="margin-top:12rpx;text-align:center">复制后粘贴到微信，编号与换行会保留</view>
+</view>

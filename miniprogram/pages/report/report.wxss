@@ -1,0 +1,13 @@
+.tip {
+  background: #E8F2ED;
+  border-color: #C5DDD2;
+  margin-bottom: 20rpx;
+  font-size: 26rpx;
+}
+
+.report-area {
+  min-height: 480rpx;
+  white-space: pre-wrap;
+  line-height: 1.7;
+  font-size: 26rpx;
+}

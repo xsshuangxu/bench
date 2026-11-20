@@ -1,0 +1,21 @@
+.search-box {
+  margin-bottom: 16rpx;
+}
+
+.filter-scroll {
+  white-space: nowrap;
+  margin-bottom: 12rpx;
+}
+
+.nowrap {
+  flex-wrap: nowrap;
+}
+
+.brand {
+  font-size: 30rpx;
+  font-weight: 600;
+}
+
+.merchant-card:active {
+  opacity: 0.9;
+}

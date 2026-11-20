@@ -1,0 +1,125 @@
+<view class="container" wx:if="{{partner}}">
+  <view class="card">
+    <view class="row">
+      <view class="title">{{partner.name}}</view>
+      <view class="tag">{{partner.status}}</view>
+    </view>
+    <view class="muted">{{partner.region}} · {{partner.contact || '-'}}</view>
+    <view class="stats-row">
+      <view class="stat"><view class="n">{{stats.total}}</view><view class="muted">带来商家</view></view>
+      <view class="stat"><view class="n">{{stats.opened}}</view><view class="muted">已开店</view></view>
+      <view class="stat"><view class="n">{{stats.rate}}%</view><view class="muted">开店率</view></view>
+    </view>
+
+    <view class="link-box" wx:if="{{partner.exclusiveLink}}">
+      <view class="label">专属定向招商链接（与 Eason 个人链接分开）</view>
+      <view class="link-text">{{partner.exclusiveLink}}</view>
+      <view class="action-row">
+        <button class="btn-primary" size="mini" bindtap="copyLink">一键复制</button>
+        <button class="btn-ghost" size="mini" bindtap="showQr">生成二维码</button>
+      </view>
+    </view>
+    <view class="action-row" style="margin-top:16rpx">
+      <button class="btn-ghost" bindtap="goEdit">编辑档案</button>
+    </view>
+  </view>
+
+  <!-- 二维码弹层 -->
+  <view class="qr-mask" wx:if="{{showQr}}" bindtap="hideQr">
+    <view class="qr-panel" catchtap="noop">
+      <view class="section-title">专属链接二维码</view>
+      <image class="qr-img" src="{{qrUrl}}" mode="aspectFit" show-menu-by-longpress />
+      <view class="muted">长按可保存；或直接复制链接分享</view>
+      <button class="btn-primary btn-block" bindtap="hideQr">关闭</button>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="row" style="margin-bottom:16rpx">
+      <view class="section-title" style="margin:0">名下商家</view>
+      <button class="btn-ghost" size="mini" bindtap="onAssociate">手动关联</button>
+    </view>
+    <block wx:if="{{merchants.length}}">
+      <view
+        class="card"
+        wx:for="{{merchants}}"
+        wx:key="_id"
+        data-id="{{item._id}}"
+        bindtap="goMerchant"
+      >
+        <view class="row">
+          <view>{{item.brand || item.company}}</view>
+          <view class="tag">{{item.status}}</view>
+        </view>
+      </view>
+    </block>
+    <view wx:else class="card empty">暂无名下商家</view>
+  </view>
+
+  <view class="section">
+    <view class="row" style="margin-bottom:16rpx">
+      <view class="section-title" style="margin:0">协同记录</view>
+      <button class="btn-primary" size="mini" bindtap="goCollab">记协同</button>
+    </view>
+    <block wx:if="{{collabs.length}}">
+      <view class="card" wx:for="{{collabs}}" wx:key="_id">
+        <view class="muted">{{item.date}} · {{item.type}}</view>
+        <view>{{item.content}}</view>
+      </view>
+    </block>
+    <view wx:else class="card empty">暂无协同记录</view>
+  </view>
+
+  <view class="section">
+    <view class="row" style="margin-bottom:16rpx">
+      <view class="section-title" style="margin:0">招商会</view>
+      <button class="btn-primary" size="mini" bindtap="goEvent">记招商会</button>
+    </view>
+    <block wx:if="{{events.length}}">
+      <view
+        class="card"
+        wx:for="{{events}}"
+        wx:key="_id"
+        data-id="{{item._id}}"
+        bindtap="editEvent"
+      >
+        <view class="row">
+          <view>{{item.location}} · {{item.scale}} 人</view>
+          <view class="tag">{{item.status}}</view>
+        </view>
+        <view class="muted">{{item.date}} · 会后商家 {{item.merchantCount || 0}}</view>
+      </view>
+    </block>
+    <view wx:else class="card empty">暂无招商会</view>
+  </view>
+
+  <view class="section">
+    <view class="row" style="margin-bottom:16rpx">
+      <view class="section-title" style="margin:0">激励跟踪（90天 GMV）</view>
+      <button class="btn-ghost" size="mini" bindtap="goIncentive">录入 GMV</button>
+    </view>
+    <block wx:if="{{incentives.length}}">
+      <view class="card" wx:for="{{incentives}}" wx:key="_id">
+        <view class="row">
+          <view>{{item.merchantName}}</view>
+          <view class="tag {{item.incentiveStatus === '未达标' ? 'tag-warn' : 'tag-ok'}}">
+            {{item.incentiveStatus}}
+          </view>
+        </view>
+        <view class="muted">开店 {{item.openDate}} · 截止 {{item.deadline90}}</view>
+        <view>GMV ${{item.gmv}} · 档位 {{item.tier}}</view>
+        <view class="muted" wx:if="{{item.daysLeft !== null}}">
+          剩余 {{item.daysLeft}} 天
+        </view>
+        <button
+          class="btn-ghost"
+          size="mini"
+          style="margin-top:12rpx"
+          data-id="{{item._id}}"
+          catchtap="editIncentive"
+        >更新 GMV</button>
+      </view>
+    </block>
+    <view wx:else class="card empty">暂无激励跟踪（开店后自动创建）</view>
+  </view>
+</view>

@@ -1,0 +1,33 @@
+<view class="container">
+  <view class="form-item">
+    <text class="label">时间</text>
+    <picker mode="date" value="{{form.date}}" bindchange="onDate">
+      <view class="picker-value">{{form.date}}</view>
+    </picker>
+  </view>
+  <view class="form-item">
+    <text class="label">地点 *</text>
+    <input class="input" value="{{form.location}}" bindinput="onLocation" placeholder="例如：洛杉矶" />
+  </view>
+  <view class="form-item">
+    <text class="label">规模（人数）</text>
+    <input class="input" type="number" value="{{form.scale}}" bindinput="onScale" />
+  </view>
+  <view class="form-item">
+    <text class="label">状态</text>
+    <view class="chip-row">
+      <view
+        class="chip {{form.status === item ? 'active' : ''}}"
+        wx:for="{{statuses}}"
+        wx:key="*this"
+        data-status="{{item}}"
+        bindtap="onStatus"
+      >{{item}}</view>
+    </view>
+  </view>
+  <view class="form-item">
+    <text class="label">会后带来商家数</text>
+    <input class="input" type="number" value="{{form.merchantCount}}" bindinput="onCount" />
+  </view>
+  <button class="btn-primary btn-block" bindtap="onSave">保存</button>
+</view>

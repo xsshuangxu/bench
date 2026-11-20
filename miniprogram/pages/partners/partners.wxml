@@ -1,0 +1,23 @@
+<view class="container">
+  <block wx:if="{{list.length}}">
+    <view
+      class="card"
+      wx:for="{{list}}"
+      wx:key="_id"
+      data-id="{{item._id}}"
+      bindtap="goDetail"
+    >
+      <view class="row">
+        <view class="name">{{item.name}}</view>
+        <view class="tag">{{item.status}}</view>
+      </view>
+      <view class="muted">{{item.region}} · {{item.contact || '未填联系人'}}</view>
+      <view class="stats">
+        带来 {{item.stats.total}} 家 · 已开店 {{item.stats.opened}} · 开店率 {{item.stats.rate}}%
+      </view>
+    </view>
+  </block>
+  <view wx:else class="empty">暂无服务商</view>
+  <view class="fab" bindtap="goAdd">＋ 新增服务商</view>
+  <view class="safe-bottom" style="height:120rpx"></view>
+</view>

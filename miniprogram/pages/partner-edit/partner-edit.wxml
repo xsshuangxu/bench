@@ -1,0 +1,37 @@
+<view class="container">
+  <view class="form-item">
+    <text class="label">服务商名称 *</text>
+    <input class="input" value="{{form.name}}" data-field="name" bindinput="onInput" />
+  </view>
+  <view class="form-item">
+    <text class="label">联系人</text>
+    <input class="input" value="{{form.contact}}" data-field="contact" bindinput="onInput" />
+  </view>
+  <view class="form-item">
+    <text class="label">地区</text>
+    <picker mode="selector" range="{{regions}}" value="{{regionIndex}}" bindchange="onRegion">
+      <view class="picker-value">{{form.region}}</view>
+    </picker>
+  </view>
+  <view class="form-item">
+    <text class="label">专属定向招商链接</text>
+    <input class="input" value="{{form.exclusiveLink}}" data-field="exclusiveLink" bindinput="onInput" placeholder="与 Eason 个人链接分开存" />
+  </view>
+  <view class="form-item">
+    <text class="label">合作状态</text>
+    <view class="chip-row">
+      <view
+        class="chip {{form.status === item ? 'active' : ''}}"
+        wx:for="{{statuses}}"
+        wx:key="*this"
+        data-status="{{item}}"
+        bindtap="onStatus"
+      >{{item}}</view>
+    </view>
+  </view>
+  <view class="card" wx:if="{{easonLink}}">
+    <view class="label">Eason 个人链接（只读对照，勿与专属链接混淆）</view>
+    <view class="muted" style="word-break:break-all">{{easonLink}}</view>
+  </view>
+  <button class="btn-primary btn-block" bindtap="onSave">保存</button>
+</view>

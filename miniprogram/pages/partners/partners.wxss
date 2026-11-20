@@ -1,0 +1,10 @@
+.name {
+  font-size: 30rpx;
+  font-weight: 600;
+}
+
+.stats {
+  margin-top: 12rpx;
+  color: var(--color-primary);
+  font-size: 26rpx;
+}

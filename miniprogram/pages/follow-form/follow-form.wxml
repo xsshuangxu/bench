@@ -1,0 +1,52 @@
+<view class="container">
+  <view class="form-item">
+    <text class="label">商家</text>
+    <view class="picker-value">{{merchantName}}</view>
+  </view>
+  <view class="form-item">
+    <text class="label">日期</text>
+    <picker mode="date" value="{{form.date}}" bindchange="onDate">
+      <view class="picker-value">{{form.date}}</view>
+    </picker>
+  </view>
+  <view class="form-item">
+    <text class="label">方式</text>
+    <view class="chip-row">
+      <view
+        class="chip {{form.method === item ? 'active' : ''}}"
+        wx:for="{{methods}}"
+        wx:key="*this"
+        data-method="{{item}}"
+        bindtap="onMethod"
+      >{{item}}</view>
+    </view>
+  </view>
+  <view class="form-item">
+    <text class="label">内容要点 *</text>
+    <textarea
+      class="textarea"
+      placeholder="例如：电话沟通，问自发货补贴"
+      value="{{form.content}}"
+      bindinput="onContent"
+    />
+  </view>
+  <view class="form-item">
+    <text class="label">下次跟进日期</text>
+    <picker mode="date" value="{{form.nextFollowDate}}" bindchange="onNext">
+      <view class="picker-value">{{form.nextFollowDate || '可选'}}</view>
+    </picker>
+  </view>
+  <view class="form-item">
+    <text class="label">问题标签</text>
+    <view class="chip-row">
+      <view
+        class="chip {{item.checked ? 'active' : ''}}"
+        wx:for="{{tags}}"
+        wx:key="name"
+        data-index="{{index}}"
+        bindtap="toggleTag"
+      >{{item.name}}</view>
+    </view>
+  </view>
+  <button class="btn-primary btn-block" bindtap="onSave">保存跟进</button>
+</view>

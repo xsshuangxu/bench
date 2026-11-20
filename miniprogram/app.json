@@ -1,0 +1,69 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/merchants/merchants",
+    "pages/merchant-detail/merchant-detail",
+    "pages/merchant-edit/merchant-edit",
+    "pages/follow-form/follow-form",
+    "pages/partners/partners",
+    "pages/partner-detail/partner-detail",
+    "pages/partner-edit/partner-edit",
+    "pages/collab-form/collab-form",
+    "pages/event-form/event-form",
+    "pages/incentive-form/incentive-form",
+    "pages/leads/leads",
+    "pages/lead-edit/lead-edit",
+    "pages/outreach/outreach",
+    "pages/template-edit/template-edit",
+    "pages/report/report",
+    "pages/settings/settings"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#0B3D2E",
+    "navigationBarTitleText": "招商跟进",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#F3F6F4",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "color": "#6B7280",
+    "selectedColor": "#0B3D2E",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "images/tab-home.png",
+        "selectedIconPath": "images/tab-home-active.png"
+      },
+      {
+        "pagePath": "pages/merchants/merchants",
+        "text": "商家",
+        "iconPath": "images/tab-merchant.png",
+        "selectedIconPath": "images/tab-merchant-active.png"
+      },
+      {
+        "pagePath": "pages/partners/partners",
+        "text": "服务商",
+        "iconPath": "images/tab-partner.png",
+        "selectedIconPath": "images/tab-partner-active.png"
+      },
+      {
+        "pagePath": "pages/report/report",
+        "text": "日报",
+        "iconPath": "images/tab-report.png",
+        "selectedIconPath": "images/tab-report-active.png"
+      },
+      {
+        "pagePath": "pages/settings/settings",
+        "text": "设置",
+        "iconPath": "images/tab-settings.png",
+        "selectedIconPath": "images/tab-settings-active.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

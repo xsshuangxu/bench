@@ -1,0 +1,25 @@
+.target-input {
+  width: 160rpx;
+  margin-right: 12rpx;
+}
+
+.unit {
+  margin-right: 20rpx;
+  color: var(--color-muted);
+}
+
+.tag-list {
+  margin-top: 8rpx;
+}
+
+.tag-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 14rpx 0;
+  border-bottom: 1rpx solid var(--color-border);
+  font-size: 26rpx;
+}
+
+.del {
+  color: var(--color-danger);
+}

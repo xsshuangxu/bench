@@ -1,0 +1,42 @@
+<view class="container">
+  <view class="section">
+    <view class="row" style="margin-bottom:16rpx">
+      <view class="section-title" style="margin:0">邮件模板库</view>
+      <button class="btn-primary" size="mini" bindtap="goAdd">新增模板</button>
+    </view>
+    <block wx:if="{{templates.length}}">
+      <view class="card" wx:for="{{templates}}" wx:key="_id">
+        <view class="row">
+          <view>
+            <view class="name">{{item.name}}</view>
+            <view class="muted">{{item.lang}} · {{item.purpose}}</view>
+          </view>
+        </view>
+        <view class="preview">{{item.content}}</view>
+        <view class="action-row">
+          <button class="btn-primary" size="mini" data-content="{{item.content}}" bindtap="onCopy">复制全文</button>
+          <button class="btn-ghost" size="mini" data-id="{{item._id}}" bindtap="goEdit">编辑</button>
+        </view>
+      </view>
+    </block>
+    <view wx:else class="card empty">暂无模板</view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">近期触达记录</view>
+    <view class="muted" style="margin-bottom:12rpx">邮件跟进会自动记一条，避免和跟进记录重复手填</view>
+    <block wx:if="{{outreaches.length}}">
+      <view class="card" wx:for="{{outreaches}}" wx:key="_id">
+        <view class="muted">{{item.date}} · {{item.targetType}} {{item.targetName}}</view>
+        <view>{{item.templateName || '邮件触达'}}</view>
+      </view>
+    </block>
+    <view wx:else class="card empty">暂无触达记录</view>
+  </view>
+
+  <view class="card tip">
+    <view class="section-title">下一步入口</view>
+    <view class="muted">线索池是 agent 的「待开发名单」——先收集、筛选，再转正式跟进。</view>
+    <button class="btn-ghost btn-block" style="margin-top:16rpx" bindtap="goLeads">去线索池</button>
+  </view>
+</view>

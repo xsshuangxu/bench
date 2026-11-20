@@ -1,0 +1,44 @@
+<view class="container">
+  <view class="form-item" wx:if="{{!id}}">
+    <text class="label">选择已开店商家</text>
+    <picker mode="selector" range="{{merchantNames}}" value="{{merchantIndex}}" bindchange="onMerchant">
+      <view class="picker-value">{{merchantNames[merchantIndex] || '请选择'}}</view>
+    </picker>
+  </view>
+  <view class="form-item" wx:else>
+    <text class="label">商家</text>
+    <view class="picker-value">{{merchantName}}</view>
+  </view>
+  <view class="form-item">
+    <text class="label">开店日期</text>
+    <picker mode="date" value="{{form.openDate}}" bindchange="onOpenDate">
+      <view class="picker-value">{{form.openDate}}</view>
+    </picker>
+  </view>
+  <view class="form-item">
+    <text class="label">90 天截止日（自动算）</text>
+    <view class="picker-value">{{deadline}}</view>
+  </view>
+  <view class="form-item">
+    <text class="label">当前累计 GMV（美元）</text>
+    <input class="input" type="digit" value="{{form.gmv}}" bindinput="onGmv" />
+  </view>
+  <view class="form-item">
+    <text class="label">激励状态</text>
+    <view class="chip-row">
+      <view
+        class="chip {{form.incentiveStatus === item ? 'active' : ''}}"
+        wx:for="{{statuses}}"
+        wx:key="*this"
+        data-status="{{item}}"
+        bindtap="onStatus"
+      >{{item}}</view>
+    </view>
+    <view class="muted" style="margin-top:8rpx">选「激励已发放」会锁定；否则按 GMV 自动算档位</view>
+  </view>
+  <view class="card" wx:if="{{preview}}">
+    <view>预览档位：{{preview.tier}}</view>
+    <view class="muted">状态：{{preview.incentiveStatus}}</view>
+  </view>
+  <button class="btn-primary btn-block" bindtap="onSave">保存</button>
+</view>

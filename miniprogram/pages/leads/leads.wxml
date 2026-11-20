@@ -1,0 +1,48 @@
+<view class="container">
+  <scroll-view scroll-x class="filter-scroll">
+    <view class="chip-row nowrap">
+      <view class="chip {{status === '' ? 'active' : ''}}" data-status="" bindtap="onStatus">全部</view>
+      <view
+        class="chip {{status === item ? 'active' : ''}}"
+        wx:for="{{statuses}}"
+        wx:key="*this"
+        data-status="{{item}}"
+        bindtap="onStatus"
+      >{{item}}</view>
+    </view>
+  </scroll-view>
+
+  <block wx:if="{{list.length}}">
+    <view class="card" wx:for="{{list}}" wx:key="_id">
+      <view class="row">
+        <view>
+          <view class="name">{{item.name}}</view>
+          <view class="muted">{{item.type}} · {{item.categoryOrService}} · {{item.region}}</view>
+          <view class="muted">来源：{{item.source}}</view>
+        </view>
+        <view class="tag">{{item.status}}</view>
+      </view>
+      <view class="action-row">
+        <button class="btn-ghost" size="mini" data-id="{{item._id}}" bindtap="goEdit">编辑</button>
+        <button
+          class="btn-primary"
+          size="mini"
+          data-id="{{item._id}}"
+          bindtap="onPromote"
+          wx:if="{{item.status !== '已转正式跟进' && item.status !== '不合适'}}"
+        >转正式跟进</button>
+        <button
+          class="btn-ghost"
+          size="mini"
+          data-id="{{item._id}}"
+          bindtap="markBad"
+          wx:if="{{item.status === '待筛选' || item.status === '已联系'}}"
+        >不合适</button>
+      </view>
+    </view>
+  </block>
+  <view wx:else class="empty">线索池为空</view>
+
+  <view class="fab" bindtap="goAdd">＋ 新增线索</view>
+  <view class="safe-bottom" style="height:120rpx"></view>
+</view>

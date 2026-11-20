@@ -1,0 +1,24 @@
+.filter-scroll {
+  white-space: nowrap;
+  margin-bottom: 16rpx;
+}
+
+.nowrap {
+  flex-wrap: nowrap;
+}
+
+.name {
+  font-weight: 600;
+  margin-bottom: 6rpx;
+}
+
+.action-row {
+  display: flex;
+  gap: 12rpx;
+  margin-top: 16rpx;
+  flex-wrap: wrap;
+}
+
+.action-row button {
+  margin: 0;
+}

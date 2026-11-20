@@ -1,0 +1,52 @@
+<view class="container">
+  <view class="card">
+    <view class="section-title">本月招商目标</view>
+    <view class="row">
+      <input class="input target-input" type="number" value="{{monthlyTarget}}" bindinput="onTarget" />
+      <text class="unit">家</text>
+      <button class="btn-primary" size="mini" bindtap="saveTarget">保存</button>
+    </view>
+    <view class="muted" style="margin-top:12rpx">改完后首页和日报第一段会同步</view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">Eason 个人招商链接</view>
+    <input class="input" value="{{easonPersonalLink}}" bindinput="onEasonLink" />
+    <button class="btn-ghost btn-block" style="margin-top:16rpx" bindtap="saveEasonLink">保存个人链接</button>
+    <view class="muted" style="margin-top:12rpx">与服务商专属链接分开存储，互不覆盖</view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">问题标签管理</view>
+    <view class="tag-list">
+      <view class="tag-row" wx:for="{{issueTags}}" wx:key="*this">
+        <text>{{item}}</text>
+        <text class="del" data-index="{{index}}" bindtap="removeTag">删除</text>
+      </view>
+    </view>
+    <view class="row" style="margin-top:16rpx">
+      <input class="input" style="flex:1;margin-right:12rpx" placeholder="新标签" value="{{newTag}}" bindinput="onNewTag" />
+      <button class="btn-primary" size="mini" bindtap="addTag">添加</button>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">GMV 激励档位（美元）</view>
+    <view class="tag-row" wx:for="{{gmvTiers}}" wx:key="name">
+      <text>{{item.name}}：≥ {{item.min}}</text>
+    </view>
+    <view class="muted">P0 使用预置三档（1万 / 5万 / 10万），可在后续版本里做成可编辑</view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">数据</view>
+    <button class="btn-ghost btn-block" bindtap="onReset">恢复种子数据（清空本地改动）</button>
+    <view class="muted" style="margin-top:12rpx">时区：America/Los_Angeles · 存储：本地（开通云开发后可迁云库）</view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">快捷入口</view>
+    <button class="btn-ghost btn-block" bindtap="goLeads">线索池</button>
+    <button class="btn-ghost btn-block" style="margin-top:12rpx" bindtap="goOutreach">触达工具箱</button>
+  </view>
+</view>

@@ -1,0 +1,60 @@
+<view class="container">
+  <view class="hero card">
+    <view class="hero-label">本月招商进度 · {{today}}</view>
+    <view class="hero-nums">
+      <text class="big">{{achieved}}</text>
+      <text class="slash"> / {{target}}</text>
+    </view>
+    <view class="muted">还差 {{remain}} 家 · 目标 {{target}} 家</view>
+    <view class="channel-row">
+      <view class="channel-item">
+        <view class="channel-num">{{directAchieved}}</view>
+        <view class="muted">直招达成</view>
+      </view>
+      <view class="channel-item">
+        <view class="channel-num">{{partnerAchieved}}</view>
+        <view class="muted">服务商达成</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">今日待跟进</view>
+    <block wx:if="{{dueList.length}}">
+      <view
+        class="card due-item"
+        wx:for="{{dueList}}"
+        wx:key="id"
+        data-item="{{item}}"
+        bindtap="onDueTap"
+      >
+        <view class="row">
+          <view>
+            <view class="due-title">{{item.title}}</view>
+            <view class="muted">{{item.subtitle}}</view>
+          </view>
+          <view class="tag {{item.type === 'gmv' ? 'tag-warn' : ''}}">{{item.tag || '跟进'}}</view>
+        </view>
+      </view>
+    </block>
+    <view wx:else class="card empty">今天没有到期跟进，去记一条新进展吧</view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">最近动态</view>
+    <block wx:if="{{recent.length}}">
+      <view class="card" wx:for="{{recent}}" wx:key="index">
+        <view class="muted">{{item.date}}</view>
+        <view>{{item.text}}</view>
+      </view>
+    </block>
+    <view wx:else class="card empty">暂无动态</view>
+  </view>
+
+  <view class="quick-row">
+    <button class="btn-ghost" bindtap="goLeads">线索池</button>
+    <button class="btn-ghost" bindtap="goOutreach">触达工具箱</button>
+    <button class="btn-primary" bindtap="goReport">生成日报</button>
+  </view>
+  <view class="safe-bottom"></view>
+</view>

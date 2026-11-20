@@ -1,0 +1,30 @@
+<view class="container">
+  <view class="form-item">
+    <text class="label">日期</text>
+    <picker mode="date" value="{{form.date}}" bindchange="onDate">
+      <view class="picker-value">{{form.date}}</view>
+    </picker>
+  </view>
+  <view class="form-item">
+    <text class="label">类型</text>
+    <view class="chip-row">
+      <view
+        class="chip {{form.type === item ? 'active' : ''}}"
+        wx:for="{{types}}"
+        wx:key="*this"
+        data-type="{{item}}"
+        bindtap="onType"
+      >{{item}}</view>
+    </view>
+  </view>
+  <view class="form-item">
+    <text class="label">内容 *</text>
+    <textarea
+      class="textarea"
+      placeholder="例如：服务商 A 推荐 5 家新商家，已发资料"
+      value="{{form.content}}"
+      bindinput="onContent"
+    />
+  </view>
+  <button class="btn-primary btn-block" bindtap="onSave">保存</button>
+</view>

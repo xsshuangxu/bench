@@ -1,0 +1,36 @@
+<view class="container">
+  <view class="form-item">
+    <text class="label">类型</text>
+    <view class="chip-row">
+      <view class="chip {{form.type === '商家' ? 'active' : ''}}" data-type="商家" bindtap="onType">商家</view>
+      <view class="chip {{form.type === '服务商' ? 'active' : ''}}" data-type="服务商" bindtap="onType">服务商</view>
+    </view>
+  </view>
+  <view class="form-item">
+    <text class="label">名称 *</text>
+    <input class="input" value="{{form.name}}" bindinput="onName" />
+  </view>
+  <view class="form-item">
+    <text class="label">{{form.type === '商家' ? '品类' : '服务类型'}}</text>
+    <input class="input" value="{{form.categoryOrService}}" bindinput="onCat" />
+  </view>
+  <view class="form-item">
+    <text class="label">地区</text>
+    <picker mode="selector" range="{{regions}}" value="{{regionIndex}}" bindchange="onRegion">
+      <view class="picker-value">{{form.region}}</view>
+    </picker>
+  </view>
+  <view class="form-item">
+    <text class="label">来源</text>
+    <picker mode="selector" range="{{sources}}" value="{{sourceIndex}}" bindchange="onSource">
+      <view class="picker-value">{{form.source}}</view>
+    </picker>
+  </view>
+  <view class="form-item">
+    <text class="label">状态</text>
+    <picker mode="selector" range="{{statuses}}" value="{{statusIndex}}" bindchange="onStatus">
+      <view class="picker-value">{{form.status}}</view>
+    </picker>
+  </view>
+  <button class="btn-primary btn-block" bindtap="onSave">保存</button>
+</view>
