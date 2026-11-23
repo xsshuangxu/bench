@@ -150,7 +150,7 @@ def download_pbf(slug: str, dest: Path) -> None:
     if dest.exists() and dest.stat().st_size > 1000:
         return
     dest.parent.mkdir(parents=True, exist_ok=True)
-    url = f"https://download.geofabrik.de/north-america/us/{slug}-latest.osm.pbf"
+    url = f"https://download.geofabrik.de/north-america/us/{slug}/{slug}-latest.osm.pbf"
     tmp = dest.with_suffix(".part")
     r = subprocess.run(
         [
@@ -158,8 +158,13 @@ def download_pbf(slug: str, dest: Path) -> None:
             "-fL",
             "-A",
             UA,
+            "--retry",
+            "6",
+            "--retry-all-errors",
+            "--retry-delay",
+            "8",
             "--max-time",
-            "600",
+            "900",
             "-o",
             str(tmp),
             url,
