@@ -25,7 +25,7 @@ Adding tens of thousands of rows grows the table. Each open of Here still return
 - Skip private / no access, McDonald’s PlayPlace, `indoor=yes` (indoor / trampoline is a **second** layer — see `us_indoor_operator.sql`)
 - Official / park OSM names stay; street-like OSM names become `Playground · {street}`
 - Unnamed tot-lots stay listed as `Playground` (or `Playground · {addr:street}` when OSM already has the street). They are **not** dropped.
-- Area label is `addr:city` + state when tagged; otherwise the state abbreviation
+- Area label is `addr:city` + state when tagged; otherwise the state abbreviation. San Francisco tot-lots were mostly `CA`, so searching the city name looked empty — `0014_sf_labels_search.sql` relabels the city bbox and maps 「旧金山」 to `san francisco`.
 
 ## What you run
 
@@ -47,8 +47,9 @@ chmod +x scripts/load-us-osm.sh
 https://github.com/xsshuangxu/bench/tree/main/supabase/seeds  
 Open the file on GitHub (logged in) → **⋯ → Download** → paste. Do not use `raw.githubusercontent.com`.
 
-**~150,083** rows. Insert-only. Do **not** re-run `ie_west_venues.sql`.  
-Missing **NM, NC, OH** (download failed). No new IPA. Kill / reopen Here after load.
+**~150,083** rows in `_01`–`_43`. Insert-only. Do **not** re-run `ie_west_venues.sql`.  
+NM / NC / OH still missing until Geofabrik/Overpass succeed (`scripts/fill_missing_us_overpass.py`).  
+One-shot load of what is in git: `scripts/load-us-fill.sh` (`docs/US-FILL.md`). No new IPA. Kill / reopen Here after load.
 
 ## Street locators (unnamed tot-lots)
 

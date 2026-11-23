@@ -44,8 +44,57 @@ ROWS_PER_FILE = 2500
 BATCH = 40
 
 STATES: dict[str, str] = {
-    "TX": "texas",
+    "AL": "alabama",
+    "AK": "alaska",
+    "AZ": "arizona",
+    "AR": "arkansas",
+    "CA": "california",
+    "CO": "colorado",
+    "CT": "connecticut",
+    "DE": "delaware",
+    "DC": "district-of-columbia",
+    "FL": "florida",
+    "GA": "georgia",
+    "HI": "hawaii",
+    "ID": "idaho",
+    "IL": "illinois",
+    "IN": "indiana",
+    "IA": "iowa",
+    "KS": "kansas",
+    "KY": "kentucky",
+    "LA": "louisiana",
+    "ME": "maine",
+    "MD": "maryland",
     "MA": "massachusetts",
+    "MI": "michigan",
+    "MN": "minnesota",
+    "MS": "mississippi",
+    "MO": "missouri",
+    "MT": "montana",
+    "NE": "nebraska",
+    "NV": "nevada",
+    "NH": "new-hampshire",
+    "NJ": "new-jersey",
+    "NM": "new-mexico",
+    "NY": "new-york",
+    "NC": "north-carolina",
+    "ND": "north-dakota",
+    "OH": "ohio",
+    "OK": "oklahoma",
+    "OR": "oregon",
+    "PA": "pennsylvania",
+    "RI": "rhode-island",
+    "SC": "south-carolina",
+    "SD": "south-dakota",
+    "TN": "tennessee",
+    "TX": "texas",
+    "UT": "utah",
+    "VT": "vermont",
+    "VA": "virginia",
+    "WA": "washington",
+    "WV": "west-virginia",
+    "WI": "wisconsin",
+    "WY": "wyoming",
 }
 
 BLANK_NAMES = {"", "playground", "play ground", "tot lot", "tot-lot"}
@@ -87,11 +136,26 @@ def download_pbf(slug: str, dest: Path) -> None:
     if dest.exists() and dest.stat().st_size > 1000:
         return
     dest.parent.mkdir(parents=True, exist_ok=True)
-    url = f"https://download.geofabrik.de/north-america/us/{slug}-latest.osm.pbf"
+    url = f"https://download.geofabrik.de/north-america/us/{slug}/{slug}-latest.osm.pbf"
     tmp = dest.with_suffix(".part")
     print("download", slug, flush=True)
     r = subprocess.run(
-        ["curl", "-fL", "-A", UA, "--max-time", "900", "-o", str(tmp), url],
+        [
+            "curl",
+            "-fL",
+            "-A",
+            UA,
+            "--retry",
+            "6",
+            "--retry-all-errors",
+            "--retry-delay",
+            "8",
+            "--max-time",
+            "900",
+            "-o",
+            str(tmp),
+            url,
+        ],
         capture_output=True,
         text=True,
         check=False,

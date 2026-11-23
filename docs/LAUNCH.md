@@ -1,7 +1,8 @@
 # Launch — what is left (you push)
 
 **Product:** honest App Store 1.0. Real venues, confirm-by-tap, Apple + demo login, delete account. Two phones at the same pad can see each other and invite/accept after `0013`.  
-**Not this release:** payments, Android, nationwide indoor completeness, ads, push.
+**Inventory:** outdoor OSM SQL is in git (~150k). If Here is empty outside LA, this Supabase never loaded `us_osm_playgrounds_01`–`_43` — run `scripts/load-us-fill.sh` (`docs/US-FILL.md`).  
+**Not this release:** payments, Android, nationwide independent indoor rooms, ads, push.
 
 Greater LA indoor is the launch metro. Outdoor OSM is already national. Do not wait on NM/NC/OH outdoor holes.
 
@@ -17,7 +18,7 @@ Greater LA indoor is the launch metro. Outdoor OSM is already national. Do not w
 | Delete account RPC | `0011_delete_own_account.sql` |
 | Nearby RPCs + no directory dump | `0010` |
 | RLS on owned public tables | `0012` (PostGIS `spatial_ref_sys` mail is a false positive) |
-| US OSM playgrounds | Loaded (missing NM/NC/OH only) |
+| US OSM playgrounds | Seed in git (`_01`–`_43`). Live DB: run `load-us-fill.sh` if Here is empty outside LA. Missing NM/NC/OH until Geofabrik answers. |
 | US OSM indoor chains | `us_osm_indoor_01/02` |
 | Greater LA indoor operator | `la_indoor_operator.sql` — **87** rows after pass 2 |
 
