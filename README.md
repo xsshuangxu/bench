@@ -1,17 +1,27 @@
-# 招商跟进小程序（P0）
+# 招商跟进（P0）
 
 Eason 用的 AliExpress 美国 marketplace 招商跟进工具：商家直招 + 服务商招商 + 触达工具箱 + 一键日报。
 
-目标平台：微信小程序。P0 数据层默认用本地 Storage（开箱即用）；集合结构与云开发一致，开通云开发后可迁云库。
+## 推荐：网页版（不用微信）
 
-**代码位置**：GitHub 分支 [`cursor/zhaoshang-mp-66e9`](https://github.com/xsshuangxu/bench/tree/cursor/zhaoshang-mp-66e9)（独立 orphan 分支，不含 Bench 主项目代码；可在该页 Code → Download ZIP。若要独立仓库，新建空仓后把本分支推过去即可。）
+打开 [`web/`](./web/) 目录即可：
 
-## 怎么打开
+```bash
+cd web && python3 -m http.server 8080 --bind 127.0.0.1
+# 浏览器访问 http://127.0.0.1:8080
+```
+
+或等 Cursor 发布确认后用线上链接。数据在浏览器本地，开箱带种子数据。
+
+## 可选：微信小程序版
+
+若以后要上微信：
 
 1. 安装 [微信开发者工具](https://developers.weixin.qq.com/miniprogram/dev/devtools/download.html)
-2. 导入本项目目录（选 `project.config.json` 所在文件夹）
-3. AppID 可先用测试号 / 游客模式；正式用时换成你的小程序 AppID
-4. 编译后即可点验全部 P0 功能（首次启动自动写入种子数据）
+2. 导入本仓库根目录（含 `project.config.json`）
+3. AppID 可用测试号；编译后使用
+
+**代码位置**：GitHub 分支 [`cursor/zhaoshang-mp-66e9`](https://github.com/xsshuangxu/bench/tree/cursor/zhaoshang-mp-66e9)
 
 ## 页面（9 个主入口 + 表单页）
 
