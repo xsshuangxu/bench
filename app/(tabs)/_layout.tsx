@@ -1,11 +1,32 @@
 import { SymbolView } from 'expo-symbols';
-import { Tabs } from 'expo-router';
-import { Platform } from 'react-native';
+import { Redirect, Tabs } from 'expo-router';
+import { ActivityIndicator, Platform, View } from 'react-native';
 
 import { useClientOnlyValue } from '@/components/useClientOnlyValue';
 import { palette } from '@/constants/Theme';
+import { useApp } from '@/context/AppContext';
 
 export default function TabLayout() {
+  const { ready, onboardingStep, ageConfirmed, signedIn } = useApp();
+
+  if (!ready) {
+    return (
+      <View
+        style={{
+          flex: 1,
+          alignItems: 'center',
+          justifyContent: 'center',
+          backgroundColor: palette.mist,
+        }}>
+        <ActivityIndicator color={palette.leaf} />
+      </View>
+    );
+  }
+
+  if (!ageConfirmed || !signedIn || onboardingStep !== 'done') {
+    return <Redirect href="/onboarding/welcome" />;
+  }
+
   return (
     <Tabs
       screenOptions={{

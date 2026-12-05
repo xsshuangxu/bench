@@ -18,12 +18,21 @@ export default function MeetScreen() {
     [connections, connectionId],
   );
   const [seconds, setSeconds] = useState(0);
+  const [meetError, setMeetError] = useState<string | null>(null);
 
   useEffect(() => {
     if (!connection) return;
-    if (!meetSession || meetSession.connectionId !== connection.id) {
-      void startMeet(connection.id);
-    }
+    if (meetSession && meetSession.connectionId === connection.id) return;
+    let cancelled = false;
+    void startMeet(connection.id).then((result) => {
+      if (cancelled) return;
+      if (!result.ok) {
+        setMeetError(result.reason ?? 'Could not start meet.');
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
   }, [connection, meetSession, startMeet]);
 
   useEffect(() => {
@@ -57,6 +66,8 @@ export default function MeetScreen() {
           subtitle="Find each other near the play area."
         />
       </Animated.View>
+
+      {meetError ? <Text style={styles.meetError}>{meetError}</Text> : null}
 
       <View style={styles.timerCard}>
         <Text style={styles.timerLabel}>Elapsed</Text>
@@ -135,6 +146,11 @@ const styles = StyleSheet.create({
   },
   topBadge: {
     marginBottom: spacing.sm,
+  },
+  meetError: {
+    fontFamily: fonts.body,
+    color: palette.danger,
+    marginBottom: spacing.md,
   },
   timerCard: {
     alignItems: 'center',

@@ -154,18 +154,36 @@ export default function InviteScreen() {
         <Button
           label="Block this person"
           variant="ghost"
+          disabled={sending}
           onPress={() => {
-            blockPeer(peer.id);
-            setMessage('Blocked.');
-            setTimeout(() => router.replace('/(tabs)/here'), 600);
+            void (async () => {
+              setSending(true);
+              const result = await blockPeer(peer.id);
+              setSending(false);
+              if (!result.ok) {
+                setMessage(result.reason ?? 'Could not block.');
+                return;
+              }
+              setMessage('Blocked. They won’t appear here again.');
+              setTimeout(() => router.replace('/(tabs)/here'), 600);
+            })();
           }}
         />
         <Button
           label="Report"
           variant="ghost"
+          disabled={sending}
           onPress={() => {
-            reportPeer(peer.id, 'report');
-            setMessage('Reported.');
+            void (async () => {
+              setSending(true);
+              const result = await reportPeer(peer.id, 'objectionable_or_unsafe');
+              setSending(false);
+              if (!result.ok) {
+                setMessage(result.reason ?? 'Could not report.');
+                return;
+              }
+              setMessage('Report sent. Our team will review it.');
+            })();
           }}
         />
       </View>

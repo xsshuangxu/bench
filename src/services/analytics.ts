@@ -9,10 +9,12 @@ export type AnalyticsEvent =
   | 'presence_ended'
   | 'invitation_sent'
   | 'invitation_accepted'
+  | 'invitation_declined'
   | 'topic_signal_tapped'
   | 'meet_confirmed'
   | 'usefulness_submitted'
   | 'contact_mutual'
+  | 'peer_blocked'
   | 'report_submitted'
   | 'demo_reset';
 

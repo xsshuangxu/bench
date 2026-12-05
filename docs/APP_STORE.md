@@ -1,8 +1,8 @@
 # App Store launch — GoodTen
 
-**Status:** Lightest safe 1.0 = honest early demo. Venues + Apple are live. Two-phone invite/accept is `0013` + this client.  
+**Status:** Lightest safe 1.0 = honest early demo. Venues + Apple are live. Two-phone invite/accept is `0013` + this client. Block/report + Layer-3 first name need `0014`.  
 **ASC:** https://appstoreconnect.apple.com/apps/6812895347  
-**Submit binary:** `0.1.0 (10)` after `0011_delete_own_account.sql`; OTA the invite JS after `0013`.  
+**Submit binary:** `0.1.0 (10)` after `0011_delete_own_account.sql`; OTA JS after `0013` + `0014`.  
 **Do not reuse MisD Codemagic / MisD store assets.**
 
 Do **not** wait on: nationwide street locators, NM/NC/OH outdoor holes, Android, push.  
@@ -20,8 +20,9 @@ North-star loop and the no-rewrite adapter: `docs/MATCHING-LOOP.md`.
 | GPS / maps | Foreground **When In Use**. Apple Maps pins = listed pads only. No peer pins. No pin-drop inventory. |
 | Presence | `open_here_presence` after I’m here. Two phones at the same pad can see each other. |
 | Nearby adults | **Live rows only** when Supabase is configured. Empty stays empty. No fake demo parents. |
-| Invite → Meet | Live `send_invite` / `accept_invite` after `0013`. Demo login without Supabase still auto-accepts on this phone. |
-| Account | Sign in with Apple or demo login. **Me → Delete account** removes the server user + local session. |
+| Invite → Meet | Live `send_invite` / `accept_invite` / `decline_invite` after `0013`. Demo login without Supabase still auto-accepts on this phone. |
+| Block / Report | Live `block_user` / `report_user` after `0014`. Me → Privacy / Support / email. |
+| Account | Sign in with Apple or demo login. **Me → Delete account** removes the server user + local session (errors if the RPC fails). |
 
 **For App Review / marketing:** Do **not** claim automatic GPS check-in or “all 50 states complete.” Claim two-phone invites only after a TestFlight pair at the same pad has accepted.
 
@@ -79,15 +80,17 @@ Current ordered list: **`docs/LAUNCH.md`**.
 ```
 GoodTen is an early release for parents already at a play venue.
 
-Sign in with Apple is the store account path. Reviewers may also use onboarding “Continue with demo login” (no password) to walk Invite → Meet on one phone.
+Sign in with Apple is the store account path. Reviewers may also use onboarding “Continue without Apple” / demo login (no password) to walk Invite → Meet on one phone.
 
 Venues: OpenStreetMap playground list. Foreground location (When In Use) ranks nearby listed sites. User must tap “I’m here” — no automatic GPS check-in. Other users never see coordinates. No peer map pins.
 
-Most pads start empty (“Quiet right now”). That is honest, not a bug. Demo login still has a short invite walkthrough.
+Most pads start empty (“Quiet right now”). That is honest, not a bug. Demo login still has a short invite walkthrough on one device.
+
+Two phones at the same listed pad: both open Here → invite → Connections → Accept (no push yet; poll ~15s). Block and Report are available on the invite screen; Me links to Privacy, Support, and hello@goodten.app.
 
 Account deletion: Me → Delete account. Also described at https://goodten.app/privacy
 
-No child profiles. No payments. Invites are not yet delivered to a second device.
+No child profiles. No payments.
 ```
 
 ---
@@ -112,9 +115,9 @@ GoodTen helps parents who are already at a playground or indoor play venue use a
 • No children’s profiles or photos
 • No precise peer location pins
 
-This early release lists public playgrounds from open data and ranks them with your location. You still confirm by tap. Matching another parent on a second phone is limited in this version; the invite flow can be tried with demo login on one device.
+This early release lists public playgrounds from open data and ranks them with your location. You still confirm by tap. Two adults already at the same listed pad can invite and accept on their phones. You can also try the invite walkthrough with demo login on one device.
 
-Account deletion: Me → Delete account.
+Account deletion: Me → Delete account. Privacy and support: https://goodten.app/privacy · https://goodten.app/support
 ```
 
 **ZH subtitle draft:** `场边十分钟正事`
@@ -153,7 +156,10 @@ Spot-check on the phone: Apple login, demo login, Here nearby, I’m here empty,
 - [x] Sign in with Apple  
 - [x] Nearby OSM venues + no directory dump  
 - [x] No fake nearby adults when Supabase is on  
-- [x] Delete account (Me + `0011`)  
+- [x] Delete account (Me + `0011`; client surfaces RPC failures)  
+- [x] Block / Report server path (`0014`) + Me Privacy/Support links  
+- [x] Decline invite + accept/meet error UX  
+- [ ] Paste `0013` + `0014` in Supabase if not already (see `docs/LAUNCH.md`)  
 - [ ] Attach build **10** in Connect (see `docs/LAUNCH.md`)  
 - [ ] Optional: marketing version `1.0.0` later  
 

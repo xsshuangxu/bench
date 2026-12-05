@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { router } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
@@ -37,7 +38,44 @@ function statusLabel(status: ConnectionStatus, inbound?: boolean) {
 }
 
 export default function ConnectionsScreen() {
-  const { connections, contacts, acceptInvite, startMeet } = useApp();
+  const { connections, contacts, acceptInvite, declineInvite, startMeet } = useApp();
+  const [busyId, setBusyId] = useState<string | null>(null);
+  const [actionError, setActionError] = useState<string | null>(null);
+
+  const onAccept = async (id: string) => {
+    if (busyId) return;
+    setBusyId(id);
+    setActionError(null);
+    const result = await acceptInvite(id);
+    setBusyId(null);
+    if (!result.ok) {
+      setActionError(result.reason ?? 'Could not accept invite.');
+    }
+  };
+
+  const onDecline = async (id: string) => {
+    if (busyId) return;
+    setBusyId(id);
+    setActionError(null);
+    const result = await declineInvite(id);
+    setBusyId(null);
+    if (!result.ok) {
+      setActionError(result.reason ?? 'Could not decline invite.');
+    }
+  };
+
+  const onStartMeet = async (id: string) => {
+    if (busyId) return;
+    setBusyId(id);
+    setActionError(null);
+    const result = await startMeet(id);
+    setBusyId(null);
+    if (!result.ok) {
+      setActionError(result.reason ?? 'Could not start meet.');
+      return;
+    }
+    router.push(`/meet/${id}`);
+  };
 
   return (
     <Screen scroll>
@@ -45,6 +83,8 @@ export default function ConnectionsScreen() {
         title="Connections"
         subtitle="Invites and people you chose to keep in touch with."
       />
+
+      {actionError ? <Text style={styles.error}>{actionError}</Text> : null}
 
       <Text style={styles.section}>This visit</Text>
       {connections.length === 0 ? (
@@ -63,7 +103,7 @@ export default function ConnectionsScreen() {
             <View key={c.id} style={styles.card}>
               <View style={styles.cardHeader}>
                 <Text style={styles.name}>
-                  {c.status === 'pending' ? c.peerHandle : c.peerFirstName}
+                  {c.status === 'pending' ? c.peerHandle : c.peerFirstName || c.peerHandle}
                 </Text>
                 <StatusBadge label={statusLabel(c.status, c.inbound)} tone={statusTone(c.status)} />
               </View>
@@ -86,22 +126,38 @@ export default function ConnectionsScreen() {
                 </Text>
               ) : null}
               {c.status === 'pending' && c.inbound ? (
-                <Pressable style={styles.cta} onPress={() => void acceptInvite(c.id)}>
-                  <Text style={styles.ctaText}>Accept</Text>
-                </Pressable>
+                <View style={styles.actions}>
+                  <Pressable
+                    style={[styles.cta, busyId === c.id && styles.ctaDisabled]}
+                    disabled={busyId === c.id}
+                    onPress={() => void onAccept(c.id)}>
+                    <Text style={styles.ctaText}>
+                      {busyId === c.id ? 'Working…' : 'Accept'}
+                    </Text>
+                  </Pressable>
+                  <Pressable
+                    style={[styles.secondary, busyId === c.id && styles.ctaDisabled]}
+                    disabled={busyId === c.id}
+                    onPress={() => void onDecline(c.id)}>
+                    <Text style={styles.secondaryText}>Decline</Text>
+                  </Pressable>
+                </View>
               ) : null}
               {c.status === 'pending' && !c.inbound ? (
                 <Text style={styles.done}>Waiting for them to accept on their phone</Text>
               ) : null}
               {c.status === 'accepted' ? (
                 <Pressable
-                  style={styles.cta}
-                  onPress={async () => {
-                    const session = await startMeet(c.id);
-                    if (session) router.push(`/meet/${c.id}`);
-                  }}>
-                  <Text style={styles.ctaText}>Start meet</Text>
+                  style={[styles.cta, busyId === c.id && styles.ctaDisabled]}
+                  disabled={busyId === c.id}
+                  onPress={() => void onStartMeet(c.id)}>
+                  <Text style={styles.ctaText}>
+                    {busyId === c.id ? 'Starting…' : 'Start meet'}
+                  </Text>
                 </Pressable>
+              ) : null}
+              {c.status === 'declined' ? (
+                <Text style={styles.done}>You declined this invite</Text>
               ) : null}
               {c.status === 'completed' ? (
                 <Text style={styles.done}>Thanks for the feedback</Text>
@@ -151,6 +207,11 @@ const styles = StyleSheet.create({
   },
   sectionSpaced: {
     marginTop: spacing.xl,
+  },
+  error: {
+    fontFamily: fonts.body,
+    color: palette.danger,
+    marginBottom: spacing.md,
   },
   empty: {
     backgroundColor: palette.white,
@@ -211,6 +272,12 @@ const styles = StyleSheet.create({
     fontSize: 13,
     color: palette.leafDeep,
   },
+  actions: {
+    marginTop: spacing.md,
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: spacing.sm,
+  },
   cta: {
     marginTop: spacing.md,
     alignSelf: 'flex-start',
@@ -219,9 +286,26 @@ const styles = StyleSheet.create({
     paddingHorizontal: 14,
     paddingVertical: 10,
   },
+  ctaDisabled: {
+    opacity: 0.6,
+  },
   ctaText: {
     fontFamily: fonts.bodyBold,
     color: palette.white,
+  },
+  secondary: {
+    marginTop: spacing.md,
+    alignSelf: 'flex-start',
+    backgroundColor: palette.white,
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: palette.border,
+    paddingHorizontal: 14,
+    paddingVertical: 10,
+  },
+  secondaryText: {
+    fontFamily: fonts.bodyBold,
+    color: palette.ink,
   },
   done: {
     marginTop: spacing.sm,

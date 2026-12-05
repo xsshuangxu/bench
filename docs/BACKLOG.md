@@ -26,9 +26,9 @@ US OSM seed is live as insert-only SQL. These are the parts that pass intentiona
 
 See `docs/ANDROID.md`. Not required for iOS 1.0.
 
-## Two-device matching (after 1.0)
+## Push + polish (after 1.0)
 
-Server invite / accept / meet + push. One-phone walkthrough stays for Review. Do not fake nearby adults if presence is down.
+Live invite / accept / meet / block / report are in `0013` + `0014` + this client. Still missing: push so the other phone does not need a 15s poll. One-phone walkthrough stays for Review. Do not fake nearby adults if presence is down.
 
 ## Still out of scope
 

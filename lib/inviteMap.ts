@@ -4,6 +4,8 @@ export type RemoteInvite = {
   id: string;
   peer_id: string;
   peer_handle: string | null;
+  /** Layer 3 — empty while pending; filled after accept (0014+). */
+  peer_first_name?: string | null;
   venue_public_id: string;
   venue_name: string;
   topic: string;
@@ -40,11 +42,15 @@ export function inviteToConnection(row: RemoteInvite): Connection {
   const signals = parseInviteSignals(row.topic, row.note);
   const status = (row.status as ConnectionStatus) || 'pending';
   const handle = (row.peer_handle || 'A').slice(0, 8);
+  const firstName =
+    status === 'pending'
+      ? ''
+      : (row.peer_first_name || '').trim() || handle;
   return {
     id: row.id,
     peerId: row.peer_id,
     peerHandle: handle,
-    peerFirstName: status === 'pending' ? '' : handle,
+    peerFirstName: firstName,
     venuePublicId: row.venue_public_id,
     venueName: row.venue_name,
     status,
