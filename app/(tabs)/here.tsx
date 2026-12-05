@@ -106,7 +106,7 @@ function VenueCard({
   onConfirm,
 }: {
   venue: Venue;
-  onConfirm: (venueId: string) => void;
+  onConfirm: (venueId: string) => void | Promise<void>;
 }) {
   const quiet = venue.adultsPresent === 0;
 
@@ -326,7 +326,7 @@ export default function HereScreen() {
     setCustomDraft('');
   };
 
-  const confirmVenue = (venueId: string) => {
+  const confirmVenue = async (venueId: string) => {
     setMissingNote(null);
     setReportArmed(false);
     const hit =
@@ -334,12 +334,11 @@ export default function HereScreen() {
       nearby?.find((v) => v.id === venueId) ??
       venues.find((v) => v.id === venueId);
     if (hit) rememberVenues([hit]);
-    const result = openHere(venueId);
+    setError(null);
+    const result = await openHere(venueId);
     if (!result.ok) {
       setError(result.reason ?? 'Unable to open Here');
-      return;
     }
-    setError(null);
   };
 
   const handleChangeVenue = () => {

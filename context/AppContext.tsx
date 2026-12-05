@@ -16,11 +16,13 @@ import {
   requestKeepInTouch,
   sendLiveInvite,
   acceptLiveInvite,
+  declineLiveInvite,
   startLiveMeet,
 } from '@/lib/invites';
 import { matchingService } from '@/lib/matching';
 import { adultsVisibleHere, findInvitePeer } from '@/lib/presenceHonesty';
 import { endPresence, loadLiveAdults, publishPresence } from '@/lib/presence';
+import { blockLiveUser, reportLiveUser, syncMyProfile } from '@/lib/safety';
 import { signInWithApple } from '@/lib/appleAuth';
 import { getSupabase, isSupabaseConfigured } from '@/lib/supabase';
 import { loadVenues } from '@/lib/venues';
@@ -85,19 +87,29 @@ type AppContextValue = AppState & {
   setSessionWantToHear: (value: string) => void;
   toggleTopicSignal: (peer: AdultProfile, signal: TopicSignal) => void;
   clearSignalNotice: () => void;
-  openHere: (venueId: string) => { ok: boolean; reason?: string };
+  openHere: (venueId: string) => Promise<{ ok: boolean; reason?: string }>;
   closeHere: () => void;
   sendInvite: (
     peer: AdultProfile,
     signals: TopicSignal[],
   ) => Promise<{ ok: boolean; reason?: string; connectionId?: string }>;
-  acceptInvite: (connectionId: string) => Promise<void>;
-  startMeet: (connectionId: string) => Promise<MeetSession | null>;
+  acceptInvite: (
+    connectionId: string,
+  ) => Promise<{ ok: boolean; reason?: string }>;
+  declineInvite: (
+    connectionId: string,
+  ) => Promise<{ ok: boolean; reason?: string }>;
+  startMeet: (
+    connectionId: string,
+  ) => Promise<{ ok: true; session: MeetSession } | { ok: false; reason?: string }>;
   submitFeedback: (sessionId: string, result: FeedbackResult) => void;
-  blockPeer: (peerId: string) => void;
-  reportPeer: (peerId: string, reason: string) => void;
+  blockPeer: (peerId: string) => Promise<{ ok: boolean; reason?: string }>;
+  reportPeer: (
+    peerId: string,
+    reason: string,
+  ) => Promise<{ ok: boolean; reason?: string }>;
   resetDemo: () => void;
-  deleteAccount: () => Promise<void>;
+  deleteAccount: () => Promise<{ ok: boolean; reason?: string }>;
 };
 
 const defaultUsage: EntitlementUsage = {
@@ -263,6 +275,45 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     };
   }, [ready, state.signedIn]);
 
+  // Close Here locally when the open window ends (server already expires via available_until).
+  useEffect(() => {
+    if (!state.hereOpen || !state.availableUntil) return;
+    const endsAt = new Date(state.availableUntil).getTime();
+    const delay = endsAt - Date.now();
+    if (delay <= 0) {
+      analyticsService.track('presence_ended', {
+        venueId: state.activeVenueId ?? undefined,
+        reason: 'expired',
+      });
+      void endPresence();
+      setLiveAdults([]);
+      setLivePresence(false);
+      setState((s) => ({
+        ...s,
+        hereOpen: false,
+        activeVenueId: null,
+        availableUntil: null,
+      }));
+      return;
+    }
+    const id = setTimeout(() => {
+      analyticsService.track('presence_ended', {
+        venueId: state.activeVenueId ?? undefined,
+        reason: 'expired',
+      });
+      void endPresence();
+      setLiveAdults([]);
+      setLivePresence(false);
+      setState((s) => ({
+        ...s,
+        hereOpen: false,
+        activeVenueId: null,
+        availableUntil: null,
+      }));
+    }, delay);
+    return () => clearTimeout(id);
+  }, [state.hereOpen, state.availableUntil, state.activeVenueId]);
+
   const setOnboardingStep = useCallback((step: OnboardingStep) => {
     setState((s) => ({ ...s, onboardingStep: step }));
   }, []);
@@ -316,21 +367,77 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const saveProfile = useCallback((profile: UserProfile) => {
     setState((s) => ({ ...s, profile, onboardingStep: 'done' }));
     analyticsService.track('onboarding_completed');
+    void syncMyProfile({ handle: profile.handle, firstName: profile.firstName });
   }, []);
 
-  const setPresenceMinutes = useCallback((minutes: PresenceMinutes) => {
-    setState((s) => ({
-      ...s,
-      presenceMinutes: minutes,
-      availableUntil: s.hereOpen
-        ? new Date(Date.now() + minutes * 60_000).toISOString()
-        : s.availableUntil,
-    }));
-  }, []);
+  const republishPresence = useCallback(
+    async (opts: {
+      venueId: string;
+      minutes: PresenceMinutes;
+      topics: string[];
+      handle: string;
+    }) => {
+      if (!isSupabaseConfigured()) return true;
+      const ok = await publishPresence({
+        venuePublicId: opts.venueId,
+        minutes: opts.minutes,
+        topics: opts.topics,
+        handle: opts.handle,
+      });
+      setLivePresence(ok);
+      if (ok) {
+        const rows = await loadLiveAdults(opts.venueId);
+        setLiveAdults(rows);
+      } else {
+        setLiveAdults([]);
+      }
+      return ok;
+    },
+    [],
+  );
 
-  const setSessionTopics = useCallback((topics: string[]) => {
-    setState((s) => ({ ...s, sessionTopics: topics }));
-  }, []);
+  const setPresenceMinutes = useCallback(
+    (minutes: PresenceMinutes) => {
+      setState((s) => {
+        const next = {
+          ...s,
+          presenceMinutes: minutes,
+          availableUntil: s.hereOpen
+            ? new Date(Date.now() + minutes * 60_000).toISOString()
+            : s.availableUntil,
+        };
+        if (s.hereOpen && s.activeVenueId) {
+          const handle = (s.profile?.handle || s.profile?.firstName || 'A').slice(0, 8);
+          void republishPresence({
+            venueId: s.activeVenueId,
+            minutes,
+            topics: s.sessionTopics,
+            handle,
+          });
+        }
+        return next;
+      });
+    },
+    [republishPresence],
+  );
+
+  const setSessionTopics = useCallback(
+    (topics: string[]) => {
+      setState((s) => {
+        if (s.hereOpen && s.activeVenueId) {
+          const handle = (s.profile?.handle || s.profile?.firstName || 'A').slice(0, 8);
+          void republishPresence({
+            venueId: s.activeVenueId,
+            minutes: s.presenceMinutes,
+            topics,
+            handle,
+          });
+        }
+        return { ...s, sessionTopics: topics };
+      });
+    },
+    [republishPresence],
+  );
 
   const setSessionCanShare = useCallback((value: string) => {
     setState((s) => ({ ...s, sessionCanShare: value }));
@@ -368,7 +475,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const openHere = useCallback(
-    (venueId: string) => {
+    async (venueId: string) => {
       if (!canOpenHere(state.usage) && !state.hereOpen) {
         return { ok: false, reason: 'Free daily Here opens used. Try again tomorrow.' };
       }
@@ -379,6 +486,27 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         state.sessionTopics.length > 0
           ? state.sessionTopics
           : (state.profile?.willingTopics ?? []);
+      const handle = (state.profile?.handle || state.profile?.firstName || 'A').slice(0, 8);
+
+      if (isSupabaseConfigured()) {
+        const ok = await republishPresence({
+          venueId,
+          minutes: state.presenceMinutes,
+          topics: seedTopics,
+          handle,
+        });
+        if (!ok) {
+          return {
+            ok: false,
+            reason:
+              'Could not open Here on this pad. Check your connection and try again.',
+          };
+        }
+      } else {
+        setLivePresence(false);
+        setLiveAdults([]);
+      }
+
       setState((s) => ({
         ...s,
         activeVenueId: venueId,
@@ -397,24 +525,10 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         minutes: state.presenceMinutes,
       });
       void suggestMatches({ topics: seedTopics }, []);
-      const handle = (state.profile?.handle || state.profile?.firstName || 'A').slice(0, 8);
-      void publishPresence({
-        venuePublicId: venueId,
-        minutes: state.presenceMinutes,
-        topics: seedTopics,
-        handle,
-      }).then(async (ok) => {
-        setLivePresence(ok);
-        if (!ok) {
-          setLiveAdults([]);
-          return;
-        }
-        const rows = await loadLiveAdults(venueId);
-        setLiveAdults(rows);
-      });
       return { ok: true };
     },
     [
+      republishPresence,
       state.hereOpen,
       state.presenceMinutes,
       state.profile,
@@ -528,8 +642,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
   const acceptInvite = useCallback(async (connectionId: string) => {
     if (isSupabaseConfigured() && !isLocalDemoId(connectionId)) {
-      const ok = await acceptLiveInvite(connectionId);
-      if (!ok) return;
+      const result = await acceptLiveInvite(connectionId);
+      if (!result.ok) return result;
     }
     setState((s) => ({
       ...s,
@@ -538,19 +652,38 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       ),
     }));
     analyticsService.track('invitation_accepted', { connectionId });
+    return { ok: true };
+  }, []);
+
+  const declineInvite = useCallback(async (connectionId: string) => {
+    if (isSupabaseConfigured() && !isLocalDemoId(connectionId)) {
+      const result = await declineLiveInvite(connectionId);
+      if (!result.ok) return result;
+    }
+    setState((s) => ({
+      ...s,
+      connections: s.connections.map((c) =>
+        c.id === connectionId ? { ...c, status: 'declined' as const } : c,
+      ),
+    }));
+    analyticsService.track('invitation_declined', { connectionId });
+    return { ok: true };
   }, []);
 
   const startMeet = useCallback(
     async (connectionId: string) => {
       const connection = state.connections.find((c) => c.id === connectionId);
-      if (!connection) return null;
+      if (!connection) return { ok: false as const, reason: 'Invite not found.' };
       const peer = findInvitePeer(connection.peerId, liveAdults);
       const session = matchingService.draftMeet({ connection, peer });
-      if (!session) return null;
+      if (!session) {
+        return { ok: false as const, reason: 'Accept the invite before starting.' };
+      }
       let next = session;
       if (isSupabaseConfigured() && !isLocalDemoId(connectionId)) {
-        const mid = await startLiveMeet(connectionId);
-        if (mid) next = { ...session, id: mid };
+        const live = await startLiveMeet(connectionId);
+        if (!live.ok) return live;
+        next = { ...session, id: live.id };
       }
       setState((s) => ({
         ...s,
@@ -558,7 +691,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         usage: { ...s.usage, activeMeets: 1 },
       }));
       analyticsService.track('meet_confirmed', { connectionId });
-      return next;
+      return { ok: true as const, session: next };
     },
     [state.connections, liveAdults],
   );
@@ -606,7 +739,9 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     }
   }, []);
 
-  const blockPeer = useCallback((peerId: string) => {
+  const blockPeer = useCallback(async (peerId: string) => {
+    const remote = await blockLiveUser(peerId);
+    if (!remote.ok) return remote;
     setState((s) => ({
       ...s,
       blockedPeerIds: s.blockedPeerIds.includes(peerId)
@@ -615,10 +750,16 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       connections: s.connections.filter((c) => c.peerId !== peerId),
       contacts: s.contacts.filter((c) => c.peerId !== peerId),
     }));
+    setLiveAdults((rows) => rows.filter((row) => row.id !== peerId));
+    analyticsService.track('peer_blocked', { peerId });
+    return { ok: true };
   }, []);
 
-  const reportPeer = useCallback((peerId: string, reason: string) => {
+  const reportPeer = useCallback(async (peerId: string, reason: string) => {
+    const remote = await reportLiveUser(peerId, reason);
+    if (!remote.ok) return remote;
     analyticsService.track('report_submitted', { peerId, reason });
+    return { ok: true };
   }, []);
 
   const resetDemo = useCallback(() => {
@@ -633,14 +774,25 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     analyticsService.track('demo_reset');
     void endPresence();
     const supabase = getSupabase();
-    if (supabase) {
-      await supabase.rpc('delete_own_account');
-      await supabase.auth.signOut();
+    if (supabase && isSupabaseConfigured()) {
+      const { data: sessionData } = await supabase.auth.getSession();
+      if (sessionData.session) {
+        const { error } = await supabase.rpc('delete_own_account');
+        if (error) {
+          return {
+            ok: false,
+            reason:
+              'Could not delete your account on the server. Check your connection and try again.',
+          };
+        }
+        await supabase.auth.signOut();
+      }
     }
     setLiveAdults([]);
     setLivePresence(false);
     setState(initialState);
     await AsyncStorage.removeItem(STORAGE_KEY).catch(() => undefined);
+    return { ok: true };
   }, []);
 
   const adultsHere = useMemo(
@@ -679,6 +831,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       closeHere,
       sendInvite,
       acceptInvite,
+      declineInvite,
       startMeet,
       submitFeedback,
       blockPeer,
@@ -708,6 +861,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       closeHere,
       sendInvite,
       acceptInvite,
+      declineInvite,
       startMeet,
       submitFeedback,
       blockPeer,

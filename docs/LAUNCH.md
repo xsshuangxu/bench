@@ -25,21 +25,22 @@ Greater LA indoor is the launch metro. Outdoor OSM is already national. Do not w
 
 ## You run (order)
 
-### 0. SQL — two-device invites (this is the “互相可见” step)
+### 0. SQL — two-device invites + safety (this is the “互相可见” + App Store 1.2 step)
 
-Paste once, then both phones need the new JS (OTA or a new TestFlight).
+Paste in order, then both phones need the new JS (OTA or a new TestFlight).
 
 1. Open https://supabase.com/dashboard/project/rofffyyytsuikpukrvmh/sql/new  
 2. GitHub (logged in) → **⋯ → Download** → paste. Do not use `raw.githubusercontent.com`.  
-   - [`0013_live_invites.sql`](https://github.com/xsshuangxu/bench/blob/cursor/live-matching-860f/supabase/migrations/0013_live_invites.sql)
+   - [`0013_live_invites.sql`](https://github.com/xsshuangxu/bench/blob/main/supabase/migrations/0013_live_invites.sql)  
+   - [`0014_safety_moderation.sql`](https://github.com/xsshuangxu/bench/blob/main/supabase/migrations/0014_safety_moderation.sql)
 
 Expect Success / no rows. Then ship the JS (TestFlight 10 already has Updates):
 
 ```bash
-npx eas-cli update --channel preview --environment preview --message "live two-phone invites"
+npx eas-cli update --channel preview --environment preview --message "live invites + block/report"
 ```
 
-Then two phones, **same listed venue**, both **I’m here**, invite on one, **Connections → Accept** on the other. Wait up to ~15 seconds (no push).
+Then two phones, **same listed venue**, both **I’m here**, invite on one, **Connections → Accept** on the other. Wait up to ~15 seconds (no push). Spot-check **Block** / **Report** on Invite and **Me → Privacy / Support**.
 
 ### 1. SQL — unnamed tot-lot streets in MA + TX (no IPA)
 

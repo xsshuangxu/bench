@@ -13,6 +13,7 @@ const RULES = [
   'Don’t share children’s names, photos, or school details.',
   'Other people never see your exact location.',
   'Respect a decline immediately.',
+  'Zero tolerance for harassment, hate, sexual content, or illegal activity. Use Block / Report; we review reports and may remove accounts.',
 ];
 
 export default function RulesScreen() {

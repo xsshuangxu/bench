@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import { Alert, StyleSheet, Text, View } from 'react-native';
+import { Alert, Linking, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { router } from 'expo-router';
+import * as WebBrowser from 'expo-web-browser';
 
 import { Button } from '@/components/ui/Button';
 import { HeroCopy } from '@/components/ui/HeroCopy';
@@ -9,6 +10,10 @@ import { fonts, palette, spacing } from '@/constants/Theme';
 import { useApp } from '@/context/AppContext';
 
 type Row = { label: string; value: string; muted?: boolean };
+
+const PRIVACY_URL = 'https://goodten.app/privacy';
+const SUPPORT_URL = 'https://goodten.app/support';
+const SUPPORT_EMAIL = 'hello@goodten.app';
 
 function SettingsBlock({ title, rows }: { title: string; rows: Row[] }) {
   return (
@@ -28,6 +33,14 @@ function SettingsBlock({ title, rows }: { title: string; rows: Row[] }) {
   );
 }
 
+async function openExternal(url: string) {
+  if (Platform.OS === 'web') {
+    await Linking.openURL(url);
+    return;
+  }
+  await WebBrowser.openBrowserAsync(url);
+}
+
 export default function MeScreen() {
   const { profile, blockedPeerIds, deleteAccount } = useApp();
   const [deleting, setDeleting] = useState(false);
@@ -35,7 +48,7 @@ export default function MeScreen() {
   const confirmDelete = () => {
     Alert.alert(
       'Delete account?',
-      'This removes your sign-in from this phone. It cannot be undone.',
+      'This removes your GoodTen account and sign-in from this phone. It cannot be undone.',
       [
         { text: 'Cancel', style: 'cancel' },
         {
@@ -44,10 +57,18 @@ export default function MeScreen() {
           onPress: () => {
             setDeleting(true);
             void deleteAccount()
-              .catch(() => undefined)
+              .then((result) => {
+                if (!result.ok) {
+                  Alert.alert(
+                    'Could not delete',
+                    result.reason ?? 'Try again when you have a connection.',
+                  );
+                  return;
+                }
+                router.replace('/onboarding/welcome');
+              })
               .finally(() => {
                 setDeleting(false);
-                router.replace('/onboarding/welcome');
               });
           },
         },
@@ -83,6 +104,31 @@ export default function MeScreen() {
         ]}
       />
 
+      <Text style={styles.section}>Safety & help</Text>
+      <View style={styles.card}>
+        <Pressable
+          style={[styles.linkRow, styles.rowBorder]}
+          onPress={() => void openExternal(PRIVACY_URL)}
+          accessibilityRole="link">
+          <Text style={styles.rowLabel}>Privacy policy</Text>
+          <Text style={styles.linkHint}>goodten.app/privacy</Text>
+        </Pressable>
+        <Pressable
+          style={[styles.linkRow, styles.rowBorder]}
+          onPress={() => void openExternal(SUPPORT_URL)}
+          accessibilityRole="link">
+          <Text style={styles.rowLabel}>Support</Text>
+          <Text style={styles.linkHint}>goodten.app/support</Text>
+        </Pressable>
+        <Pressable
+          style={styles.linkRow}
+          onPress={() => void Linking.openURL(`mailto:${SUPPORT_EMAIL}`)}
+          accessibilityRole="link">
+          <Text style={styles.rowLabel}>Email support</Text>
+          <Text style={styles.linkHint}>{SUPPORT_EMAIL}</Text>
+        </Pressable>
+      </View>
+
       <Button
         label={deleting ? 'Deleting…' : 'Delete account'}
         variant="danger"
@@ -116,6 +162,10 @@ const styles = StyleSheet.create({
     paddingVertical: spacing.md,
     gap: 4,
   },
+  linkRow: {
+    paddingVertical: spacing.md,
+    gap: 4,
+  },
   rowBorder: {
     borderBottomWidth: StyleSheet.hairlineWidth,
     borderBottomColor: palette.border,
@@ -133,6 +183,11 @@ const styles = StyleSheet.create({
   },
   rowMuted: {
     color: palette.inkMuted,
+  },
+  linkHint: {
+    fontFamily: fonts.body,
+    fontSize: 13,
+    color: palette.leaf,
   },
   delete: {
     marginTop: spacing.md,

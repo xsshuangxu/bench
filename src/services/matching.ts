@@ -15,7 +15,8 @@ import type {
  * Screens stay. When Supabase is on, AppContext calls these RPCs
  * (`lib/invites.ts`). LocalMatchingService is only the no-env walkthrough.
  *
- * RPCs (tables in `0001_init.sql`, functions in `0013_live_invites.sql`):
+ * RPCs (tables in `0001_init.sql`, functions in `0013_live_invites.sql`
+ * + safety in `0014_safety_moderation.sql`):
  *   send_invite, accept_invite, decline_invite, start_meet,
  *   request_keep_in_touch, my_invites, my_contacts
  */

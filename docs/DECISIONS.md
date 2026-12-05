@@ -18,7 +18,7 @@ Bench lives only in `xsshuangxu/bench`. No shared code, env, or identifiers with
 
 ## 2026-09-13 — Empty venue honesty + keep-in-touch
 
-Added a quiet venue with zero adults (never fake activity), presence end-time on Here, mutual keep-in-touch contacts, and local block/report stubs. Analytics uses NoOp and never receives message bodies or coordinates.
+Added a quiet venue with zero adults (never fake activity), presence end-time on Here, mutual keep-in-touch contacts, and block/report (local + server RPCs in `0014`). Analytics uses NoOp and never receives message bodies or coordinates.
 
 ## 2026-09-13 — Web demo first, then TestFlight
 

@@ -11,7 +11,8 @@ Everything else (maps, OSM, Apple, delete account, Android) exists to serve this
 | Same venue | Live `nearby_venues` + I’m here | Same screens | Here screen |
 | See who’s open | Live `adults_at_venue` (or honest empty) | Mock hub adults | Here people list |
 | Tip topics + invite | `send_invite` — stays pending | `LocalMatchingService` auto-accepts | Invite screen |
-| Other person accepts | Their phone: Connections → **Accept** (`accept_invite`) | Simulated on this phone | Connections |
+| Other person accepts / declines | Their phone: Connections → **Accept** / **Decline** | Simulated accept on this phone | Connections |
+| Block / report | `block_user` / `report_user` (`0014`) | Local block list only | Invite + Me |
 | 10-minute meet | `start_meet` | Local session | Meet / feedback screens |
 | Keep in touch | `request_keep_in_touch` only if **both** yes; `my_contacts` | One tap writes a local contact | Feedback copy |
 | Charge | Flag off | Do not count auto-accepts | `EntitlementService` |

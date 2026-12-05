@@ -48,19 +48,40 @@ export async function sendLiveInvite(opts: {
   return { ok: true, id: String(data) };
 }
 
-export async function acceptLiveInvite(id: string): Promise<boolean> {
+export async function acceptLiveInvite(
+  id: string,
+): Promise<{ ok: true } | { ok: false; reason: string }> {
   const supabase = getSupabase();
-  if (!supabase) return false;
+  if (!supabase) return { ok: false, reason: 'Not connected.' };
   const { error } = await supabase.rpc(MATCHING_RPC.acceptInvite, { p_id: id });
-  return !error;
+  if (error) {
+    return { ok: false, reason: 'Could not accept invite. It may have expired.' };
+  }
+  return { ok: true };
 }
 
-export async function startLiveMeet(id: string): Promise<string | null> {
+export async function declineLiveInvite(
+  id: string,
+): Promise<{ ok: true } | { ok: false; reason: string }> {
   const supabase = getSupabase();
-  if (!supabase) return null;
+  if (!supabase) return { ok: false, reason: 'Not connected.' };
+  const { error } = await supabase.rpc(MATCHING_RPC.declineInvite, { p_id: id });
+  if (error) {
+    return { ok: false, reason: 'Could not decline invite. Try again.' };
+  }
+  return { ok: true };
+}
+
+export async function startLiveMeet(
+  id: string,
+): Promise<{ ok: true; id: string } | { ok: false; reason: string }> {
+  const supabase = getSupabase();
+  if (!supabase) return { ok: false, reason: 'Not connected.' };
   const { data, error } = await supabase.rpc(MATCHING_RPC.startMeet, { p_id: id });
-  if (error || !data) return null;
-  return String(data);
+  if (error || !data) {
+    return { ok: false, reason: 'Could not start the meet. Try again.' };
+  }
+  return { ok: true, id: String(data) };
 }
 
 export async function requestKeepInTouch(meetId: string): Promise<boolean> {
